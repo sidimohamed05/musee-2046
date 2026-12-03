@@ -16,12 +16,19 @@ import ListeSalles from './pages/ListeSalles'
 import DetailSalle from './pages/DetailSalle'
 import Visite from './pages/Visite'
 import NonTrouve from './pages/NonTrouve'
+import RouteImmersive from './RouteImmersive'
 import MuseeProvider from './iot/MuseeProvider'
 import AnimationProvider from './scene/AnimationProvider'
 
 // Liste des pages du site : à chaque adresse (path) correspond une page.
-// Toutes les pages sont affichées à l'intérieur du Layout (en-tête + pied de page).
+// Les pages sont affichées dans le Layout (en-tête + pied de page), sauf /immersif.
 const router = createBrowserRouter([
+  // Visite immersive 3D : plein écran, SANS le Layout (ni en-tête, ni pied de page,
+  // ni poussière de lumière, ni Lumen)
+  {
+    path: '/immersif',
+    element: <RouteImmersive />,
+  },
   {
     path: '/',
     element: <Layout />,

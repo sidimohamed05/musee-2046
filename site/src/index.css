@@ -5,6 +5,10 @@
 
 @import "tailwindcss";
 
+/* Le musée 3D (src/immersif/) a sa propre feuille de style, chargée seulement
+   sur /immersif : notre Tailwind ne lit pas ses fichiers. */
+@source not "./immersif";
+
 /* --- Palette et polices -------------------------------------------------------
    On supprime TOUTES les couleurs par défaut de Tailwind (--color-*: initial),
    puis on déclare uniquement les nôtres. Ainsi, impossible d'utiliser par

@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Styles du musée 3D immersif (route /immersif)
+   Copiés de l'index.css du coéquipier, puis adaptés pour cohabiter avec le
+   reste du site (qui a sa propre feuille de style, src/index.css) :
+   - Tailwind est importé SANS sa remise à zéro (déjà faite par notre site)
+     et ne lit QUE les fichiers de ce dossier (source(none) + @source) ;
+   - le thème est en « inline reference » : les valeurs sont écrites
+     directement dans les classes, aucune variable n'est posée sur :root
+     (sinon, nos polices et couleurs seraient écrasées après une visite 3D) ;
+   - les règles globales (html, body, #root, :focus-visible) sont limitées
+     au conteneur .immersif-racine ;
+   - les classes « rétro » et « holo », utilisées seulement par des fichiers
+     obsolètes non copiés, ont été retirées.
+   Ce fichier n'est chargé que sur /immersif (import dynamique).
+   ========================================================================== */
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) theme(inline reference);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@theme inline reference {
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  /* 2046 museum typography (polices installées en local avec @fontsource) */
+  --font-museum-serif: "Sora", "Manrope", system-ui, sans-serif;
+  --font-museum-wide: "Syncopate", "Sora", sans-serif;
+  --font-museum-ui: "Manrope", system-ui, sans-serif;
+
+  --color-navy-950: #040714;
+  --color-navy-900: #080f26;
+  --color-navy-800: #0f1b3d;
+  --color-electric-500: #3b82f6;
+  --color-cyan-400: #22d3ee;
+  --color-violet-500: #8b5cf6;
+}
+
+/* Conteneur de toute la visite 3D (remplace les règles html, body, #root et :root) */
+.immersif-racine {
+  color-scheme: dark;
+  --museum-bg: #040714;
+  --museum-surface: rgba(11, 20, 48, 0.72);
+  --museum-border: rgba(34, 211, 238, 0.24);
+  /* utilisées par les règles ci-dessous (.museum-root, .intro-root) */
+  --font-museum-ui: "Manrope", system-ui, sans-serif;
+  min-height: 100svh;
+  width: 100%;
+  background-color: var(--museum-bg);
+  font-family: var(--font-museum-ui);
+}
+
+/* Le grain décoratif du reste du site (body::after) est masqué pendant la visite 3D */
+body:has(.immersif-racine)::after {
+  display: none;
+}
+
+/* Subtle pulsing orbit ring for non-WebGL / reduced motion highlights */
+@keyframes slow-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-slow-pulse {
+  animation: slow-pulse 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .immersif-racine .animate-slow-pulse,
+  .immersif-racine .animate-pulse,
+  .immersif-racine .animate-spin {
+    animation: none !important;
+  }
+}
+
+/* Accessible high-visibility focus outline */
+.immersif-racine :focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Museum of the Future 2046 — immersive museum surfaces               */
+/* ------------------------------------------------------------------ */
+
+.museum-root {
+  font-family: var(--font-museum-ui);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.museum-root canvas {
+  display: block;
+}
+
+.museum-vignette {
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(2, 4, 8, 0.55) 100%),
+    linear-gradient(to bottom, rgba(2, 4, 8, 0.35), transparent 18%, transparent 78%, rgba(2, 4, 8, 0.45));
+}
+
+.museum-hud {
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55);
+}
+
+.museum-link {
+  position: relative;
+  color: #dfe7f1;
+  padding-bottom: 4px;
+  cursor: pointer;
+  transition: color 300ms ease;
+}
+
+.museum-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #5fc8ff;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.museum-link:hover,
+.museum-link:focus-visible {
+  color: #ffffff;
+}
+
+.museum-link:hover::after,
+.museum-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.museum-root :focus-visible {
+  outline: 1px solid #9fdcff;
+  outline-offset: 6px;
+}
+
+.museum-root [role='application']:focus-visible {
+  outline: none;
+}
+
+/* ARIA's subtitles fade up gently with each new line */
+@keyframes museum-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.museum-caption {
+  animation: museum-caption-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
+}
+
+/* Exhibit label: a museum wall label, not an app card — one bronze rule, no frame */
+.museum-placard {
+  padding: 1.6rem 1.7rem 1.5rem 1.9rem;
+  background: linear-gradient(100deg, rgba(6, 9, 14, 0.82), rgba(6, 9, 14, 0.55));
+  border-left: 1px solid #5fc8ff;
+  backdrop-filter: blur(6px);
+  animation: museum-caption-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  user-select: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-caption,
+  .museum-placard {
+    animation: none;
+  }
+}
+
+/* Introduction & transit */
+.intro-root {
+  font-family: var(--font-museum-ui);
+  user-select: none;
+}
+
+.intro-vignette {
+  background:
+    radial-gradient(ellipse 110% 85% at 50% 50%, transparent 50%, rgba(1, 2, 6, 0.75) 100%),
+    linear-gradient(to bottom, rgba(1, 2, 6, 0.45), transparent 22%, transparent 75%, rgba(1, 2, 6, 0.55));
+}
+
+.intro-root :focus-visible,
+.intro-start:focus-visible {
+  outline: 1px solid #5fe1ff;
+  outline-offset: 6px;
+}
+
+/* Projections read in violet, never in the warm tone of recorded history */
+.museum-placard--future {
+  border-left-color: #8a6cff;
+  background: linear-gradient(100deg, rgba(10, 8, 22, 0.84), rgba(8, 8, 18, 0.58));
+}
+
+.museum-panel {
+  padding: 1.8rem 1.9rem 1.7rem;
+  background: linear-gradient(160deg, rgba(9, 13, 20, 0.94), rgba(6, 8, 13, 0.9));
+  border: 1px solid rgba(159, 220, 255, 0.16);
+  border-top: 1px solid rgba(159, 220, 255, 0.5);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  animation: museum-caption-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (max-width: 640px) {
+  .museum-panel {
+    padding: 1.3rem 1.2rem;
+  }
+}
+.museum-root .museum-panel:focus-visible {
+  outline: none;
+}

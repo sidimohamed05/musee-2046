@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import Apparition from '../components/Apparition'
+import DeuxVisites from '../components/DeuxVisites'
 import PortesSalles from '../components/PortesSalles'
 import TunnelDuTemps from '../scene/TunnelDuTemps'
 
@@ -37,18 +38,43 @@ function Accueil() {
           Certaines existent déjà, d’autres sont encore imaginées : chaque cartel l’indique clairement.
         </p>
 
-        <Link
-          to="/visite"
-          className="mt-12 inline-flex items-center gap-3 bg-or px-8 py-4 font-semibold text-nuit transition-colors hover:bg-ivoire"
-        >
-          Entrer dans le musée
-          <ArrowRight aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
-        </Link>
+        {/* Deux entrées : la visite immersive 3D ou la visite accessible */}
+        <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
+          <Link
+            to="/immersif"
+            className="inline-flex items-center gap-3 bg-or px-8 py-4 font-semibold text-nuit transition-colors hover:bg-ivoire"
+          >
+            Visite immersive 3D
+            <ArrowRight aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+          </Link>
+          <Link
+            to="/salles"
+            className="inline-flex items-center gap-3 border border-or/60 px-8 py-4 font-semibold text-ivoire transition-colors hover:border-ivoire"
+          >
+            Visite accessible
+            <ArrowRight aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+          </Link>
+        </div>
       </section>
 
-      {/* Les 4 galeries. fond-apres-hero : un fond qui passe du transparent
-          à la nuit, pour que le tunnel ne gêne jamais la lecture de cette partie. */}
+      {/* Deux façons de visiter. fond-apres-hero : un fond qui passe du transparent
+          à la nuit, pour que le tunnel ne gêne jamais la lecture de la suite. */}
       <section className="fond-apres-hero conteneur pt-16">
+        <Apparition>
+          <p className="surtitre text-or">Choisir son entrée</p>
+          <h2 className="mt-3 text-4xl sm:text-5xl">Deux façons de visiter</h2>
+          <p className="mt-4 max-w-xl text-ivoire-doux">
+            Le même musée, deux portes : un voyage en 3D, ou une visite pensée pour tous les écrans et toutes les
+            façons de naviguer.
+          </p>
+        </Apparition>
+        <div className="mt-12">
+          <DeuxVisites />
+        </div>
+      </section>
+
+      {/* Les 4 galeries */}
+      <section className="conteneur pt-24">
         <Apparition>
           <p className="surtitre text-or">Plan du musée</p>
           <h2 className="mt-3 text-4xl sm:text-5xl">Quatre galeries</h2>
