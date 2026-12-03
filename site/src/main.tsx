@@ -16,6 +16,7 @@ import ListeSalles from './pages/ListeSalles'
 import DetailSalle from './pages/DetailSalle'
 import Visite from './pages/Visite'
 import NonTrouve from './pages/NonTrouve'
+import MuseeProvider from './iot/MuseeProvider'
 
 // Liste des pages du site : à chaque adresse (path) correspond une page.
 // Toutes les pages sont affichées à l'intérieur du Layout (en-tête + pied de page).
@@ -36,6 +37,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    {/* Le store du musée entoure TOUTES les pages : les 4 salles sont simulées
+        en même temps, pendant toute la visite du site. */}
+    <MuseeProvider>
+      <RouterProvider router={router} />
+    </MuseeProvider>
   </StrictMode>,
 )

@@ -52,7 +52,10 @@ function DetailSalle() {
         </ul>
 
         {/* Objet connecté de la salle (code dans src/iot/).
-            key={salle.id} : en changeant de salle, la Sentinelle redémarre à zéro. */}
+            Les mesures viennent du store global du musée : elles continuent
+            d'avancer même quand on quitte la page.
+            key={salle.id} ne remet à zéro que l'affichage (panneau de détails,
+            alerte acquittée) quand on passe d'une salle à une autre. */}
         <Sentinelle key={salle.id} salle={salle} />
       </div>
     </>

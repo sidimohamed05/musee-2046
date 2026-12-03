@@ -1,6 +1,7 @@
 // Composant d'affichage de la Sentinelle (jumeau numérique de l'objet connecté).
-// Il ne calcule rien lui-même : les données viennent du hook useSentinelle,
-// et les niveaux des fonctions de indicateurs.ts.
+// Il ne calcule rien lui-même : les données viennent du hook useSentinelle
+// (qui les lit dans le store global du musée, voir MuseeProvider.tsx),
+// et les niveaux des fonctions de indicateurs.ts et musee.ts.
 //
 // Organisation :
 // - une « plaque technique » compacte, toujours visible (état, 4 valeurs,
@@ -49,7 +50,6 @@ import {
   indicateursPour,
   messageProbleme,
   niveauxDe,
-  pireNiveau,
   SEUILS,
   texteSeuils,
   type CleMesure,
@@ -58,6 +58,7 @@ import {
 } from './indicateurs'
 import type { Evenement, Gravite } from './journal'
 import { ACTIONS, formaterHeure, type Actions, type CleAction, type EtatSentinelle } from './simulateur'
+import { niveauSalle } from './musee'
 import { useSentinelle, type Point } from './useSentinelle'
 
 // Chart.js ne charge que les morceaux qu'on lui demande : ici, des courbes simples.
@@ -444,12 +445,12 @@ const textesSensibilite = { faible: 'faible', moyenne: 'moyenne', forte: 'forte 
 
 function Sentinelle({ salle }: { salle: Salle }) {
   const config = configDe(salle.id)
-  const { etat, historique, enPause, basculerPause, simulerDepassement } = useSentinelle(config)
+  const { etat, historique, enPause, basculerPause, simulerDepassement } = useSentinelle(salle.id)
   const indicateurs = indicateursPour(config)
 
   // Niveau de chaque mesure, niveau global, et liste des mesures en alerte
   const niveaux = niveauxDe(etat.mesures, config)
-  const niveauGlobal = indicateurs.reduce<Niveau>((pire, i) => pireNiveau(pire, niveaux[i.cle]), 'normal')
+  const niveauGlobal = niveauSalle(etat, config)
   const enAlerte = indicateurs.filter((i) => niveaux[i.cle] === 'alerte')
 
   // Bouton « Acquitter » : on retient combien d'alertes avaient eu lieu au
