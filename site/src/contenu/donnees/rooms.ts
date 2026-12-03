@@ -1,4 +1,4 @@
-import type { ThematicRoom } from '../types/museum'
+import type { ThematicRoom } from './types'
 
 /**
  * Les six salles thématiques du Musée du Futur 2046.

@@ -1,5 +1,5 @@
-import type { RoomId, TimePeriod } from '../../types/museum'
-import { EXHIBITIONS_BY_ROOM } from '../../data/exhibitions'
+import type { RoomId, TimePeriod } from '../../../contenu/donnees/types'
+import { EXHIBITIONS_BY_ROOM } from '../../../contenu/donnees/exhibitions'
 import { ROOM_SPECS } from './roomSpecs'
 
 /**

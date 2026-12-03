@@ -1,10 +1,13 @@
 // Tests de l'état du musée (musee.ts) et de la simulation commune (simulationMusee.ts)
 import { describe, expect, it } from 'vitest'
-import { salles } from '../data/salles'
+import { ailes } from '../contenu/ailes'
 import { configDe } from './config'
 import { etatDuMusee, niveauSalle, salleLaPlusCalme, type ResumeSalle } from './musee'
 import { creerAlea, etatInitial, type EtatSentinelle, type Mesures } from './simulateur'
 import { avancerMusee, demarrerMusee, depassementDans, MINUTE_ARRIVEE, TAILLE_HISTORIQUE } from './simulationMusee'
+
+// Les 6 ailes, comme le musée les simule : id = slug, nom = nom court
+const salles = ailes.map((aile) => ({ id: aile.slug, nom: aile.nomCourt }))
 
 // Fabrique un état de Sentinelle avec des mesures choisies
 // (par défaut : les valeurs cibles de la salle, salle presque vide → tout est normal)
@@ -48,19 +51,24 @@ describe('niveauSalle', () => {
 describe('etatDuMusee', () => {
   it('résume chaque salle : visiteurs, taux de remplissage, niveau', () => {
     const etats = {
-      energie: etatAvec('energie', { visiteurs: 40 }), // 40 / 80
-      sante: etatAvec('sante', { visiteurs: 45 }), // 45 / 45 → pleine, alerte
+      medecine: etatAvec('medecine', { visiteurs: 45 }), // 45 / 45 → pleine, alerte
+      technologie: etatAvec('technologie', { visiteurs: 0, co2: 1100 }),
+      environnement: etatAvec('environnement', { visiteurs: 17 }), // 17 / 85
       espace: etatAvec('espace', { visiteurs: 30 }), // 30 / 120
-      numerique: etatAvec('numerique', { visiteurs: 0, co2: 1100 }),
+      societe: etatAvec('societe', { visiteurs: 25 }), // 25 / 100
+      energie: etatAvec('energie', { visiteurs: 40 }), // 40 / 80
     }
     const musee = etatDuMusee(salles, etats)
 
-    expect(musee.map((s) => s.id)).toEqual(['energie', 'sante', 'espace', 'numerique'])
-    expect(musee[0]).toEqual({ id: 'energie', nom: 'Énergie', visiteurs: 40, tauxRemplissage: 0.5, niveau: 'normal' })
-    expect(musee[1].tauxRemplissage).toBe(1)
-    expect(musee[1].niveau).toBe('alerte')
-    expect(musee[2].tauxRemplissage).toBe(0.25)
-    expect(musee[3].niveau).toBe('attention')
+    // Les 6 ailes, dans l'ordre du musée (I à VI)
+    expect(musee.map((s) => s.id)).toEqual(['medecine', 'technologie', 'environnement', 'espace', 'societe', 'energie'])
+    expect(musee[5]).toEqual({ id: 'energie', nom: 'Énergie', visiteurs: 40, tauxRemplissage: 0.5, niveau: 'normal' })
+    expect(musee[0].tauxRemplissage).toBe(1)
+    expect(musee[0].niveau).toBe('alerte')
+    expect(musee[1].niveau).toBe('attention')
+    expect(musee[2].tauxRemplissage).toBe(0.2)
+    expect(musee[3].tauxRemplissage).toBe(0.25)
+    expect(musee[4].niveau).toBe('normal')
   })
 
   it('ignore une salle qui n’a pas d’état', () => {
@@ -72,9 +80,9 @@ describe('etatDuMusee', () => {
 describe('salleLaPlusCalme', () => {
   const musee = [
     resume('energie', 0.5, 'normal'),
-    resume('sante', 0.1, 'attention'), // la moins remplie, mais pas en niveau normal
+    resume('medecine', 0.1, 'attention'), // la moins remplie, mais pas en niveau normal
     resume('espace', 0.3, 'normal'),
-    resume('numerique', 0.9, 'alerte'),
+    resume('technologie', 0.9, 'alerte'),
   ]
 
   it('choisit la salle normale la moins remplie', () => {
@@ -93,9 +101,9 @@ describe('salleLaPlusCalme', () => {
   it('toutes les salles en alerte : la moins remplie, sans la salle exclue', () => {
     const enAlerte = [
       resume('energie', 0.95, 'alerte'),
-      resume('sante', 1.1, 'alerte'),
+      resume('medecine', 1.1, 'alerte'),
       resume('espace', 0.92, 'alerte'),
-      resume('numerique', 1.0, 'alerte'),
+      resume('technologie', 1.0, 'alerte'),
     ]
     expect(salleLaPlusCalme(enAlerte)?.id).toBe('espace')
     expect(salleLaPlusCalme(enAlerte, 'espace')?.id).toBe('energie')
@@ -129,12 +137,12 @@ describe('simulation commune des salles', () => {
 
   it('un dépassement ne touche que sa salle, immédiatement, sans avancer l’heure', () => {
     const musee = demarrerMusee(ids, creerAlea(7))
-    const apres = depassementDans(musee, 'sante')
+    const apres = depassementDans(musee, 'medecine')
 
     expect(apres.minute).toBe(musee.minute)
-    expect(niveauSalle(apres.salles.sante.etat, configDe('sante'))).toBe('alerte')
+    expect(niveauSalle(apres.salles.medecine.etat, configDe('medecine'))).toBe('alerte')
     expect(apres.salles.energie).toBe(musee.salles.energie) // objet inchangé
-    expect(musee.salles.sante.etat.incident).toBeNull() // l'ancien état n'est pas modifié (fonction pure)
+    expect(musee.salles.medecine.etat.incident).toBeNull() // l'ancien état n'est pas modifié (fonction pure)
   })
 
   it('un dépassement dans une salle inconnue ne change rien', () => {

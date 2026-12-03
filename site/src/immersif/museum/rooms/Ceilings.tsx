@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import type { RoomId } from '../../types/museum'
+import type { RoomId } from '../../../contenu/donnees/types'
 import { ROTUNDA, hallCentreV } from '../config/layout'
 import { ROOM_SPECS } from '../config/roomSpecs'
 import { heartbeat } from './medicine/heartbeat'

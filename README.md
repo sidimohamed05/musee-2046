@@ -11,6 +11,7 @@ Le sujet national sera intégré à l'étape suivante.
 | `site/src/iot/` | **Défi 5** – partie IoT du site |
 | `site/src/pingouin/` | **Défi 21** – partie « pingouin » du site |
 | `site/src/immersif/` | Visite immersive 3D (route `/immersif`) – voir « Crédits » |
+| `site/src/contenu/` | Contenu du musée (6 ailes, 104 fiches), commun aux deux visites |
 | `litha-coffee-loader/` | **Défi 22** – Litha Coffee Loader (projet séparé) |
 
 ## Lancer le site
@@ -26,6 +27,18 @@ Le site a deux entrées, proposées dans le Hall :
 
 - **Visite immersive 3D** (`/immersif`) : WebGL, idéale sur ordinateur, avec le son ;
 - **Visite accessible** (`/salles`) : clavier, lecteur d'écran, mobile.
+
+Les deux visites montrent le même musée : 6 ailes et 104 fiches, rangées dans
+`site/src/contenu/`. Les données viennent du musée 3D (`contenu/donnees/`) ;
+`contenu/ailes.ts` et `contenu/fiches.ts` les présentent pour la visite accessible :
+
+- `/salles` : les 6 ailes ;
+- `/salles/medecine` : une aile, ses fiches par période (2006–2016 … 2036–2046), puis sa Sentinelle ;
+- `/salles/medecine/sequencage-du-genome-a-haut-debit` : une fiche complète, en six rubriques ;
+- `/visite` : la visite guidée, 12 fiches de 2006 à 2046 (deux par aile, voir `contenu/parcours.ts`).
+
+Pour ajouter une fiche, il suffit de l'écrire dans `contenu/donnees/exhibitions/` :
+elle apparaît alors dans les deux visites.
 
 Pour tester la visite immersive plus vite : `/immersif?quality=low` (graphismes allégés) et
 `/immersif?journey=free` (une fois au musée, on saute l'introduction d'ARIA).
@@ -44,13 +57,14 @@ En quelques lignes, voici comment il fonctionne :
 - Le musée est une scène **React Three Fiber** : une Grande Rotonde et six ailes. On s'y déplace au
   clavier (Z Q S D ou flèches), à la souris ou au doigt. ARIA, le guide, propose une visite guidée ou
   une exploration libre.
-- Le contenu (`data/exhibitions/`) compte 104 fiches en français. Chaque fiche indique son niveau de
+- Le contenu (déplacé dans `site/src/contenu/donnees/`, pour être partagé avec la visite accessible) compte 104 fiches en français. Chaque fiche indique son niveau de
   certitude, du fait historique vérifié au scénario imaginé pour 2046.
 - La qualité graphique s'adapte à l'appareil ; on peut la forcer avec `?quality=low|medium|high`.
 
-Le code a été copié tel quel, avec seulement trois petites adaptations, chacune marquée par un
+Le code a été copié tel quel, avec seulement quatre petites adaptations, chacune marquée par un
 commentaire `[Intégration ndi-2026]` ou expliquée en tête de fichier :
 
+- ses données et ses types sont dans `site/src/contenu/donnees/` (seuls les chemins d'import ont changé) ;
 - à la fin de la visite, on revient au Hall ;
 - sa feuille de style est limitée à `/immersif` ;
 - ses polices sont installées en local au lieu d'être chargées depuis Google Fonts.

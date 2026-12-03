@@ -1,5 +1,5 @@
-import { EXHIBITIONS_BY_ROOM } from '../../data/exhibitions'
-import type { Exhibition, RoomId } from '../../types/museum'
+import { EXHIBITIONS_BY_ROOM } from '../../../contenu/donnees/exhibitions'
+import type { Exhibition, RoomId } from '../../../contenu/donnees/types'
 import {
   BAYS,
   BEFORE_AFTER_SPOT,

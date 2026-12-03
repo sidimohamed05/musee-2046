@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { BEFORE_AFTER } from '../../data/exhibitions'
-import type { RoomId } from '../../types/museum'
+import { BEFORE_AFTER } from '../../../contenu/donnees/exhibitions'
+import type { RoomId } from '../../../contenu/donnees/types'
 import { Inscription } from '../architecture/Inscription'
 import {
   ALCOVE,
@@ -14,7 +14,7 @@ import {
 } from '../config/layout'
 import { ROOM_SPECS } from '../config/roomSpecs'
 import { createPlaqueTexture } from '../materials/textures'
-import { CERTITUDE_LABEL } from '../../data/exhibitions/helpers'
+import { CERTITUDE_LABEL } from '../../../contenu/donnees/exhibitions/helpers'
 import { clickable } from '../state/clickable'
 import { interaction, presence } from '../state/interaction'
 import type { RoomMaterials } from './roomMaterials'

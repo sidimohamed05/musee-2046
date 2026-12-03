@@ -12,9 +12,7 @@ import '@fontsource/ibm-plex-mono/500.css'
 import './index.css'
 import Layout from './components/Layout'
 import Accueil from './pages/Accueil'
-import ListeSalles from './pages/ListeSalles'
-import DetailSalle from './pages/DetailSalle'
-import Visite from './pages/Visite'
+import { DetailFiche, DetailSalle, ListeSalles, Visite } from './pagesDifferees'
 import NonTrouve from './pages/NonTrouve'
 import RouteImmersive from './RouteImmersive'
 import MuseeProvider from './iot/MuseeProvider'
@@ -35,7 +33,9 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Accueil /> },
       { path: 'salles', element: <ListeSalles /> },
-      { path: 'salles/:id', element: <DetailSalle /> },
+      // Une aile (/salles/medecine), puis une fiche (/salles/medecine/crispr-cas9-les-ciseaux-genetiques)
+      { path: 'salles/:aile', element: <DetailSalle /> },
+      { path: 'salles/:aile/:fiche', element: <DetailFiche /> },
       { path: 'visite', element: <Visite /> },
       // "*" = toute autre adresse → page 404
       { path: '*', element: <NonTrouve /> },

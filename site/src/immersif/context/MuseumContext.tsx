@@ -10,7 +10,7 @@ import type {
   NavigationMode,
   RoomId,
   VisitorPassport,
-} from '../types/museum'
+} from '../../contenu/donnees/types'
 import { MuseumContext, type MuseumContextValue } from './useMuseum'
 
 const STORAGE_KEY = 'motf_2046_passport_v1'

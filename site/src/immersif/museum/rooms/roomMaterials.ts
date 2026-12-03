@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { RoomId } from '../../types/museum'
+import type { RoomId } from '../../../contenu/donnees/types'
 import { ROOM_SPECS, type WallKind } from '../config/roomSpecs'
 import { finish, makeCanvas, mulberry32, paintNoise } from '../materials/textures'
 import type { NoiseJob } from '../materials/noise'

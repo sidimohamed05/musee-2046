@@ -1,4 +1,4 @@
-import type { Exhibition } from '../../types/museum'
+import type { Exhibition } from '../types'
 import { NI, room, src, type BeforeAfter } from './helpers'
 
 /**

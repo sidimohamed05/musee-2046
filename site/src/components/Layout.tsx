@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import Header from './Header'
 import Footer from './Footer'
@@ -45,8 +45,12 @@ function Layout() {
         {/* tabIndex={-1} permet de donner le focus au <main> par programme.
             Pas de largeur maximale ici : chaque page choisit (le Hall occupe tout l'écran). */}
         <main id="contenu" ref={mainRef} tabIndex={-1} className="w-full flex-1">
-          {/* Outlet = emplacement où s'affiche la page en cours */}
-          <Outlet />
+          {/* Outlet = emplacement où s'affiche la page en cours.
+              Suspense : texte d'attente pendant le chargement d'une page différée
+              (voir pagesDifferees.ts) */}
+          <Suspense fallback={<p className="conteneur py-24 text-center text-ivoire-doux">Ouverture de la salle…</p>}>
+            <Outlet />
+          </Suspense>
         </main>
 
         <Footer />

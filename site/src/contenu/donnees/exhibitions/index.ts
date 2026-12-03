@@ -1,4 +1,4 @@
-import type { Exhibition, RoomId, TimePeriod } from '../../types/museum'
+import type { Exhibition, RoomId, TimePeriod } from '../types'
 import { ENERGY_BEFORE_AFTER, ENERGY_EXHIBITIONS } from './energy'
 import { ENVIRONMENT_BEFORE_AFTER, ENVIRONMENT_EXHIBITIONS } from './environment'
 import type { BeforeAfter } from './helpers'

@@ -1,4 +1,4 @@
-import type { RoomId } from '../../types/museum'
+import type { RoomId } from '../../../contenu/donnees/types'
 import { hallThreshold } from '../aria/script'
 import { ARIA_SPOT, GALLERY } from '../config/layout'
 import { director } from '../state/director'

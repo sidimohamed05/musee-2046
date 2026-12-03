@@ -1,4 +1,4 @@
-import { THEMATIC_ROOMS } from '../../data/rooms'
+import { THEMATIC_ROOMS } from '../../../contenu/donnees/rooms'
 import { WING_ORDER, isWingOpen } from '../config/layout'
 import { WING_IDENTITY } from '../config/wings'
 import { ROOM_SPECS } from '../config/roomSpecs'

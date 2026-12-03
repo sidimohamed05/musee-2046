@@ -1,4 +1,4 @@
-import type { RoomId } from '../../types/museum'
+import type { RoomId } from '../../../contenu/donnees/types'
 
 /**
  * Architectural identity of each exhibition wing as it appears from the

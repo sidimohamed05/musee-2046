@@ -98,7 +98,7 @@ describe('simulateur de la Sentinelle', () => {
   })
 
   it('est une fonction pure : même graine → même résultat, état d’origine intact', () => {
-    const config = configsSalles.sante
+    const config = configsSalles.medecine
     const etat = etatInitial(config, creerAlea(5))
     const copie = structuredClone(etat)
     const a = etapeSuivante(etat, config, creerAlea(9))
@@ -137,7 +137,7 @@ describe('seuils', () => {
   })
 
   it('visiteurs : attention à 90 % de la capacité, alerte à 100 %', () => {
-    const config = configsSalles.sante // capacité 45 → attention dès 41 (40,5 arrondi), alerte dès 45
+    const config = configsSalles.medecine // capacité 45 → attention dès 41 (40,5 arrondi), alerte dès 45
     expect(evaluerNiveau('visiteurs', 40, config)).toBe('normal')
     expect(evaluerNiveau('visiteurs', 41, config)).toBe('attention')
     expect(evaluerNiveau('visiteurs', 44, config)).toBe('attention')
@@ -145,11 +145,11 @@ describe('seuils', () => {
   })
 
   it('température : plus stricte quand les œuvres sont fragiles, dans les deux sens', () => {
-    const sante = configsSalles.sante // sensibilité forte, cible 19 °C : ±1 / ±2
-    expect(evaluerNiveau('temperature', 19.9, sante)).toBe('normal')
-    expect(evaluerNiveau('temperature', 20, sante)).toBe('attention')
-    expect(evaluerNiveau('temperature', 21, sante)).toBe('alerte')
-    expect(evaluerNiveau('temperature', 17, sante)).toBe('alerte') // trop froid aussi
+    const medecine = configsSalles.medecine // sensibilité forte, cible 19 °C : ±1 / ±2
+    expect(evaluerNiveau('temperature', 19.9, medecine)).toBe('normal')
+    expect(evaluerNiveau('temperature', 20, medecine)).toBe('attention')
+    expect(evaluerNiveau('temperature', 21, medecine)).toBe('alerte')
+    expect(evaluerNiveau('temperature', 17, medecine)).toBe('alerte') // trop froid aussi
     const espace = configsSalles.espace // sensibilité faible, cible 21 °C : ±3 / ±4
     expect(evaluerNiveau('temperature', 23, espace)).toBe('normal')
     expect(evaluerNiveau('temperature', 24, espace)).toBe('attention')
@@ -161,9 +161,9 @@ describe('seuils', () => {
     expect(evaluerNiveau('humidite', 57, energie)).toBe('normal')
     expect(evaluerNiveau('humidite', 58, energie)).toBe('attention')
     expect(evaluerNiveau('humidite', 38, energie)).toBe('alerte')
-    const sante = configsSalles.sante // forte, cible 50 % : ±5 / ±10
-    expect(evaluerNiveau('humidite', 55, sante)).toBe('attention')
-    expect(evaluerNiveau('humidite', 60, sante)).toBe('alerte')
+    const medecine = configsSalles.medecine // forte, cible 50 % : ±5 / ±10
+    expect(evaluerNiveau('humidite', 55, medecine)).toBe('attention')
+    expect(evaluerNiveau('humidite', 60, medecine)).toBe('alerte')
   })
 })
 

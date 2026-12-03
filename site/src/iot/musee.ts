@@ -1,10 +1,13 @@
 // Questions que l'on peut poser sur l'état du musée entier
 // (utilisées par la mascotte, et plus tard par le plan du musée).
 // Uniquement des fonctions pures : faciles à tester.
-import type { Salle } from '../data/salles'
 import { configDe, type ConfigSalle } from './config'
 import { niveauxDe, pireNiveau, type Niveau } from './indicateurs'
 import type { EtatSentinelle } from './simulateur'
+
+// Une salle surveillée par une Sentinelle : son id (le slug de l'aile, ex. « medecine »)
+// et son nom court (ex. « Médecine »)
+export type SalleSurveillee = { id: string; nom: string }
 
 // Résumé d'une salle pour une vue d'ensemble du musée
 export type ResumeSalle = {
@@ -23,7 +26,7 @@ export function niveauSalle(etat: EtatSentinelle, config: ConfigSalle): Niveau {
 
 // Résumé de chaque salle. On reçoit la liste des salles et l'état de
 // chaque Sentinelle (clé = id de la salle). Une salle sans état est ignorée.
-export function etatDuMusee(salles: Salle[], etats: Record<string, EtatSentinelle>): ResumeSalle[] {
+export function etatDuMusee(salles: SalleSurveillee[], etats: Record<string, EtatSentinelle>): ResumeSalle[] {
   const resumes: ResumeSalle[] = []
   for (const salle of salles) {
     const etat = etats[salle.id]

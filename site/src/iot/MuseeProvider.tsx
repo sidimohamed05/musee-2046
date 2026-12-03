@@ -1,8 +1,8 @@
-// Le store global du musée : il simule les 4 salles en même temps,
+// Le store global du musée : il simule les 6 ailes en même temps,
 // pendant toute la visite du site (même quand on change de page).
 // Il entoure toutes les pages (voir main.tsx).
 import { useEffect, useState, type ReactNode } from 'react'
-import { salles } from '../data/salles'
+import { ailes } from '../contenu/ailes'
 import { MuseeContext } from './MuseeContext'
 import { avancerMusee, demarrerMusee, depassementDans } from './simulationMusee'
 
@@ -13,7 +13,8 @@ function MuseeProvider({ children }: { children: ReactNode }) {
   // La fonction passée à useState n'est appelée qu'une fois, au chargement du site
   const [musee, setMusee] = useState(() =>
     demarrerMusee(
-      salles.map((salle) => salle.id),
+      // Une Sentinelle par aile, rangée sous le slug de l'aile (« medecine »…)
+      ailes.map((aile) => aile.slug),
       Math.random,
     ),
   )

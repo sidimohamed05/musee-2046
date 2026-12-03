@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useMuseum } from '../../context/useMuseum'
-import { THEMATIC_ROOMS } from '../../data/rooms'
+import { THEMATIC_ROOMS } from '../../../contenu/donnees/rooms'
 import {
   ASK_AGAIN_LINE,
   FREE_LINE,

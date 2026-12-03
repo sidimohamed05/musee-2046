@@ -1,4 +1,4 @@
-import type { Certitude, Exhibition, ExhibitionReference, RoomId, TimePeriod } from '../../types/museum'
+import type { Certitude, Exhibition, ExhibitionReference, RoomId, TimePeriod } from '../types'
 
 /**
  * Outils d'écriture des fiches du Musée du Futur 2046.

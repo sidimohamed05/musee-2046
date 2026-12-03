@@ -13,7 +13,8 @@ import * as T from './textes'
 // --- Les données reçues -----------------------------------------------------------
 
 // Les pages du site
-export type Page = 'accueil' | 'salles' | 'salle' | 'visite' | 'introuvable'
+// (« salle » = la page d'une aile, /salles/medecine ; « fiche » = /salles/medecine/crispr…)
+export type Page = 'accueil' | 'salles' | 'salle' | 'fiche' | 'visite' | 'introuvable'
 
 // Événements signalés par les pages (voir useMascotte().signaler)
 export type Evenement =
@@ -26,7 +27,8 @@ export type EvenementDate = Evenement & { a: number }
 // Tout ce que Lumen sait de la situation
 export type Contexte = {
   page: Page
-  idSalle?: string // sur /salles/:id (salle existante)
+  idSalle?: string // sur /salles/:aile et /salles/:aile/:fiche (aile existante) : le slug de l'aile
+  slugFiche?: string // sur /salles/:aile/:fiche
   cheminInconnu?: string // sur une page 404 : l'adresse tapée
   etapeVisite?: { index: number; total: number } // sur /visite
   secondesInactivite: number // depuis le dernier mouvement de souris, touche, toucher ou défilement
@@ -60,11 +62,13 @@ const RANG: Record<Gravite, number> = { info: 0, conseil: 1, attention: 2 }
 
 // --- Outils : adresse → page, et suggestion de salle -------------------------------
 
-// Devine la page à partir de l'adresse (ex. « /salles/espace »)
+// Devine la page à partir de l'adresse (ex. « /salles/espace »).
+// Pour une fiche (/salles/espace/le-telescope…), on vérifie seulement l'aile :
+// Lumen ne connaît pas la liste des 104 fiches (elle est chargée avec la page).
 export function pageDepuisChemin(
   chemin: string,
   idsSalles: string[],
-): { page: Page; idSalle?: string; cheminInconnu?: string } {
+): { page: Page; idSalle?: string; slugFiche?: string; cheminInconnu?: string } {
   // On enlève le « / » final éventuel : « /salles/ » = « /salles »
   const propre = chemin.length > 1 ? chemin.replace(/\/+$/, '') : chemin
   if (propre === '/' || propre === '') return { page: 'accueil' }
@@ -72,8 +76,12 @@ export function pageDepuisChemin(
   if (propre === '/visite') return { page: 'visite' }
 
   const morceaux = propre.split('/') // « /salles/espace » → ['', 'salles', 'espace']
-  if (morceaux.length === 3 && morceaux[1] === 'salles' && idsSalles.includes(morceaux[2])) {
+  const aileConnue = morceaux[1] === 'salles' && idsSalles.includes(morceaux[2])
+  if (aileConnue && morceaux.length === 3) {
     return { page: 'salle', idSalle: morceaux[2] }
+  }
+  if (aileConnue && morceaux.length === 4 && morceaux[3] !== '') {
+    return { page: 'fiche', idSalle: morceaux[2], slugFiche: morceaux[3] }
   }
   return { page: 'introuvable', cheminInconnu: propre }
 }
@@ -146,6 +154,11 @@ export function suggererSalle(chemin: string, salles: { id: string; nom: string 
 }
 
 // --- Les règles : chacune propose un message, ou null ------------------------------
+
+// Vrai si la personne est dans une aile : sur sa page ou sur l'une de ses fiches
+function dansUneAile(contexte: Contexte): boolean {
+  return contexte.page === 'salle' || contexte.page === 'fiche'
+}
 // (Elles reçoivent aussi la mémoire, pour les messages « une seule fois ».)
 
 type Regle = (contexte: Contexte, memoire: Memoire, reglages: Reglages, maintenant: number) => Message | null
@@ -174,7 +187,7 @@ const regleIntrouvable: Regle = (contexte) => {
 
 // Situation 2 (l'aide utile) : salle saturée ou en alerte → proposer la salle la plus calme
 const regleSalleSaturee: Regle = (contexte) => {
-  if (contexte.page !== 'salle') return null
+  if (!dansUneAile(contexte)) return null
   const salle = contexte.musee.find((s) => s.id === contexte.idSalle)
   if (!salle) return null
 
@@ -243,7 +256,7 @@ const regleAstuceFleches: Regle = (contexte, memoire, _reglages, maintenant) => 
 
 // Situation 4b : inactif dans une salle, en mode Bavarde → une anecdote
 const regleAnecdote: Regle = (contexte, memoire, reglages, maintenant) => {
-  if (reglages.niveau !== 'bavarde' || contexte.page !== 'salle' || !contexte.idSalle) return null
+  if (reglages.niveau !== 'bavarde' || !dansUneAile(contexte) || !contexte.idSalle) return null
   if (!estInactif(contexte, memoire, maintenant)) return null
 
   // Première anecdote de la salle qui n'a pas été racontée récemment

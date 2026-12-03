@@ -43,7 +43,6 @@ import {
   type ChartOptions,
 } from 'chart.js'
 import { Line } from 'react-chartjs-2'
-import type { Salle } from '../data/salles'
 import { configDe, type ConfigSalle } from './config'
 import {
   formaterNombre,
@@ -58,7 +57,7 @@ import {
 } from './indicateurs'
 import type { Evenement, Gravite } from './journal'
 import { ACTIONS, formaterHeure, type Actions, type CleAction, type EtatSentinelle } from './simulateur'
-import { niveauSalle } from './musee'
+import { niveauSalle, type SalleSurveillee } from './musee'
 import { useSentinelle, type Point } from './useSentinelle'
 import { useMascotte } from '../mascotte/MascotteContext'
 
@@ -444,7 +443,7 @@ function Courbes({ historique }: { historique: Point[] }) {
 
 const textesSensibilite = { faible: 'faible', moyenne: 'moyenne', forte: 'forte (œuvres très fragiles)' }
 
-function Sentinelle({ salle }: { salle: Salle }) {
+function Sentinelle({ salle }: { salle: SalleSurveillee }) {
   const config = configDe(salle.id)
   const { etat, historique, enPause, basculerPause, simulerDepassement } = useSentinelle(salle.id)
   const indicateurs = indicateursPour(config)
@@ -487,7 +486,7 @@ function Sentinelle({ salle }: { salle: Salle }) {
               Objet connecté · Données simulées en direct
             </p>
             <h2 id="titre-sentinelle" ref={titreRef} tabIndex={-1} className="mt-3 text-3xl sm:text-4xl">
-              Sentinelle · Climat de la salle
+              Sentinelle · Climat de l’aile
             </h2>
           </div>
           <p className={`border px-3 py-2 ${stylesNiveau[niveauGlobal].carte}`}>
@@ -497,7 +496,7 @@ function Sentinelle({ salle }: { salle: Salle }) {
 
         {/* Une phrase d'identité */}
         <p className="mt-4 max-w-3xl leading-relaxed text-ivoire-doux">
-          Elle mesure la température, l’humidité, le CO₂ et la fréquentation de la salle {salle.nom} (
+          Elle mesure la température, l’humidité, le CO₂ et la fréquentation de l’aile {salle.nom} (
           {config.emplacement.toLowerCase()}) pour protéger les œuvres fragiles et le confort des visiteurs.
         </p>
 
@@ -569,7 +568,7 @@ function Sentinelle({ salle }: { salle: Salle }) {
                 <div>
                   <dt className="text-or">Où elle est installée</dt>
                   <dd className="text-ivoire-doux">
-                    Salle {salle.nom} ({config.surfaceM2} m², {config.visiteursMax} visiteurs prévus au maximum) :{' '}
+                    Aile {salle.nom} ({config.surfaceM2} m², {config.visiteursMax} visiteurs prévus au maximum) :{' '}
                     {config.emplacement.toLowerCase()}.
                   </dd>
                 </div>

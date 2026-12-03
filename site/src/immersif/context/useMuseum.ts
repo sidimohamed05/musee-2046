@@ -4,7 +4,7 @@ import type {
   NavigationMode,
   RoomId,
   VisitorPassport,
-} from '../types/museum'
+} from '../../contenu/donnees/types'
 
 export interface MuseumContextValue {
   stage: ExperienceStage

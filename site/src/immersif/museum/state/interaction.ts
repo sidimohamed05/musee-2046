@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import type { RoomId } from '../../types/museum'
+import type { RoomId } from '../../../contenu/donnees/types'
 
 /**
  * What the visitor can interact with right now, and what they are focused on.

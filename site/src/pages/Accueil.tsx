@@ -73,13 +73,14 @@ function Accueil() {
         </div>
       </section>
 
-      {/* Les 4 galeries */}
+      {/* Les 6 ailes du musée */}
       <section className="conteneur pt-24">
         <Apparition>
           <p className="surtitre text-or">Plan du musée</p>
-          <h2 className="mt-3 text-4xl sm:text-5xl">Quatre galeries</h2>
+          <h2 className="mt-3 text-4xl sm:text-5xl">Six ailes</h2>
           <p className="mt-4 max-w-xl text-ivoire-doux">
-            Chaque salle expose trois œuvres et possède sa Sentinelle, qui veille sur le climat de la salle.
+            Chaque aile parcourt quarante ans, de 2006 à 2046, et possède sa Sentinelle, qui veille sur le climat de
+            l’aile.
           </p>
         </Apparition>
         <div className="mt-12">

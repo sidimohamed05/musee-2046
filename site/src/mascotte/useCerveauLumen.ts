@@ -6,7 +6,7 @@
 // 3. fait parler Lumen avec dire().
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
-import { salles } from '../data/salles'
+import { ailes } from '../contenu/ailes'
 import { configDe } from '../iot/config'
 import { evaluerNiveau } from '../iot/indicateurs'
 import { etatDuMusee } from '../iot/musee'
@@ -14,6 +14,10 @@ import { useMusee } from '../iot/MuseeContext'
 import type { EtatSentinelle } from '../iot/simulateur'
 import { useMascotte } from './MascotteContext'
 import { choisirMessage, MEMOIRE_VIDE, pageDepuisChemin, type Contexte, type Memoire } from './regles'
+
+// Les 6 ailes, telles que Lumen et la Sentinelle les connaissent :
+// id = slug de l'adresse (« medecine »), nom = nom court (« Médecine »)
+const SALLES = ailes.map((aile) => ({ id: aile.slug, nom: aile.nomCourt }))
 
 // Fréquence à laquelle Lumen « réfléchit »
 const INTERVALLE_REFLEXION_MS = 2000
@@ -60,10 +64,7 @@ export function useCerveauLumen() {
       const maintenant = Date.now()
 
       // Où est la personne ?
-      const lieu = pageDepuisChemin(
-        pathname,
-        salles.map((s) => s.id),
-      )
+      const lieu = pageDepuisChemin(pathname, SALLES.map((s) => s.id))
 
       // État de toutes les salles, et détails de la salle actuelle
       const etats: Record<string, EtatSentinelle> = {}
@@ -87,7 +88,7 @@ export function useCerveauLumen() {
         ...lieu,
         etapeVisite,
         secondesInactivite: (maintenant - derniereActivite.current) / 1000,
-        musee: etatDuMusee(salles, etats),
+        musee: etatDuMusee(SALLES, etats),
         co2EnAlerte,
         ventilationActive,
         evenements,

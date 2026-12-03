@@ -1,4 +1,4 @@
-// Paramètres de la Sentinelle pour chaque salle du musée.
+// Paramètres de la Sentinelle pour chaque aile du musée.
 // Pour régler la simulation d'une salle, il suffit de changer les nombres ici.
 
 // Heures d'ouverture du musée, en minutes depuis minuit
@@ -22,24 +22,37 @@ export type ConfigSalle = {
   humiditeCible: number // humidité normale de la salle (%)
 }
 
-// Une configuration par salle (la clé est l'id de la salle dans data/salles.ts)
+// Une configuration par aile du musée (la clé est le slug de l'aile, voir contenu/ailes.ts).
+// Chaque réglage suit ce qui est exposé dans l'aile.
 export const configsSalles: Record<string, ConfigSalle> = {
-  energie: {
-    emplacement: 'Mur du fond, à 1,5 m du sol, loin des fenêtres',
-    surfaceM2: 200,
-    visiteursMax: 80,
-    sensibilite: 'moyenne',
-    temperatureCible: 20,
-    humiditeCible: 50,
-  },
-  sante: {
-    emplacement: 'Près des vitrines d’échantillons, à 1,5 m du sol',
+  // Aile I : échantillons biologiques, documents et prothèses fragiles
+  medecine: {
+    emplacement: 'Près des vitrines d’échantillons biologiques, à 1,5 m du sol',
     surfaceM2: 120,
     visiteursMax: 45,
-    sensibilite: 'forte', // documents anciens et échantillons fragiles
-    temperatureCible: 19,
+    sensibilite: 'forte', // échantillons fragiles : climat très stable
+    temperatureCible: 19, // un peu plus frais pour les échantillons
     humiditeCible: 50,
   },
+  // Aile II : ordinateurs, robots et maquettes électroniques
+  technologie: {
+    emplacement: 'Entre les vitrines d’ordinateurs et de robots, à 1,5 m du sol',
+    surfaceM2: 180,
+    visiteursMax: 70,
+    sensibilite: 'moyenne',
+    temperatureCible: 20,
+    humiditeCible: 45, // l'électronique préfère un air un peu sec
+  },
+  // Aile III : la Biosphère et son mur végétal
+  environnement: {
+    emplacement: 'Loin du mur végétal (il fausserait l’humidité), à 1,5 m du sol',
+    surfaceM2: 220,
+    visiteursMax: 85,
+    sensibilite: 'moyenne', // herbiers et instruments de mesure
+    temperatureCible: 20,
+    humiditeCible: 55, // les plantes vivantes aiment un air plus humide
+  },
+  // Aile IV : grandes maquettes de fusées et de satellites
   espace: {
     emplacement: 'Sous la maquette de fusée, au centre de la salle',
     surfaceM2: 300,
@@ -48,13 +61,23 @@ export const configsSalles: Record<string, ConfigSalle> = {
     temperatureCible: 21,
     humiditeCible: 45,
   },
-  numerique: {
-    emplacement: 'À côté des vitrines d’appareils électroniques',
-    surfaceM2: 150,
-    visiteursMax: 60,
+  // Aile V : l'Agora, lieu de débats, avec livres et documents d'archives
+  societe: {
+    emplacement: 'Au fond de l’Agora, loin des gradins, à 1,5 m du sol',
+    surfaceM2: 250,
+    visiteursMax: 100, // la plus grande foule : conférences et débats
+    sensibilite: 'moyenne', // livres et affiches : ni trop sec, ni trop humide
+    temperatureCible: 20,
+    humiditeCible: 50,
+  },
+  // Aile VI : le Jardin solaire, sous une verrière
+  energie: {
+    emplacement: 'À l’ombre de la canopée solaire, à 1,5 m du sol',
+    surfaceM2: 200,
+    visiteursMax: 80,
     sensibilite: 'moyenne',
     temperatureCible: 20,
-    humiditeCible: 45, // l'électronique préfère un air un peu sec
+    humiditeCible: 50,
   },
 }
 
