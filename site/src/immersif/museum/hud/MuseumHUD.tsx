@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react'
+import { trouverAile } from '../../../contenu/ailes'
 import { reglagesLumen, useReglagesLumen } from '../../../mascotte/reglagesPartages'
+import { PHRASES_CLIPPY } from '../../../mascotte/textes'
+import { CerveauLumen3D } from '../journey/CerveauLumen3D'
+import { transitTo } from '../journey/actions'
 import type { Zone } from '../config/layout'
 import { ROOM_SPECS } from '../config/roomSpecs'
 import { WING_IDENTITY } from '../config/wings'
@@ -7,6 +11,7 @@ import { useHasMoved, useZone } from '../state/navigation'
 import { useFocus } from '../state/interaction'
 import { journey, useJourney } from '../state/journey'
 import { LumenCaption } from './LumenCaption'
+import { PlaqueClimat } from './PlaqueClimat'
 import { ReglagesLumen3D } from './ReglagesLumen3D'
 import { ExhibitPlacard } from './ExhibitPlacard'
 import { InteractionPrompt } from './InteractionPrompt'
@@ -121,6 +126,27 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
   }, [arrived, phase])
   const canUsePanels = arrived && phase !== 'intro' && phase !== 'arriving'
 
+  // Bouton sous la bulle de Lumen : la navette vers une aile (« /salles/espace »),
+  // ou le bilan de la visite (« #bilan »)
+  function suivreAction(vers: string) {
+    if (vers === '#bilan') {
+      setPanel('summary')
+      return
+    }
+    const aile = trouverAile(vers.replace('/salles/', ''))
+    if (!aile) return
+    journey.say(null)
+    transitTo(aile.id, reducedMotion, setVeil)
+  }
+
+  // Mode Clippy : petite démonstration immédiate (sauf en silence)
+  function changerModeClippy(actif: boolean) {
+    reglagesLumen.modifier({ modeClippy: actif })
+    if (actif && !reglagesLumen.lire().silence) {
+      journey.say(PHRASES_CLIPPY[0], 'lumen', { gravite: 'conseil', id: 'clippy-0', reponse: true })
+    }
+  }
+
   // Arrival title card: appears with the dolly, then yields the room
   const [titleVisible, setTitleVisible] = useState(false)
   useEffect(() => {
@@ -153,7 +179,7 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
         aria-label="Commandes du musée"
         className="pointer-events-auto absolute top-6 right-6 flex items-center gap-4 sm:top-8 sm:right-9 sm:gap-6"
       >
-        <ReglagesLumen3D onClippy={(actif) => reglagesLumen.modifier({ modeClippy: actif })} />
+        <ReglagesLumen3D onClippy={changerModeClippy} />
         <button
           type="button"
           onClick={() => journey.set({ sound: !sound })}
@@ -260,8 +286,17 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
         </div>
       )}
 
+      {/* Plaque « Climat de l'aile » (Sentinelle), seulement dans une aile */}
+      {canUsePanels && zone.kind === 'room' && !focus && (
+        <div className="absolute top-24 left-6 sm:top-36 sm:left-9">
+          <PlaqueClimat roomId={zone.roomId} />
+        </div>
+      )}
+
       <InteractionPrompt isTouch={isTouch} />
-      <LumenCaption isTouch={isTouch} />
+      <LumenCaption isTouch={isTouch} onAction={suivreAction} />
+      {/* Le cerveau de Lumen (n'affiche rien) */}
+      {arrived && <CerveauLumen3D />}
       <ExhibitPlacard />
 
       {isTouch && arrived && !panel && <TouchJoystick />}

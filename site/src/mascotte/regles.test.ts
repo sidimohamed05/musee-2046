@@ -5,6 +5,9 @@ import { REGLAGES_PAR_DEFAUT, type Reglages } from './reglages'
 import {
   choisirMessage,
   DELAI_BAVARDE_MS,
+  DELAI_PERDU_S,
+  INACTIVITE_S,
+  lignesAccueil,
   DELAI_NORMALE_MS,
   distanceLevenshtein,
   MEMOIRE_VIDE,
@@ -14,6 +17,7 @@ import {
   retenir,
   suggererSalle,
   type Contexte,
+  type Contexte3D,
   type Memoire,
 } from './regles'
 
@@ -319,5 +323,132 @@ describe('anti-pénibilité', () => {
     expect(memoire.dernierNonAttention).toBe(T0)
     expect(memoire.affiche).toEqual({ id: 'visite-terminee', gravite: 'info' })
     expect(avant.dits).toEqual({})
+  })
+})
+
+// --- Le musée 3D (/immersif) -----------------------------------------------------------
+
+describe('musée 3D', () => {
+  // Visiteur en exploration libre dans le musée 3D, par défaut dans la rotonde
+  function en3D(modif3d: Partial<Contexte3D> = {}, modif: Partial<Contexte> = {}): Contexte {
+    return contexte({
+      page: 'immersif',
+      musee3d: {
+        phase: 'libre',
+        zone: 'rotonde',
+        ficheOuverte: false,
+        chocsRecents: 0,
+        secondesSansAile: 0,
+        ailesVisitees: 0,
+        ...modif3d,
+      },
+      ...modif,
+    })
+  }
+  // Dans l'aile Médecine
+  const dansMedecine = (modif3d: Partial<Contexte3D> = {}, modif: Partial<Contexte> = {}) =>
+    en3D({ zone: 'aile', ...modif3d }, { idSalle: 'medecine', ...modif })
+
+  it('a. accueil : tout, la seule question en Discrète, rien en Silence', () => {
+    const lignes = ['Bienvenue.', 'Six ailes.', 'Visite guidée ou exploration libre ?']
+    expect(lignesAccueil(reglages(), lignes)).toEqual(lignes)
+    expect(lignesAccueil(reglages({ niveau: 'bavarde' }), lignes)).toEqual(lignes)
+    expect(lignesAccueil(reglages({ niveau: 'discrete' }), lignes)).toEqual(['Visite guidée ou exploration libre ?'])
+    expect(lignesAccueil(reglages({ silence: true }), lignes)).toEqual([])
+  })
+
+  it('b. aile saturée → l’aile la plus calme, vrais chiffres, et la navette pour y aller', () => {
+    const message = choisir(dansMedecine({}, { musee: museeMedecineSaturee() }))
+    expect(message?.gravite).toBe('attention')
+    expect(message?.texte).toContain('L’aile Médecine est saturée (47 visiteurs, 104\u00a0% de sa capacité).')
+    expect(message?.texte).toContain('L’aile Espace est bien plus calme\u00a0: 12 visiteurs, 10\u00a0% de sa capacité.')
+    expect(message?.action).toEqual({ libelle: 'Prendre la navette vers l’aile Espace', vers: '/salles/espace' })
+  })
+
+  it('b. hors d’une aile (rotonde), ou dans une aile calme : rien', () => {
+    expect(choisir(en3D({}, { idSalle: 'medecine', musee: museeMedecineSaturee() }))).toBeNull()
+    expect(choisir(dansMedecine())).toBeNull()
+  })
+
+  it('b. « Simuler un dépassement » : Lumen répond à chaque fois, même déjà dit, même en silence', () => {
+    const c = dansMedecine({}, { musee: museeMedecineSaturee() })
+    const premier = choisirMessage(c, MEMOIRE_VIDE, reglages(), T0)
+    expect(premier.message?.id).toBe('salle-saturee-medecine')
+    // une minute plus tard, nouvelle simulation : déjà dit, mais c'est une demande du visiteur
+    const plusTard = T0 + 60_000
+    const simule = { ...c, evenements: [{ type: 'depassement-simule' as const, idSalle: 'medecine', a: plusTard }] }
+    const memoire = { ...premier.memoire, affiche: null }
+    expect(choisir(simule, memoire, reglages(), plusTard)?.reponse).toBe(true)
+    expect(choisir(simule, memoire, reglages({ silence: true }), plusTard)?.texte).toContain('L’aile Espace est bien plus calme')
+    // sans simulation, pas de répétition avant 5 minutes
+    expect(choisir(c, memoire, reglages(), plusTard)).toBeNull()
+  })
+
+  it('c. 60 s immobile devant une fiche → « Entrée pour découvrir » (une fois par fiche)', () => {
+    const fiche = { id: 'medicine-crispr', titre: 'CRISPR-Cas9' }
+    const inactif = (s: number) => dansMedecine({ ficheDevant: fiche }, { secondesInactivite: s })
+    expect(choisir(inactif(INACTIVITE_S - 1))).toBeNull()
+    const message = choisir(inactif(INACTIVITE_S))
+    expect(message?.id).toBe('invite-fiche-medicine-crispr')
+    expect(message?.texte).toContain('Appuyez sur Entrée pour découvrir')
+    // fiche déjà ouverte : rien
+    expect(choisir(dansMedecine({ ficheDevant: fiche, ficheOuverte: true }, { secondesInactivite: 90 }))).toBeNull()
+  })
+
+  it('c. en Bavarde, une anecdote de l’aile ; en Discrète, rien', () => {
+    const c = dansMedecine({ ficheDevant: { id: 'x', titre: 'X' } }, { secondesInactivite: 70 })
+    expect(choisir(c, MEMOIRE_VIDE, reglages({ niveau: 'bavarde' }))?.id).toBe('anecdote-medecine-0')
+    expect(choisir(c, MEMOIRE_VIDE, reglages({ niveau: 'discrete' }))).toBeNull()
+  })
+
+  it('d. visiteur perdu (3 chocs, ou longtemps sans entrer dans une aile) → la navette, UNE SEULE FOIS', () => {
+    expect(choisir(en3D({ chocsRecents: 2 }))).toBeNull()
+    const perdu = choisirMessage(en3D({ chocsRecents: 3 }), MEMOIRE_VIDE, reglages(), T0)
+    expect(perdu.message?.texte).toContain('Appuyez sur T pour la navette')
+    // même une heure plus tard, plus jamais
+    const plusTard = T0 + 3_600_000
+    const memoire = { ...perdu.memoire, affiche: null }
+    expect(choisir(en3D({ chocsRecents: 5 }), memoire, reglages(), plusTard)).toBeNull()
+    expect(choisir(en3D({ secondesSansAile: DELAI_PERDU_S + 60 }), memoire, reglages(), plusTard)).toBeNull()
+    // première fois par le temps passé sans entrer dans une aile
+    expect(choisir(en3D({ secondesSansAile: DELAI_PERDU_S - 1 }))).toBeNull()
+    expect(choisir(en3D({ secondesSansAile: DELAI_PERDU_S }))?.id).toBe('perdu')
+  })
+
+  it('e. passeport complet (6 ailes) → bravo et bilan, une seule fois', () => {
+    expect(choisir(en3D({ ailesVisitees: 5 }))).toBeNull()
+    const bravo = choisirMessage(en3D({ ailesVisitees: 6 }), MEMOIRE_VIDE, reglages(), T0)
+    expect(bravo.message?.action?.vers).toBe('#bilan')
+    expect(choisir(en3D({ ailesVisitees: 6 }), { ...bravo.memoire, affiche: null }, reglages(), T0 + 3_600_000)).toBeNull()
+  })
+
+  it('Silence : rien de lui-même, même une aile saturée ou un visiteur perdu', () => {
+    const silence = reglages({ silence: true })
+    expect(choisir(dansMedecine({}, { musee: museeMedecineSaturee() }), MEMOIRE_VIDE, silence)).toBeNull()
+    expect(choisir(en3D({ chocsRecents: 4 }), MEMOIRE_VIDE, silence)).toBeNull()
+    expect(choisir(dansMedecine({ ficheDevant: { id: 'x', titre: 'X' } }, { secondesInactivite: 90 }), MEMOIRE_VIDE, silence)).toBeNull()
+  })
+
+  it('Discrète : l’aile saturée (un problème) oui, les conseils non', () => {
+    const discrete = reglages({ niveau: 'discrete' })
+    expect(choisir(dansMedecine({}, { musee: museeMedecineSaturee() }), MEMOIRE_VIDE, discrete)?.gravite).toBe('attention')
+    expect(choisir(en3D({ chocsRecents: 4 }), MEMOIRE_VIDE, discrete)).toBeNull()
+    expect(choisir(en3D({ ailesVisitees: 6 }), MEMOIRE_VIDE, discrete)).toBeNull()
+  })
+
+  it('pendant la visite guidée, Lumen ne coupe pas la parole (sauf problème)', () => {
+    expect(choisir(en3D({ phase: 'guidee', chocsRecents: 4 }))).toBeNull()
+    expect(choisir(en3D({ phase: 'guidee', ailesVisitees: 6 }))).toBeNull()
+  })
+
+  it('délai anti-pénibilité : pas deux conseils de suite en moins de 45 s (Normale)', () => {
+    const fiche = { id: 'medicine-crispr', titre: 'CRISPR-Cas9' }
+    const perdu = choisirMessage(en3D({ chocsRecents: 3 }), MEMOIRE_VIDE, reglages(), T0)
+    const memoire = { ...perdu.memoire, affiche: null }
+    const c = dansMedecine({ ficheDevant: fiche }, { secondesInactivite: 61 })
+    expect(choisir(c, memoire, reglages(), T0 + 30_000)).toBeNull()
+    expect(choisir(c, memoire, reglages(), T0 + DELAI_NORMALE_MS + 1)).toBeNull() // il a parlé pendant la pause
+    const pause = dansMedecine({ ficheDevant: fiche }, { secondesInactivite: 61 })
+    expect(choisir(pause, memoire, reglages(), T0 + 61_000 + 1000)?.id).toBe('invite-fiche-medicine-crispr')
   })
 })

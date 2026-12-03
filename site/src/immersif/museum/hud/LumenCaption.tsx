@@ -26,7 +26,7 @@ const TITRES = { info: 'Lumen', conseil: 'Lumen · Conseil', attention: 'Lumen �
  * Le texte s'affiche TOUJOURS, que la voix soit activée ou non.
  * Juste en dessous : les quelques choix qui appartiennent au moment présent.
  */
-export function LumenCaption({ isTouch }: { isTouch: boolean }) {
+export function LumenCaption({ isTouch, onAction }: { isTouch: boolean; onAction: (vers: string) => void }) {
   const { caption, phase, tourStep, tourPaused } = useJourney()
   // Pendant la lecture d'une fiche (à droite), la bulle passe sur la moitié gauche
   const focus = useFocus()
@@ -34,7 +34,7 @@ export function LumenCaption({ isTouch }: { isTouch: boolean }) {
   const long = (caption?.text.length ?? 0) > 200
   const { selectNavigationMode, reducedMotion } = useMuseum()
   // « Réduire » : bulle plus petite, sans portrait (le texte reste affiché)
-  const { reduite, silence } = useReglagesLumen()
+  const { reduite, silence, modeClippy } = useReglagesLumen()
 
   const leaveTour = () => {
     director.stop()
@@ -67,17 +67,32 @@ export function LumenCaption({ isTouch }: { isTouch: boolean }) {
           >
             {/* Portrait de Lumen (décoratif : son nom est écrit juste à côté) */}
             {!reduite && (
-              <Lumen
-                etat={silence ? 'silence' : attention ? 'attention' : 'parle'}
-                className={`h-14 w-12 shrink-0 ${reducedMotion ? 'lumen-immobile' : ''}`}
-              />
+              // Mode Clippy : il s'agite pour attirer l'attention (exprès)
+              <div className={`shrink-0 ${modeClippy && !silence && !reducedMotion ? 'lumen-clippy' : ''}`}>
+                <Lumen
+                  etat={silence ? 'silence' : attention ? 'attention' : 'parle'}
+                  className={`h-14 w-12 ${reducedMotion ? 'lumen-immobile' : ''}`}
+                />
+              </div>
             )}
-            <p className={`font-museum-serif leading-snug text-[#f4f8fc] ${taille}`}>
-              <span className={`mb-1 block font-museum-ui text-[0.6rem] tracking-[0.4em] uppercase ${attention ? 'text-[#f2a65a]' : 'text-[#c9a35a]'}`}>
-                {TITRES[caption.gravite]}
-              </span>
-              {caption.text}
-            </p>
+            <div>
+              <p className={`font-museum-serif leading-snug text-[#f4f8fc] ${taille}`}>
+                <span className={`mb-1 block font-museum-ui text-[0.6rem] tracking-[0.4em] uppercase ${attention ? 'text-[#f2a65a]' : 'text-[#c9a35a]'}`}>
+                  {TITRES[caption.gravite]}
+                </span>
+                {caption.text}
+              </p>
+              {/* Bouton facultatif : la navette vers l'aile proposée, ou le bilan */}
+              {caption.action && (
+                <button
+                  type="button"
+                  onClick={() => caption.action && onAction(caption.action.vers)}
+                  className="pointer-events-auto mt-3 border border-[#c9a35a]/70 px-4 py-2 font-museum-ui text-[0.62rem] tracking-[0.24em] text-[#f4ead6] uppercase transition-colors hover:bg-[#c9a35a]/15"
+                >
+                  {caption.action.libelle}
+                </button>
+              )}
+            </div>
           </div>
         )}
         {/* Simple information du musée (sans Lumen) */}

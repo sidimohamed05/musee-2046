@@ -46,6 +46,20 @@ export function texteSalleMoinsChargee(nom: string, visiteurs: number, taux: num
 export function actionAllerEnSalle(nom: string): string {
   return `Aller dans l’aile ${nom}`
 }
+// Dans le musée 3D : on y va en navette
+export function actionNavette(nom: string): string {
+  return `Prendre la navette vers l’aile ${nom}`
+}
+
+// --- Musée 3D ---
+export function texteInviteFiche(titre: string): string {
+  return `« ${titre} » vous intrigue ? Appuyez sur Entrée pour découvrir sa fiche.`
+}
+export const TEXTE_PERDU =
+  'Vous cherchez votre chemin ? Appuyez sur T pour la navette : elle vous dépose devant l’aile de votre choix. En 2046, on ne se perd plus que par plaisir.'
+export const TEXTE_PASSEPORT_COMPLET =
+  'Les six ailes sont visitées : votre passeport est complet ! Peu de voyageurs du temps en font autant en une seule nuit.'
+export const ACTION_BILAN = 'Voir le bilan de ma visite'
 
 // --- Erreur 404 ---
 export function texteSalleIntrouvable(nomPropose: string): string {

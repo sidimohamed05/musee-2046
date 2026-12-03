@@ -113,7 +113,9 @@ export function LumenRobot({ reducedMotion }: { reducedMotion: boolean }) {
     }
     // Flottement léger, comme un projecteur suspendu dans l'air
     corps.current.position.y = HAUTEUR + Math.sin(e.temps * 0.9) * 0.06
-    corps.current.rotation.z = Math.sin(e.temps * 0.6) * 0.04
+    // Mode Clippy : il s'agite pour attirer l'attention (exprès)
+    const clippy = reglagesLumen.lire().modeClippy && !eteint
+    corps.current.rotation.z = clippy ? Math.sin(e.temps * 7) * 0.14 : Math.sin(e.temps * 0.6) * 0.04
     // Il se tourne doucement vers le visiteur (la caméra)
     const groupe = corps.current.parent
     if (groupe) {

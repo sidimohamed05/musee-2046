@@ -60,6 +60,14 @@ Ses réglages sont les mêmes partout (`mascotte/reglagesPartages.ts`, sauvegard
   (masculine si possible), jamais avant un premier clic ou une première touche
   (`mascotte/voix.ts`). Le texte reste toujours affiché.
 
+Son « cerveau » est un moteur de règles en fonctions pures, testé (`mascotte/regles.ts`). Dans le
+musée 3D (`immersif/museum/journey/CerveauLumen3D.tsx`), il connaît l'aile où l'on se trouve,
+la fiche regardée, l'inactivité et le passeport : il propose l'aile la plus calme quand une
+Sentinelle est en alerte ou pleine à 90 %, invite à ouvrir une fiche après une minute
+d'immobilité, rappelle la navette (touche T) à un visiteur perdu, une seule fois, et félicite quand
+les six ailes sont visitées. Dans une aile, la plaque « Climat de l'aile » montre la Sentinelle et
+permet de « Simuler un dépassement ».
+
 ## Crédits
 
 Le **musée 3D** (`site/src/immersif/`) a été réalisé par un coéquipier, dans le projet

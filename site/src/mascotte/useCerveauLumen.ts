@@ -12,18 +12,36 @@ import { evaluerNiveau } from '../iot/indicateurs'
 import { etatDuMusee } from '../iot/musee'
 import { useMusee } from '../iot/MuseeContext'
 import type { EtatSentinelle } from '../iot/simulateur'
+import type { EtatMusee } from '../iot/simulationMusee'
 import { useMascotte } from './MascotteContext'
 import { choisirMessage, MEMOIRE_VIDE, pageDepuisChemin, type Contexte, type Memoire } from './regles'
 
 // Les 6 ailes, telles que Lumen et la Sentinelle les connaissent :
 // id = slug de l'adresse (« medecine »), nom = nom court (« Médecine »)
-const SALLES = ailes.map((aile) => ({ id: aile.slug, nom: aile.nomCourt }))
+export const SALLES = ailes.map((aile) => ({ id: aile.slug, nom: aile.nomCourt }))
+
+// Ce que Lumen a besoin de savoir des Sentinelles : le résumé de toutes les
+// ailes, et, pour l'aile où se trouve la personne, le CO₂ et la ventilation.
+// (Utilisé ici et par le cerveau de Lumen dans le musée 3D.)
+export function etatPourLumen(
+  musee: EtatMusee,
+  idSalle: string | undefined,
+): Pick<Contexte, 'musee' | 'co2EnAlerte' | 'ventilationActive'> {
+  const etats: Record<string, EtatSentinelle> = {}
+  for (const [id, salle] of Object.entries(musee.salles)) etats[id] = salle.etat
+  const etatSalle = idSalle ? etats[idSalle] : undefined
+  const co2EnAlerte =
+    etatSalle !== undefined && evaluerNiveau('co2', etatSalle.mesures.co2, configDe(idSalle ?? '')) === 'alerte'
+  // Pendant la panne simulée, la ventilation est coupée : elle ne compte pas
+  const ventilationActive = etatSalle !== undefined && etatSalle.actions.ventilation && !etatSalle.incident
+  return { musee: etatDuMusee(SALLES, etats), co2EnAlerte, ventilationActive }
+}
 
 // Fréquence à laquelle Lumen « réfléchit »
 const INTERVALLE_REFLEXION_MS = 2000
 
 // Ce qui compte comme une activité de la personne
-const ACTIVITES = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'] as const
+export const ACTIVITES = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'] as const
 
 export function useCerveauLumen() {
   const { pathname } = useLocation()
@@ -66,15 +84,6 @@ export function useCerveauLumen() {
       // Où est la personne ?
       const lieu = pageDepuisChemin(pathname, SALLES.map((s) => s.id))
 
-      // État de toutes les salles, et détails de la salle actuelle
-      const etats: Record<string, EtatSentinelle> = {}
-      for (const [id, salle] of Object.entries(musee.salles)) etats[id] = salle.etat
-      const etatSalle = lieu.idSalle ? etats[lieu.idSalle] : undefined
-      const co2EnAlerte =
-        etatSalle !== undefined &&
-        evaluerNiveau('co2', etatSalle.mesures.co2, configDe(lieu.idSalle ?? '')) === 'alerte'
-      // Pendant la panne simulée, la ventilation est coupée : elle ne compte pas
-      const ventilationActive = etatSalle !== undefined && etatSalle.actions.ventilation && !etatSalle.incident
 
       // Étape de la visite guidée : le dernier événement « visite-etape »
       let etapeVisite: Contexte['etapeVisite']
@@ -88,9 +97,7 @@ export function useCerveauLumen() {
         ...lieu,
         etapeVisite,
         secondesInactivite: (maintenant - derniereActivite.current) / 1000,
-        musee: etatDuMusee(SALLES, etats),
-        co2EnAlerte,
-        ventilationActive,
+        ...etatPourLumen(musee, lieu.idSalle), // état de toutes les salles, et de la salle actuelle
         evenements,
       }
 

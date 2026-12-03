@@ -460,6 +460,10 @@ export function VisitorController({ paused = false, reducedMotion, hoverParallax
       const nx = s.x + s.vx * dt
       const nz = s.z + s.vz * dt
       const free = !isWalkable(s.x, s.z)
+      // [Intégration ndi-2026] Un « choc » = le début d'un arrêt net contre un mur
+      // pendant que le visiteur marche lui-même (compté une fois, pas à chaque image ;
+      // glisser le long d'un mur ne compte pas)
+      let blocked = false
       if (free || isWalkable(nx, nz)) {
         s.x = nx
         s.z = nz
@@ -473,7 +477,10 @@ export function VisitorController({ paused = false, reducedMotion, hoverParallax
         s.vx = 0
         s.vz = 0
         navInput.glideTarget = null
+        blocked = true
       }
+      if (blocked && manual && !navInput.bumping) navInput.wallBumps++
+      navInput.bumping = blocked && manual
     }
 
     const moving = directed ? 0 : Math.hypot(s.vx, s.vz)

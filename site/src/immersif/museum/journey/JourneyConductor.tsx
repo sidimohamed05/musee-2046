@@ -18,7 +18,7 @@ import {
   wingWelcome,
 } from '../lumen/script'
 import { ambience } from '../audio/ambience'
-import { peutParler } from '../../../mascotte/reglages'
+import { lignesAccueil } from '../../../mascotte/regles'
 import { reglagesLumen, useReglagesLumen } from '../../../mascotte/reglagesPartages'
 import { voix } from '../../../mascotte/voix'
 import { NAVE, WING_ORDER, isWingOpen, wingToWorld, worldToWing, yawToward } from '../config/layout'
@@ -95,18 +95,20 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
 
   useEffect(() => {
     if (phase !== 'intro') return
-    // En silence ou en mode Discrète, pas de long discours d'accueil :
-    // on passe directement au choix (visite guidée ou exploration libre)
-    if (!peutParler(reglagesLumen.lire(), 'info')) {
+    // Accueil selon les réglages (voir lignesAccueil dans src/mascotte/regles.ts) :
+    // tout l'accueil, seulement la question en Discrète, rien en silence
+    const lignes = lignesAccueil(reglagesLumen.lire(), INTRO_LINES)
+    if (lignes.length === 0) {
       journey.set({ phase: 'choice' })
       return
     }
     const timers: number[] = []
     let at = 600
-    INTRO_LINES.forEach((line, i) => {
-      timers.push(window.setTimeout(() => journey.say(line), at))
+    lignes.forEach((line, i) => {
+      // L'accueil répond à l'arrivée du visiteur : déjà filtré par lignesAccueil
+      timers.push(window.setTimeout(() => journey.say(line, 'lumen', { reponse: true }), at))
       at += readingTime(line) * 1000
-      if (i === INTRO_LINES.length - 1) {
+      if (i === lignes.length - 1) {
         timers.push(window.setTimeout(() => journey.set({ phase: 'choice' }), at - 1200))
       }
     })
@@ -127,10 +129,11 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
     // Lecture à voix haute (seulement si « Voix » est activée : voir src/mascotte/voix.ts)
     if (caption.speaker === 'lumen') voix.lire(caption.text, readingTime(caption.text))
     // Captions in free exploration fade on their own
+    // (une bulle avec un bouton reste plus longtemps, le temps de choisir)
     if (journey.get().phase === 'free') {
       const t = window.setTimeout(() => {
         if (journey.get().caption?.key === caption.key) journey.say(null)
-      }, readingTime(caption.text) * 1000 + 1500)
+      }, readingTime(caption.text) * 1000 + (caption.action ? 15000 : 1500))
       return () => window.clearTimeout(t)
     }
   }, [caption])

@@ -34,6 +34,10 @@ export interface NavInput {
   locked: boolean
   /** Visitor may look around but not walk (e.g. while Lumen introduces the museum). */
   walkLocked: boolean
+  // [Intégration ndi-2026] Nombre de chocs contre un mur depuis le début de la visite
+  // (lu par le cerveau de Lumen pour repérer un visiteur perdu), et choc en cours.
+  wallBumps: number
+  bumping: boolean
 }
 
 export const navInput: NavInput = {
@@ -53,6 +57,8 @@ export const navInput: NavInput = {
   lastInputAt: 0,
   locked: true,
   walkLocked: false,
+  wallBumps: 0,
+  bumping: false,
 }
 
 export function markInput() {
@@ -73,6 +79,8 @@ export function resetNavInput() {
   navInput.pendingClick = null
   navInput.locked = true
   navInput.walkLocked = false
+  navInput.wallBumps = 0
+  navInput.bumping = false
 }
 
 /* ---------------------------------------------------------------- */

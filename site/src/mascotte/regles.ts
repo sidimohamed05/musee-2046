@@ -13,8 +13,9 @@ import * as T from './textes'
 // --- Les données reçues -----------------------------------------------------------
 
 // Les pages du site
-// (« salle » = la page d'une aile, /salles/medecine ; « fiche » = /salles/medecine/crispr…)
-export type Page = 'accueil' | 'salles' | 'salle' | 'fiche' | 'visite' | 'introuvable'
+// (« salle » = la page d'une aile, /salles/medecine ; « fiche » = /salles/medecine/crispr…
+//  « immersif » = le musée 3D, /immersif)
+export type Page = 'accueil' | 'salles' | 'salle' | 'fiche' | 'visite' | 'introuvable' | 'immersif'
 
 // Événements signalés par les pages (voir useMascotte().signaler)
 export type Evenement =
@@ -23,6 +24,17 @@ export type Evenement =
 
 // Un événement avec l'heure à laquelle il a eu lieu (en millisecondes)
 export type EvenementDate = Evenement & { a: number }
+
+// Ce que Lumen sait en plus dans le musée 3D
+export type Contexte3D = {
+  phase: 'accueil' | 'choix' | 'guidee' | 'libre' // moment de la visite
+  zone: 'galerie' | 'rotonde' | 'aile' // où se trouve le visiteur (dans une aile : voir idSalle)
+  ficheDevant?: { id: string; titre: string } // fiche devant laquelle il se tient
+  ficheOuverte: boolean // il lit une fiche en ce moment
+  chocsRecents: number // chocs contre un mur ces 30 dernières secondes
+  secondesSansAile: number // temps passé à explorer sans entrer dans aucune aile
+  ailesVisitees: number // ailes visitées (passeport), de 0 à 6
+}
 
 // Tout ce que Lumen sait de la situation
 export type Contexte = {
@@ -36,6 +48,7 @@ export type Contexte = {
   co2EnAlerte: boolean // dans la salle actuelle
   ventilationActive: boolean // ventilation renforcée en marche dans la salle actuelle
   evenements: EvenementDate[] // événements récents
+  musee3d?: Contexte3D // seulement sur la page « immersif »
 }
 
 // Ce dont Lumen se souvient
@@ -56,6 +69,9 @@ export const DELAI_NORMALE_MS = 45_000 // entre deux messages « info » / « co
 export const DELAI_BAVARDE_MS = 15_000
 export const NON_REPETITION_MS = 5 * 60_000 // un même message ne revient pas avant 5 minutes
 export const DUREE_EVENEMENT_MS = 60_000 // un événement reste « récent » pendant 1 minute
+export const SEUIL_CHOCS = 3 // visiteur « perdu » : 3 chocs contre un mur en 30 secondes…
+export const DELAI_PERDU_S = 150 // … ou 2 min 30 d'exploration sans entrer dans aucune aile
+export const NOMBRE_AILES = 6
 
 // Plus le rang est grand, plus c'est grave
 const RANG: Record<Gravite, number> = { info: 0, conseil: 1, attention: 2 }
@@ -155,9 +171,16 @@ export function suggererSalle(chemin: string, salles: { id: string; nom: string 
 
 // --- Les règles : chacune propose un message, ou null ------------------------------
 
-// Vrai si la personne est dans une aile : sur sa page ou sur l'une de ses fiches
+// Vrai si la personne est dans une aile : sur sa page ou sur l'une de ses fiches,
+// ou, dans le musée 3D, à l'intérieur d'une aile
 function dansUneAile(contexte: Contexte): boolean {
+  if (contexte.page === 'immersif') return contexte.musee3d?.zone === 'aile' && contexte.idSalle !== undefined
   return contexte.page === 'salle' || contexte.page === 'fiche'
+}
+
+// Dans le musée 3D, en exploration libre (Lumen ne coupe pas la visite guidée)
+function enExplorationLibre(contexte: Contexte): contexte is Contexte & { musee3d: Contexte3D } {
+  return contexte.page === 'immersif' && contexte.musee3d?.phase === 'libre'
 }
 // (Elles reçoivent aussi la mémoire, pour les messages « une seule fois ».)
 
@@ -186,7 +209,7 @@ const regleIntrouvable: Regle = (contexte) => {
 }
 
 // Situation 2 (l'aide utile) : salle saturée ou en alerte → proposer la salle la plus calme
-const regleSalleSaturee: Regle = (contexte) => {
+const regleSalleSaturee: Regle = (contexte, _memoire, _reglages, maintenant) => {
   if (!dansUneAile(contexte)) return null
   const salle = contexte.musee.find((s) => s.id === contexte.idSalle)
   if (!salle) return null
@@ -201,6 +224,7 @@ const regleSalleSaturee: Regle = (contexte) => {
   }
 
   // Phrase 2 : la solution (une autre salle)
+  const enTroisD = contexte.page === 'immersif'
   const calme = salleLaPlusCalme(contexte.musee, salle.id)
   let action: Message['action']
   if (calme) {
@@ -209,10 +233,25 @@ const regleSalleSaturee: Regle = (contexte) => {
         ? T.texteSalleCalme(calme.nom, calme.visiteurs, calme.tauxRemplissage)
         : T.texteSalleMoinsChargee(calme.nom, calme.visiteurs, calme.tauxRemplissage),
     )
-    action = { libelle: T.actionAllerEnSalle(calme.nom), vers: `/salles/${calme.id}` }
+    // Dans le musée 3D, le bouton prend la navette jusqu'à cette aile
+    const libelle = enTroisD ? T.actionNavette(calme.nom) : T.actionAllerEnSalle(calme.nom)
+    action = { libelle, vers: `/salles/${calme.id}` }
   }
 
+  // Dans le musée 3D, « Simuler un dépassement » est une demande du visiteur :
+  // Lumen répond à chaque fois (nouvel id), même s'il l'a déjà dit, même en silence.
+  const simulation = enTroisD ? evenementRecent(contexte, salle.id, maintenant) : undefined
+  if (simulation) {
+    return { id: `salle-saturee-${salle.id}-${simulation.a}`, texte: phrases.join(' '), gravite: 'attention', action, reponse: true }
+  }
   return { id: `salle-saturee-${salle.id}`, texte: phrases.join(' '), gravite: 'attention', action }
+}
+
+// Le dernier « Simuler un dépassement » de cette salle, s'il date de moins d'une minute
+function evenementRecent(contexte: Contexte, idSalle: string, maintenant: number): EvenementDate | undefined {
+  return contexte.evenements.findLast(
+    (e) => e.type === 'depassement-simule' && e.idSalle === idSalle && maintenant - e.a <= DUREE_EVENEMENT_MS,
+  )
 }
 
 // Situation 6 : explication après « Simuler un dépassement » dans la salle affichée
@@ -270,6 +309,48 @@ const regleAnecdote: Regle = (contexte, memoire, reglages, maintenant) => {
   return null
 }
 
+// --- Les règles du musée 3D ---------------------------------------------------------
+
+// Situation 3D-c : 60 s sans bouger devant une fiche fermée → « Entrée pour découvrir »
+const regleInviteFiche: Regle = (contexte, memoire, _reglages, maintenant) => {
+  if (!enExplorationLibre(contexte)) return null
+  const fiche = contexte.musee3d.ficheDevant
+  if (!fiche || contexte.musee3d.ficheOuverte || !estInactif(contexte, memoire, maintenant)) return null
+  return { id: `invite-fiche-${fiche.id}`, texte: T.texteInviteFiche(fiche.titre), gravite: 'conseil' }
+}
+
+// Situation 3D-d : visiteur perdu (plusieurs chocs contre les murs, ou longtemps
+// sans entrer dans une aile) → astuce de la navette, UNE SEULE FOIS par visite
+const reglePerdu: Regle = (contexte, memoire) => {
+  if (!enExplorationLibre(contexte)) return null
+  if (memoire.dits['perdu'] !== undefined) return null // déjà dit : plus jamais
+  const { chocsRecents, secondesSansAile, zone } = contexte.musee3d
+  const perdu = chocsRecents >= SEUIL_CHOCS || (zone !== 'aile' && secondesSansAile >= DELAI_PERDU_S)
+  return perdu ? { id: 'perdu', texte: T.TEXTE_PERDU, gravite: 'conseil' } : null
+}
+
+// Situation 3D-e : passeport complet (les 6 ailes visitées), une fois
+const reglePasseportComplet: Regle = (contexte, memoire) => {
+  if (!enExplorationLibre(contexte) || contexte.musee3d.ailesVisitees < NOMBRE_AILES) return null
+  if (memoire.dits['passeport-complet'] !== undefined) return null
+  return {
+    id: 'passeport-complet',
+    texte: T.TEXTE_PASSEPORT_COMPLET,
+    gravite: 'info',
+    action: { libelle: T.ACTION_BILAN, vers: '#bilan' },
+  }
+}
+
+// Situation 3D-a : l'accueil en 2046. Quelles phrases d'accueil dire, selon les réglages ?
+// - Normale / Bavarde : tout l'accueil ;
+// - Discrète : seulement la dernière phrase (la question « visite guidée ou exploration libre ? ») ;
+// - Silence : rien (les deux boutons du choix restent affichés).
+export function lignesAccueil(reglages: Reglages, lignes: string[]): string[] {
+  if (reglages.silence) return []
+  if (reglages.niveau === 'discrete') return lignes.slice(-1)
+  return lignes
+}
+
 // Les règles, de la plus prioritaire à la moins prioritaire
 const REGLES: Regle[] = [
   regleIntrouvable,
@@ -277,7 +358,10 @@ const REGLES: Regle[] = [
   regleDepassement,
   regleFinVisite,
   regleAstuceFleches,
-  regleAnecdote,
+  reglePasseportComplet,
+  reglePerdu,
+  regleAnecdote, // en Bavarde, l'anecdote passe avant l'invitation à ouvrir la fiche
+  regleInviteFiche,
 ]
 
 // --- Anti-pénibilité ---------------------------------------------------------------
