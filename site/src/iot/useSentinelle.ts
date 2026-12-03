@@ -3,7 +3,7 @@
 // et garde les 60 dernières mesures pour la courbe.
 import { useEffect, useState } from 'react'
 import type { ConfigSalle } from './config'
-import { etapeSuivante, etatInitial, type EtatSentinelle, type Mesures } from './simulateur'
+import { declencherIncident, etapeSuivante, etatInitial, type EtatSentinelle, type Mesures } from './simulateur'
 
 // 1 seconde réelle = 1 minute simulée
 const DUREE_TICK_MS = 1000
@@ -34,10 +34,17 @@ function avancer(donnees: Donnees, config: ConfigSalle): Donnees {
     return { etat, historique: donnees.historique }
   }
 
+  return { etat, historique: ajouterPoint(donnees.historique, etat) }
+}
+
+// Ajoute la mesure actuelle à la courbe et ne garde que les 60 derniers points.
+// Si un point existe déjà pour cette minute (cas du bouton « Simuler un
+// dépassement »), on le remplace au lieu d'en ajouter un deuxième.
+function ajouterPoint(historique: Point[], etat: EtatSentinelle): Point[] {
   const point: Point = { ...etat.mesures, minute: etat.minute }
-  // On ajoute le point à la fin et on ne garde que les 60 derniers
-  const historique = [...donnees.historique, point].slice(-TAILLE_HISTORIQUE)
-  return { etat, historique }
+  const dernier = historique[historique.length - 1]
+  const sansDoublon = dernier && dernier.minute === point.minute ? historique.slice(0, -1) : historique
+  return [...sansDoublon, point].slice(-TAILLE_HISTORIQUE)
 }
 
 // Prépare la Sentinelle : état d'ouverture, puis simulation jusqu'à 10 h 00
@@ -75,5 +82,14 @@ export function useSentinelle(config: ConfigSalle) {
     setEnPause((p) => !p)
   }
 
-  return { etat: donnees.etat, historique: donnees.historique, enPause, basculerPause }
+  // Bouton « Simuler un dépassement » : l'incident est appliqué tout de suite,
+  // sans attendre la seconde suivante (et même si la simulation est en pause).
+  function simulerDepassement() {
+    setDonnees((precedentes) => {
+      const etat = declencherIncident(precedentes.etat, config)
+      return { etat, historique: ajouterPoint(precedentes.historique, etat) }
+    })
+  }
+
+  return { etat: donnees.etat, historique: donnees.historique, enPause, basculerPause, simulerDepassement }
 }

@@ -1,10 +1,15 @@
 // Tests du simulateur de la Sentinelle (lancer avec : npm run test)
 import { describe, expect, it } from 'vitest'
 import { configsSalles, FERMETURE, OUVERTURE, type ConfigSalle } from './config'
+import { evaluerNiveau, niveauxDe } from './indicateurs'
+import { ajouterAuJournal, TAILLE_JOURNAL } from './journal'
 import {
   creerAlea,
+  declencherIncident,
   etapeSuivante,
   etatInitial,
+  hysteresis,
+  mettreAJourActions,
   profilAffluence,
   type EtatSentinelle,
 } from './simulateur'
@@ -109,5 +114,158 @@ describe('simulateur de la Sentinelle', () => {
       if (simulerJournee(config, graine).some((e) => e.groupeScolaire !== null)) groupesVus++
     }
     expect(groupesVus).toBeGreaterThan(0)
+  })
+})
+
+// --- Seuils, actions automatiques et incident --------------------------------------
+
+// Fait avancer la simulation de "n" minutes à partir d'un état
+function avancer(etat: EtatSentinelle, config: ConfigSalle, n: number, graine: number): EtatSentinelle {
+  const alea = creerAlea(graine)
+  let e = etat
+  for (let i = 0; i < n; i++) e = etapeSuivante(e, config, alea)
+  return e
+}
+
+describe('seuils', () => {
+  it('CO₂ : 999 → normal, 1000 → attention, 1399 → attention, 1400 → alerte', () => {
+    const config = configsSalles.energie
+    expect(evaluerNiveau('co2', 999, config)).toBe('normal')
+    expect(evaluerNiveau('co2', 1000, config)).toBe('attention')
+    expect(evaluerNiveau('co2', 1399, config)).toBe('attention')
+    expect(evaluerNiveau('co2', 1400, config)).toBe('alerte')
+  })
+
+  it('visiteurs : attention à 90 % de la capacité, alerte à 100 %', () => {
+    const config = configsSalles.sante // capacité 45 → attention dès 41 (40,5 arrondi), alerte dès 45
+    expect(evaluerNiveau('visiteurs', 40, config)).toBe('normal')
+    expect(evaluerNiveau('visiteurs', 41, config)).toBe('attention')
+    expect(evaluerNiveau('visiteurs', 44, config)).toBe('attention')
+    expect(evaluerNiveau('visiteurs', 45, config)).toBe('alerte')
+  })
+
+  it('température : plus stricte quand les œuvres sont fragiles, dans les deux sens', () => {
+    const sante = configsSalles.sante // sensibilité forte, cible 19 °C : ±1 / ±2
+    expect(evaluerNiveau('temperature', 19.9, sante)).toBe('normal')
+    expect(evaluerNiveau('temperature', 20, sante)).toBe('attention')
+    expect(evaluerNiveau('temperature', 21, sante)).toBe('alerte')
+    expect(evaluerNiveau('temperature', 17, sante)).toBe('alerte') // trop froid aussi
+    const espace = configsSalles.espace // sensibilité faible, cible 21 °C : ±3 / ±4
+    expect(evaluerNiveau('temperature', 23, espace)).toBe('normal')
+    expect(evaluerNiveau('temperature', 24, espace)).toBe('attention')
+    expect(evaluerNiveau('temperature', 25, espace)).toBe('alerte')
+  })
+
+  it('humidité : écart à la cible selon la sensibilité', () => {
+    const energie = configsSalles.energie // moyenne, cible 50 % : ±8 / ±12
+    expect(evaluerNiveau('humidite', 57, energie)).toBe('normal')
+    expect(evaluerNiveau('humidite', 58, energie)).toBe('attention')
+    expect(evaluerNiveau('humidite', 38, energie)).toBe('alerte')
+    const sante = configsSalles.sante // forte, cible 50 % : ±5 / ±10
+    expect(evaluerNiveau('humidite', 55, sante)).toBe('attention')
+    expect(evaluerNiveau('humidite', 60, sante)).toBe('alerte')
+  })
+})
+
+describe('« Simuler un dépassement »', () => {
+  for (const [id, config] of salles) {
+    it(`met la salle ${id} en alerte immédiatement, sans attendre de tick`, () => {
+      const etat = avancer(etatInitial(config, creerAlea(1)), config, 60, 1) // 10 h 00
+      const apres = declencherIncident(etat, config)
+
+      expect(apres.minute).toBe(etat.minute) // le temps n'a pas avancé
+      const niveaux = niveauxDe(apres.mesures, config)
+      expect(niveaux.co2).toBe('alerte')
+      expect(niveaux.visiteurs).toBe('alerte')
+      expect(apres.mesures.visiteurs).toBe(Math.round(config.visiteursMax * 1.2))
+      expect(apres.actions.ventilation).toBe(true)
+      expect(apres.actions.entreeRegulee).toBe(true)
+      expect(apres.incident).not.toBeNull()
+      expect(apres.nombreAlertes).toBeGreaterThan(etat.nombreAlertes)
+      expect(apres.journal.some((e) => e.message.startsWith('Incident simulé'))).toBe(true)
+      expect(apres.journal.some((e) => e.message.includes('Ventilation renforcée'))).toBe(true)
+    })
+  }
+
+  it('revient à la normale tout seul : les actions s’arrêtent en moins d’une heure', () => {
+    for (const [, config] of salles) {
+      for (const graine of graines) {
+        const etat = avancer(etatInitial(config, creerAlea(graine)), config, 120, graine) // 11 h 00
+        const apres = avancer(declencherIncident(etat, config), config, 60, graine)
+        expect(apres.incident).toBeNull()
+        expect(apres.actions.ventilation).toBe(false)
+        expect(apres.actions.entreeRegulee).toBe(false)
+        expect(niveauxDe(apres.mesures, config).co2).not.toBe('alerte')
+      }
+    }
+  })
+})
+
+describe('actions automatiques', () => {
+  it('avec la ventilation renforcée, le CO₂ redescend sous 1000 ppm en moins de 30 ticks', () => {
+    for (const [, config] of salles) {
+      for (const graine of graines) {
+        const alea = creerAlea(graine)
+        let etat = avancer(etatInitial(config, creerAlea(graine)), config, 120, graine) // 11 h 00
+        etat = {
+          ...etat,
+          mesures: { ...etat.mesures, co2: 1600 },
+          actions: { ...etat.actions, ventilation: true },
+          connectee: true,
+        }
+        let ticks = 0
+        while (etat.mesures.co2 >= 1000 && ticks < 100) {
+          etat = etapeSuivante(etat, config, alea)
+          ticks++
+        }
+        expect(ticks).toBeLessThan(30)
+      }
+    }
+  })
+
+  it('hystérésis : s’allume au seuil d’alerte, s’éteint seulement sous le seuil d’attention', () => {
+    expect(hysteresis(false, 'normal')).toBe(false)
+    expect(hysteresis(false, 'attention')).toBe(false) // pas encore assez grave pour démarrer
+    expect(hysteresis(false, 'alerte')).toBe(true) // démarre
+    expect(hysteresis(true, 'attention')).toBe(true) // reste allumée entre les deux seuils
+    expect(hysteresis(true, 'normal')).toBe(false) // s'arrête
+  })
+
+  it('hystérésis dans la simulation : la ventilation reste active entre 1000 et 1400 ppm', () => {
+    const config = configsSalles.energie
+    const eteinte = { ventilation: false, entreeRegulee: false, climatisation: false }
+    const allumee = { ...eteinte, ventilation: true }
+    const mesures = { temperature: 20, humidite: 50, co2: 1200, visiteurs: 10 } // CO₂ en « attention »
+    const niveaux = niveauxDe(mesures, config)
+    expect(niveaux.co2).toBe('attention')
+    expect(mettreAJourActions(allumee, niveaux).ventilation).toBe(true)
+    expect(mettreAJourActions(eteinte, niveaux).ventilation).toBe(false)
+
+    // Et pendant une vraie descente après un incident : tant que le CO₂ n'est pas
+    // repassé sous 1000 ppm, la ventilation ne s'arrête jamais (même entre 1000 et 1400).
+    // (Après, il peut remonter un peu avec l'affluence de 11 h : c'est normal,
+    // la ventilation ne redémarrera qu'au seuil d'alerte.)
+    let etat = declencherIncident(avancer(etatInitial(config, creerAlea(3)), config, 120, 3), config)
+    const alea = creerAlea(3)
+    let passagesEntreLesSeuils = 0
+    while (etat.mesures.co2 >= 1000) {
+      expect(etat.actions.ventilation).toBe(true)
+      if (etat.mesures.co2 < 1400) passagesEntreLesSeuils++
+      etat = etapeSuivante(etat, config, alea)
+    }
+    expect(passagesEntreLesSeuils).toBeGreaterThan(0) // on a bien traversé la zone « attention »
+    expect(etat.actions.ventilation).toBe(false) // et elle s'arrête une fois sous 1000 ppm
+  })
+})
+
+describe('journal', () => {
+  it('garde les 10 derniers événements, le plus récent en premier', () => {
+    let journal = ajouterAuJournal([], [])
+    for (let minute = 0; minute < 15; minute++) {
+      journal = ajouterAuJournal(journal, [{ minute, gravite: 'info', message: `événement ${minute}` }])
+    }
+    expect(journal).toHaveLength(TAILLE_JOURNAL)
+    expect(journal[0].minute).toBe(14)
+    expect(journal[9].minute).toBe(5)
   })
 })

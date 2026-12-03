@@ -8,6 +8,15 @@
 // Math.random, et dans les tests un générateur « à graine » qui donne
 // toujours les mêmes nombres, pour que les tests soient reproductibles.
 import { CO2_EXTERIEUR, FERMETURE, OUVERTURE, type ConfigSalle } from './config'
+import {
+  formaterNombre,
+  indicateursPour,
+  niveauxDe,
+  pireNiveau,
+  type Niveau,
+  type Niveaux,
+} from './indicateurs'
+import { ajouterAuJournal, type Evenement } from './journal'
 
 // Les 4 valeurs mesurées par la Sentinelle
 export type Mesures = {
@@ -23,15 +32,48 @@ export type GroupeScolaire = {
   minutesRestantes: number // combien de temps le groupe reste encore
 }
 
+// Incident simulé : afflux massif de visiteurs + ventilation en panne
+export type Incident = {
+  minutesRestantes: number
+}
+
+// Les actions automatiques : true = en marche, false = arrêtée
+export type Actions = {
+  ventilation: boolean // ventilation renforcée
+  entreeRegulee: boolean // entrée des visiteurs limitée
+  climatisation: boolean // retour rapide à la température / humidité cible
+}
+export type CleAction = keyof Actions
+
+// Nom et explication de chaque action (affichés sur la page et dans le journal)
+export const ACTIONS: Record<CleAction, { nom: string; description: string }> = {
+  ventilation: {
+    nom: 'Ventilation renforcée',
+    description: 'Si le CO₂ est en alerte, l’air est renouvelé beaucoup plus vite.',
+  },
+  entreeRegulee: {
+    nom: 'Entrée régulée',
+    description: 'Si la salle est trop pleine, les entrées sont limitées à 80 % de la capacité.',
+  },
+  climatisation: {
+    nom: 'Climatisation',
+    description: 'Si la température ou l’humidité est en alerte, retour rapide à la valeur cible.',
+  },
+}
+
 // Tout ce qu'il faut savoir sur la Sentinelle à un instant donné
 export type EtatSentinelle = {
   minute: number // heure simulée, en minutes depuis minuit (540 = 9 h 00)
   mesures: Mesures // dernières valeurs envoyées par le boîtier
   groupeScolaire: GroupeScolaire | null // null = pas de groupe en ce moment
+  incident: Incident | null // null = pas d'incident en cours
+  actions: Actions
   connectee: boolean // le boîtier communique-t-il avec le serveur ?
   minutesDeconnexion: number // durée restante d'une coupure réseau
   batterie: number // en %
   minuteDerniereMesure: number // heure de la dernière mesure reçue
+  journal: Evenement[] // 10 derniers événements, du plus récent au plus ancien
+  nombreAlertes: number // compteur des alertes déclenchées (sert au bouton « Acquitter »)
 }
 
 // Une fonction qui renvoie un nombre au hasard entre 0 (inclus) et 1 (exclu)
@@ -46,6 +88,18 @@ const VITESSE_HUMIDITE = 0.02
 const CHANCE_GROUPE = 1 / 240 // chance par minute qu'un groupe scolaire arrive
 const CHANCE_COUPURE = 1 / 300 // chance par minute d'une coupure réseau
 const BATTERIE_PAR_MINUTE = 0.04 // % de batterie consommé par minute
+
+// Réglages des actions automatiques
+const VITESSE_VENTILATION = 0.12 // le CO₂ descend bien plus vite vers 420 ppm…
+const VARIATION_MAX_CO2 = 60 // …mais de 60 ppm par minute au plus (l'air ne se vide pas d'un coup)
+const PLAFOND_REGULATION = 0.8 // entrée régulée : 80 % de la capacité au maximum
+const VITESSE_CLIMATISATION_TEMP = 0.06
+const VITESSE_CLIMATISATION_HUMIDITE = 0.08
+
+// Réglages de l'incident « Simuler un dépassement »
+const DUREE_INCIDENT = 5 // minutes simulées
+const AFFLUX_INCIDENT = 1.2 // 120 % de la capacité
+const CO2_INCIDENT = 1600 // ppm au moment du clic
 
 // --- Petits outils ---------------------------------------------------------
 
@@ -108,6 +162,82 @@ export function profilAffluence(minute: number): number {
   return borner(affluence, 0, 1)
 }
 
+// --- Actions automatiques (avec hystérésis) -------------------------------------
+
+// HYSTÉRÉSIS : une action s'allume au seuil d'ALERTE, mais ne s'éteint
+// qu'une fois la mesure revenue sous le seuil d'ATTENTION (niveau normal).
+// Entre les deux (niveau attention), elle garde son état précédent.
+// Sans cela, une valeur qui oscille autour du seuil ferait clignoter
+// l'action marche / arrêt / marche / arrêt…
+export function hysteresis(actif: boolean, niveau: Niveau): boolean {
+  if (niveau === 'alerte') return true
+  if (niveau === 'normal') return false
+  return actif // niveau « attention » : on ne change rien
+}
+
+// Calcule le nouvel état des 3 actions à partir des niveaux des mesures
+export function mettreAJourActions(actions: Actions, niveaux: Niveaux): Actions {
+  return {
+    ventilation: hysteresis(actions.ventilation, niveaux.co2),
+    entreeRegulee: hysteresis(actions.entreeRegulee, niveaux.visiteurs),
+    climatisation: hysteresis(actions.climatisation, pireNiveau(niveaux.temperature, niveaux.humidite)),
+  }
+}
+
+// --- Réaction aux seuils et journal ---------------------------------------------
+
+// Compare l'état d'avant et l'état d'après une minute (ou un clic) :
+// met à jour les actions automatiques, écrit les événements dans le journal
+// et compte les nouvelles alertes.
+function reagir(avant: EtatSentinelle, apres: EtatSentinelle, config: ConfigSalle, dejaArrives: Evenement[]): EtatSentinelle {
+  const minute = apres.minute
+  const evenements: Evenement[] = [...dejaArrives]
+  const niveauxAvant = niveauxDe(avant.mesures, config)
+  const niveauxApres = niveauxDe(apres.mesures, config)
+  let nombreAlertes = apres.nombreAlertes
+
+  // Fin de l'incident simulé
+  if (avant.incident && !apres.incident) {
+    evenements.push({ minute, gravite: 'info', message: 'Fin de l’incident : la ventilation est réparée' })
+  }
+
+  // Coupure et retour du réseau
+  if (avant.connectee && !apres.connectee) {
+    evenements.push({ minute, gravite: 'attention', message: 'Coupure réseau : plus aucune mesure reçue' })
+  }
+  if (!avant.connectee && apres.connectee) {
+    evenements.push({ minute, gravite: 'info', message: 'Réseau rétabli : les mesures reprennent' })
+  }
+
+  // Début et fin d'alerte pour chaque mesure
+  for (const indicateur of indicateursPour(config)) {
+    const etaitEnAlerte = niveauxAvant[indicateur.cle] === 'alerte'
+    const estEnAlerte = niveauxApres[indicateur.cle] === 'alerte'
+    // (fonction et non variable : on ne formate le texte que s'il y a un événement)
+    const valeur = () => `${formaterNombre(apres.mesures[indicateur.cle], indicateur.decimales)} ${indicateur.unite}`
+    if (!etaitEnAlerte && estEnAlerte) {
+      nombreAlertes += 1
+      evenements.push({ minute, gravite: 'alerte', message: `Début d’alerte : ${indicateur.nom} (${valeur()})` })
+    }
+    if (etaitEnAlerte && !estEnAlerte) {
+      evenements.push({ minute, gravite: 'info', message: `Fin d’alerte : ${indicateur.nom} (${valeur()})` })
+    }
+  }
+
+  // Actions automatiques qui démarrent ou s'arrêtent
+  const actions = mettreAJourActions(apres.actions, niveauxApres)
+  for (const cle of Object.keys(ACTIONS) as CleAction[]) {
+    if (!apres.actions[cle] && actions[cle]) {
+      evenements.push({ minute, gravite: 'attention', message: `Action automatique activée : ${ACTIONS[cle].nom}` })
+    }
+    if (apres.actions[cle] && !actions[cle]) {
+      evenements.push({ minute, gravite: 'info', message: `Action automatique arrêtée : ${ACTIONS[cle].nom}` })
+    }
+  }
+
+  return { ...apres, actions, nombreAlertes, journal: ajouterAuJournal(apres.journal, evenements) }
+}
+
 // --- État initial et étape suivante ---------------------------------------------
 
 // État de la Sentinelle à l'ouverture du musée : salle vide, air reposé.
@@ -121,24 +251,39 @@ export function etatInitial(config: ConfigSalle, alea: Alea): EtatSentinelle {
       visiteurs: 0,
     },
     groupeScolaire: null,
+    incident: null,
+    actions: { ventilation: false, entreeRegulee: false, climatisation: false },
     connectee: true,
     minutesDeconnexion: 0,
     batterie: 100, // rechargée pendant la nuit
     minuteDerniereMesure: OUVERTURE,
+    journal: [],
+    nombreAlertes: 0,
   }
 }
 
 // Calcule les nouvelles mesures une minute plus tard.
+// Les actions automatiques en marche et l'incident éventuel changent le calcul.
 export function mesuresSuivantes(
   mesures: Mesures,
   minute: number,
   groupe: GroupeScolaire | null,
   config: ConfigSalle,
   alea: Alea,
+  actions: Actions,
+  incident: Incident | null,
 ): Mesures {
   // 1. Visiteurs : ils suivent la courbe de la journée (+ le groupe scolaire)
   const tailleGroupe = groupe ? groupe.taille : 0
-  const cibleVisiteurs = profilAffluence(minute) * config.visiteursMax * 0.85 + tailleGroupe
+  let cibleVisiteurs = profilAffluence(minute) * config.visiteursMax * 0.85 + tailleGroupe
+  if (actions.entreeRegulee) {
+    // Entrée régulée : on ne laisse pas dépasser 80 % de la capacité
+    cibleVisiteurs = Math.min(cibleVisiteurs, config.visiteursMax * PLAFOND_REGULATION)
+  }
+  if (incident) {
+    // Pendant l'incident, la foule est déjà dans la salle : elle y reste
+    cibleVisiteurs = config.visiteursMax * AFFLUX_INCIDENT
+  }
   const visiteurs = Math.round(
     borner(
       rapprocher(mesures.visiteurs, cibleVisiteurs, VITESSE_VISITEURS) + bruit(alea, 1.5),
@@ -152,19 +297,35 @@ export function mesuresSuivantes(
 
   // 2. CO₂ : chaque visiteur respire et ajoute du CO₂.
   //    Plus la salle est petite, plus chaque personne compte.
-  const co2ParVisiteur = 1800 / config.surfaceM2
-  const cibleCo2 = CO2_EXTERIEUR + visiteurs * co2ParVisiteur
-  const co2 = borner(rapprocher(mesures.co2, cibleCo2, VITESSE_CO2) + bruit(alea, 4), 400, 5000)
+  let co2ParVisiteur = 1800 / config.surfaceM2
+  if (incident) co2ParVisiteur *= 1.5 // ventilation en panne : l'air n'est plus renouvelé
+  let cibleCo2 = CO2_EXTERIEUR + visiteurs * co2ParVisiteur
+  let vitesseCo2 = VITESSE_CO2
+  if (actions.ventilation && !incident) {
+    // Ventilation renforcée (impossible tant que la ventilation est en panne)
+    cibleCo2 = CO2_EXTERIEUR
+    vitesseCo2 = VITESSE_VENTILATION
+  }
+  const variationCo2 = borner(
+    rapprocher(mesures.co2, cibleCo2, vitesseCo2) - mesures.co2,
+    -VARIATION_MAX_CO2,
+    VARIATION_MAX_CO2,
+  )
+  const co2 = borner(mesures.co2 + variationCo2 + bruit(alea, 4), 400, 5000)
 
-  // 3. Température : chaque corps chauffe un peu la salle (+2,5 °C si elle est pleine)
-  const cibleTemperature = config.temperatureCible + 2.5 * remplissage
-  const temperature =
-    rapprocher(mesures.temperature, cibleTemperature, VITESSE_TEMPERATURE) + bruit(alea, 0.03)
+  // 3. Température : chaque corps chauffe un peu la salle (+2,5 °C si elle est pleine).
+  //    Avec la climatisation, on revient plus vite vers la température cible.
+  const cibleTemperature = actions.climatisation
+    ? config.temperatureCible
+    : config.temperatureCible + 2.5 * remplissage
+  const vitesseTemperature = actions.climatisation ? VITESSE_CLIMATISATION_TEMP : VITESSE_TEMPERATURE
+  const temperature = rapprocher(mesures.temperature, cibleTemperature, vitesseTemperature) + bruit(alea, 0.03)
 
   // 4. Humidité : dérive lentement (la respiration ajoute un peu d'humidité)
-  const cibleHumidite = config.humiditeCible + 6 * remplissage
+  const cibleHumidite = actions.climatisation ? config.humiditeCible : config.humiditeCible + 6 * remplissage
+  const vitesseHumidite = actions.climatisation ? VITESSE_CLIMATISATION_HUMIDITE : VITESSE_HUMIDITE
   const humidite = borner(
-    rapprocher(mesures.humidite, cibleHumidite, VITESSE_HUMIDITE) + bruit(alea, 0.25),
+    rapprocher(mesures.humidite, cibleHumidite, vitesseHumidite) + bruit(alea, 0.25),
     20,
     80,
   )
@@ -176,9 +337,17 @@ export function mesuresSuivantes(
 export function etapeSuivante(etat: EtatSentinelle, config: ConfigSalle, alea: Alea): EtatSentinelle {
   const minute = etat.minute + 1
 
-  // Après la fermeture, une nouvelle journée commence.
+  // Après la fermeture, une nouvelle journée commence
+  // (on garde seulement le journal et le compteur d'alertes).
   if (minute > FERMETURE) {
-    return etatInitial(config, alea)
+    const nouvelleJournee = etatInitial(config, alea)
+    return {
+      ...nouvelleJournee,
+      journal: ajouterAuJournal(etat.journal, [
+        { minute: OUVERTURE, gravite: 'info', message: 'Nouvelle journée : ouverture du musée' },
+      ]),
+      nombreAlertes: etat.nombreAlertes,
+    }
   }
 
   // Groupe scolaire : il reste un moment, puis repart
@@ -193,6 +362,12 @@ export function etapeSuivante(etat: EtatSentinelle, config: ConfigSalle, alea: A
     }
   }
 
+  // Incident simulé : il dure quelques minutes puis s'arrête tout seul
+  const incident =
+    etat.incident && etat.incident.minutesRestantes > 1
+      ? { minutesRestantes: etat.incident.minutesRestantes - 1 }
+      : null
+
   // Connexion réseau : coupures rares de 2 à 4 minutes
   let connectee = etat.connectee
   let minutesDeconnexion = etat.minutesDeconnexion
@@ -205,16 +380,43 @@ export function etapeSuivante(etat: EtatSentinelle, config: ConfigSalle, alea: A
   }
 
   const batterie = Math.max(0, etat.batterie - BATTERIE_PAR_MINUTE)
-  const base = { ...etat, minute, groupeScolaire: groupe, connectee, minutesDeconnexion, batterie }
+  let apres: EtatSentinelle = {
+    ...etat,
+    minute,
+    groupeScolaire: groupe,
+    incident,
+    connectee,
+    minutesDeconnexion,
+    batterie,
+  }
 
   // Pendant une coupure, le boîtier n'envoie rien : on garde les dernières mesures.
-  if (!connectee) {
-    return base
+  if (connectee) {
+    apres = {
+      ...apres,
+      mesures: mesuresSuivantes(etat.mesures, minute, groupe, config, alea, etat.actions, etat.incident),
+      minuteDerniereMesure: minute,
+    }
   }
 
-  return {
-    ...base,
-    mesures: mesuresSuivantes(etat.mesures, minute, groupe, config, alea),
-    minuteDerniereMesure: minute,
+  return reagir(etat, apres, config, [])
+}
+
+// Bouton « Simuler un dépassement » : déclenche TOUT DE SUITE un incident
+// (afflux massif + ventilation en panne). Les mesures, les niveaux, les actions
+// et le journal sont mis à jour immédiatement, sans attendre la minute suivante.
+export function declencherIncident(etat: EtatSentinelle, config: ConfigSalle): EtatSentinelle {
+  const apres: EtatSentinelle = {
+    ...etat,
+    incident: { minutesRestantes: DUREE_INCIDENT },
+    mesures: {
+      ...etat.mesures,
+      visiteurs: Math.round(config.visiteursMax * AFFLUX_INCIDENT),
+      co2: Math.max(etat.mesures.co2, CO2_INCIDENT),
+    },
+    minuteDerniereMesure: etat.minute, // le boîtier envoie aussitôt une mesure d'alarme
   }
+  return reagir(etat, apres, config, [
+    { minute: etat.minute, gravite: 'alerte', message: 'Incident simulé : afflux massif et ventilation en panne' },
+  ])
 }
