@@ -1,10 +1,34 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { createBrowserRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
 import './index.css'
-import App from './App.tsx'
+import Layout from './components/Layout'
+import Accueil from './pages/Accueil'
+import ListeSalles from './pages/ListeSalles'
+import DetailSalle from './pages/DetailSalle'
+import Visite from './pages/Visite'
+import NonTrouve from './pages/NonTrouve'
+
+// Liste des pages du site : à chaque adresse (path) correspond une page.
+// Toutes les pages sont affichées à l'intérieur du Layout (en-tête + pied de page).
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <Accueil /> },
+      { path: 'salles', element: <ListeSalles /> },
+      { path: 'salles/:id', element: <DetailSalle /> },
+      { path: 'visite', element: <Visite /> },
+      // "*" = toute autre adresse → page 404
+      { path: '*', element: <NonTrouve /> },
+    ],
+  },
+])
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </StrictMode>,
 )

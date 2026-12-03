@@ -1,2 +1,38 @@
 /* Importe Tailwind CSS (version 4 : une seule ligne suffit) */
 @import "tailwindcss";
+
+/* Couleurs du thème « 2046 » : fond très sombre et accent cyan.
+   Le contraste texte/fond dépasse le niveau AA (4,5:1) du RGAA/WCAG. */
+@layer base {
+  html {
+    background-color: var(--color-slate-950);
+    color: var(--color-slate-100);
+  }
+
+  /* Focus visible : un contour cyan bien épais sur tout élément
+     atteint au clavier (liens, boutons, zones focusables). */
+  :focus-visible {
+    outline: 3px solid var(--color-cyan-300);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Le <main> reçoit le focus après un changement de page :
+     inutile de l'entourer, il est trop grand. */
+  main:focus {
+    outline: none;
+  }
+}
+
+/* Respect de prefers-reduced-motion : si la personne a demandé
+   « moins d'animations » dans son système, on les coupe toutes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
