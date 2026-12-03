@@ -1,0 +1,9 @@
+# Dépendances installées par npm
+node_modules/
+
+# Dossiers générés par le build
+dist/
+
+# Fichiers de variables d'environnement (secrets)
+.env
+.env.*
