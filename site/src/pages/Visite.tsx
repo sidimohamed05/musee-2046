@@ -1,73 +1,125 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { salles } from '../data/salles'
-import CarteInvention from '../components/CarteInvention'
+import Cartel from '../components/Cartel'
+import { numeroSalle, oeuvres } from '../components/musee'
 
-// On met toutes les inventions de toutes les salles dans une seule liste,
-// en gardant le nom de la salle pour l'afficher pendant la visite.
-const etapes = salles.flatMap((salle) =>
-  salle.inventions.map((invention) => ({ salle, invention })),
-)
+// Le parcours suit l'ordre chronologique : de l'œuvre la plus ancienne à la plus récente.
+// ([...oeuvres] fait une copie : on ne modifie pas la liste d'origine en la triant.)
+const etapes = [...oeuvres].sort((a, b) => a.invention.annee - b.invention.annee)
+
+// Bornes de la frise chronologique
+const DEBUT = 2006
+const FIN = 2046
+
+// Position d'une année sur la frise, en % (2006 → 0 %, 2046 → 100 %)
+function positionSurFrise(annee: number): number {
+  return ((annee - DEBUT) / (FIN - DEBUT)) * 100
+}
 
 // Page /visite : visite guidée pas à pas
 function Visite() {
-  // Numéro de l'étape en cours (0 = première invention)
+  // Numéro de l'étape en cours (0 = première œuvre)
   const [index, setIndex] = useState(0)
   const etape = etapes[index]
 
   const estPremiere = index === 0
   const estDerniere = index === etapes.length - 1
 
+  // On utilise la forme « fonction » de setIndex : elle reçoit toujours
+  // la valeur la plus récente (utile pour les touches du clavier).
   function precedent() {
-    if (!estPremiere) setIndex(index - 1)
+    setIndex((i) => Math.max(0, i - 1))
   }
-
   function suivant() {
-    if (!estDerniere) setIndex(index + 1)
+    setIndex((i) => Math.min(etapes.length - 1, i + 1))
   }
 
-  // Style commun aux deux boutons.
-  // On utilise aria-disabled (et pas disabled) pour que le bouton garde le focus
-  // clavier quand on arrive au bout de la visite.
+  // Flèches ← et → du clavier pour avancer ou reculer.
+  useEffect(() => {
+    function surTouche(evenement: KeyboardEvent) {
+      // On ne détourne pas les raccourcis (Ctrl, Alt…) ni la saisie dans un champ
+      if (evenement.altKey || evenement.ctrlKey || evenement.metaKey || evenement.shiftKey) return
+      // (on vérifie d'abord que la cible est bien un élément de la page)
+      const cible = evenement.target
+      if (cible instanceof Element && cible.closest('input, textarea, select, [contenteditable="true"]')) return
+
+      if (evenement.key === 'ArrowLeft') precedent()
+      if (evenement.key === 'ArrowRight') suivant()
+    }
+    window.addEventListener('keydown', surTouche)
+    // Nettoyage : on retire l'écouteur quand on quitte la page
+    return () => window.removeEventListener('keydown', surTouche)
+  }, [])
+
+  // Style des boutons Précédent / Suivant.
+  // aria-disabled (et pas disabled) : le bouton garde le focus clavier
+  // quand on arrive au bout de la visite.
   const styleBouton =
-    'rounded-md border border-cyan-300 px-4 py-2 font-semibold text-cyan-300 hover:bg-cyan-300 hover:text-slate-950 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-disabled:hover:text-cyan-300'
+    'inline-flex items-center gap-2 border border-or px-5 py-3 text-ivoire transition-colors hover:bg-or hover:text-nuit aria-disabled:cursor-not-allowed aria-disabled:border-ivoire-doux/40 aria-disabled:text-ivoire-doux aria-disabled:hover:bg-transparent'
 
   return (
     <>
-      <title>Visite guidée – Musée des réussites</title>
+      <title>Visite guidée – Musée des réussites de l’Humanité</title>
 
-      <h1 className="text-3xl font-extrabold">Visite guidée</h1>
-      <p className="mt-2 text-slate-300">
-        Parcourez les {etapes.length} inventions du musée, une par une.
-      </p>
+      <div className="conteneur">
+        <header className="pt-16 text-center">
+          <p className="surtitre text-or">Parcours chronologique</p>
+          <h1 className="mt-4 text-5xl sm:text-6xl">Visite guidée</h1>
+          <p className="mx-auto mt-5 max-w-lg text-ivoire-doux">
+            Quarante ans d’inventions, de la plus ancienne à la plus récente. Avancez avec les boutons ou les flèches
+            ← → du clavier.
+          </p>
+        </header>
 
-      {/* aria-live : le lecteur d'écran annonce le changement d'étape */}
-      <p aria-live="polite" className="mt-6 font-mono text-cyan-300">
-        Étape {index + 1} sur {etapes.length} · Salle{' '}
-        <Link to={`/salles/${etape.salle.id}`} className="underline underline-offset-4">
-          {etape.salle.nom}
-        </Link>
-      </p>
+        {/* Frise chronologique 2006 → 2046 (décorative : l'étape est écrite en texte juste en dessous) */}
+        <div aria-hidden="true" className="mx-auto mt-14 max-w-3xl">
+          <div className="relative h-10">
+            {/* La ligne du temps : or pour le passé, électrique vers le futur */}
+            <div className="trait-lumineux absolute top-1/2 right-0 left-0" />
+            {etapes.map((e, i) => (
+              <span
+                key={e.invention.nom}
+                className={
+                  'absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-500 ' +
+                  (i === index
+                    ? 'h-4 w-4 bg-ivoire shadow-[0_0_16px_rgb(242_234_216/0.8)]'
+                    : `h-2 w-2 ${e.invention.imaginee ? 'bg-electrique' : 'bg-or'}`)
+                }
+                style={{ left: `${positionSurFrise(e.invention.annee)}%` }}
+              />
+            ))}
+          </div>
+          <div className="flex justify-between font-mono text-sm">
+            <span className="text-or">{DEBUT}</span>
+            <span className="text-ivoire">{etape.invention.annee}</span>
+            <span className="text-electrique">{FIN}</span>
+          </div>
+        </div>
 
-      {/* Barre de progression (décorative : l'info est déjà écrite au-dessus) */}
-      <div aria-hidden="true" className="mt-2 h-2 rounded-full bg-slate-800">
-        <div
-          className="h-2 rounded-full bg-cyan-300 motion-safe:transition-all"
-          style={{ width: `${((index + 1) / etapes.length) * 100}%` }}
-        />
-      </div>
+        {/* aria-live : le lecteur d'écran annonce le changement d'étape */}
+        <p aria-live="polite" className="mt-8 text-center text-sm text-ivoire-doux">
+          Étape {index + 1} sur {etapes.length} · {etape.invention.annee} · Salle {numeroSalle(etape.salle)} :{' '}
+          <Link to={`/salles/${etape.salle.id}`} className="text-ivoire underline underline-offset-4 hover:text-or">
+            {etape.salle.nom}
+          </Link>
+        </p>
 
-      <div className="mt-6">
-        <CarteInvention invention={etape.invention} />
-      </div>
+        {/* L'œuvre en grand, au centre, sous son projecteur */}
+        <div className="mx-auto mt-6 max-w-2xl">
+          <Cartel invention={etape.invention} grand />
+        </div>
 
-      <div className="mt-6 flex justify-between gap-4">
-        <button type="button" onClick={precedent} aria-disabled={estPremiere} className={styleBouton}>
-          ← Précédent
-        </button>
-        <button type="button" onClick={suivant} aria-disabled={estDerniere} className={styleBouton}>
-          Suivant →
-        </button>
+        <div className="mx-auto mt-8 flex max-w-2xl justify-between gap-4">
+          <button type="button" onClick={precedent} aria-disabled={estPremiere} className={styleBouton}>
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+            Précédent
+          </button>
+          <button type="button" onClick={suivant} aria-disabled={estDerniere} className={styleBouton}>
+            Suivant
+            <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+          </button>
+        </div>
       </div>
     </>
   )

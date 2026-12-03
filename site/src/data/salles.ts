@@ -16,7 +16,6 @@ export type Invention = {
 export type Salle = {
   id: string // utilisé dans l'adresse : /salles/energie
   nom: string
-  icone: string // petit emoji décoratif (caché aux lecteurs d'écran)
   description: string
   inventions: Invention[]
 }
@@ -25,7 +24,6 @@ export const salles: Salle[] = [
   {
     id: 'energie',
     nom: 'Énergie',
-    icone: '⚡',
     description:
       "Comment l'humanité a appris à produire une énergie propre et abondante.",
     inventions: [
@@ -64,7 +62,6 @@ export const salles: Salle[] = [
   {
     id: 'sante',
     nom: 'Santé',
-    icone: '🧬',
     description: 'Les découvertes qui ont permis de mieux soigner et de vivre plus longtemps.',
     inventions: [
       {
@@ -102,7 +99,6 @@ export const salles: Salle[] = [
   {
     id: 'espace',
     nom: 'Espace',
-    icone: '🚀',
     description: "Les pas de géant de l'humanité vers les étoiles.",
     inventions: [
       {
@@ -140,7 +136,6 @@ export const salles: Salle[] = [
   {
     id: 'numerique',
     nom: 'Numérique',
-    icone: '💻',
     description: 'Les outils numériques qui ont transformé notre façon de vivre et de communiquer.',
     inventions: [
       {

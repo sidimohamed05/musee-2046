@@ -27,15 +27,16 @@ function Layout() {
       {/* Lien « Aller au contenu » : invisible, il apparaît quand on appuie sur Tab */}
       <a
         href="#contenu"
-        className="sr-only z-50 rounded-md bg-cyan-300 px-4 py-2 font-semibold text-slate-950 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+        className="sr-only z-50 bg-or px-4 py-2 font-semibold text-nuit focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
       >
         Aller au contenu
       </a>
 
       <Header />
 
-      {/* tabIndex={-1} permet de donner le focus au <main> par programme */}
-      <main id="contenu" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      {/* tabIndex={-1} permet de donner le focus au <main> par programme.
+          Pas de largeur maximale ici : chaque page choisit (le Hall occupe tout l'écran). */}
+      <main id="contenu" ref={mainRef} tabIndex={-1} className="w-full flex-1">
         {/* Outlet = emplacement où s'affiche la page en cours */}
         <Outlet />
       </main>

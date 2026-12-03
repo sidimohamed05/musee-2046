@@ -1,30 +1,19 @@
-import { Link } from 'react-router'
-import { salles } from '../data/salles'
+import PortesSalles from '../components/PortesSalles'
 
 // Page /salles : la liste de toutes les salles
 function ListeSalles() {
   return (
     <>
-      <title>Les salles – Musée des réussites</title>
+      <title>Les salles – Musée des réussites de l’Humanité</title>
 
-      <h1 className="text-3xl font-extrabold">Les salles</h1>
-      <p className="mt-2 text-slate-300">Choisissez une salle thématique à visiter.</p>
-
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-        {salles.map((salle) => (
-          <li key={salle.id} className="rounded-xl border border-cyan-300/30 bg-slate-900 p-5">
-            <h2 className="text-xl font-bold">
-              <span aria-hidden="true">{salle.icone} </span>
-              {salle.nom}
-            </h2>
-            <p className="mt-2 text-slate-300">{salle.description}</p>
-            <p className="mt-1 text-sm text-slate-300">{salle.inventions.length} inventions exposées</p>
-            <Link to={`/salles/${salle.id}`} className="mt-3 inline-block text-cyan-300 underline underline-offset-4">
-              Entrer dans la salle {salle.nom}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="conteneur">
+        <header className="projecteur py-16 text-center">
+          <p className="surtitre text-or">Plan du musée</p>
+          <h1 className="mt-4 text-5xl sm:text-6xl">Les salles</h1>
+          <p className="mx-auto mt-5 max-w-lg text-ivoire-doux">Choisissez une galerie et poussez la porte.</p>
+        </header>
+        <PortesSalles />
+      </div>
     </>
   )
 }

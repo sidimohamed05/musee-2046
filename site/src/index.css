@@ -1,20 +1,94 @@
-/* Importe Tailwind CSS (version 4 : une seule ligne suffit) */
+/* ==========================================================================
+   Identité visuelle « Galerie de nuit »
+   Un musée prestigieux, la nuit, éclairé par des projecteurs.
+   ========================================================================== */
+
 @import "tailwindcss";
 
-/* Couleurs du thème « 2046 » : fond très sombre et accent cyan.
-   Le contraste texte/fond dépasse le niveau AA (4,5:1) du RGAA/WCAG. */
+/* --- Palette et polices -------------------------------------------------------
+   On supprime TOUTES les couleurs par défaut de Tailwind (--color-*: initial),
+   puis on déclare uniquement les nôtres. Ainsi, impossible d'utiliser par
+   erreur une ancienne couleur (cyan, slate…) : la classe n'existerait pas.
+
+   Contrastes mesurés (WCAG, minimum demandé : 4,5:1 pour le texte) :
+   - ivoire       sur nuit 16,3:1 · sur surface 15,3:1 · sur surface-haute 14,1:1
+   - ivoire-doux  sur nuit  8,9:1 · sur surface  8,4:1 · sur surface-haute  7,7:1
+   - or           sur nuit  8,3:1 · sur surface  7,8:1 · sur surface-haute  7,1:1
+   - electrique   sur nuit  6,6:1 · sur surface  6,2:1 · sur surface-haute  5,7:1
+   - vert 10,1:1 · ambre 9,7:1 · rouge 8,0:1 sur nuit (≥ 6,6:1 sur tous nos fonds)
+   - texte nuit sur bouton or 8,3:1                                              */
+@theme {
+  --color-*: initial;
+
+  /* Fonds : noir chaud, puis surfaces un peu plus claires */
+  --color-nuit: #0e0c0a;
+  --color-surface: #17140f;
+  --color-surface-haute: #211c16;
+
+  /* Textes */
+  --color-ivoire: #f2ead8;
+  --color-ivoire-doux: #b8ae9c;
+
+  /* Or de musée : filets, numéros, titres de salle */
+  --color-or: #c9a35a;
+  /* Un seul accent « 2046 » : réservé au futur et aux données en direct */
+  --color-electrique: #7d8cff;
+
+  /* États (toujours accompagnés d'une icône ET d'un texte) */
+  --color-vert: #86c99a;
+  --color-ambre: #f2a65a;
+  --color-rouge: #f08a80;
+  --color-fond-ambre: #2a1d0f;
+  --color-fond-rouge: #2b1311;
+
+  /* Polices installées en local avec @fontsource (aucun CDN) */
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Conteneur centré, réutilisé par toutes les pages */
+@utility conteneur {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
+
+/* Petit titre en capitales espacées (« Salle II », « N° 07 »…) */
+@utility surtitre {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
 @layer base {
   html {
-    background-color: var(--color-slate-950);
-    color: var(--color-slate-100);
+    background-color: var(--color-nuit);
+    color: var(--color-ivoire);
+    font-family: var(--font-sans);
   }
 
-  /* Focus visible : un contour cyan bien épais sur tout élément
-     atteint au clavier (liens, boutons, zones focusables). */
+  /* Titres en serif de caractère */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-or);
+    color: var(--color-nuit);
+  }
+
+  /* Focus visible : contour or bien épais, sur tout élément atteint au clavier */
   :focus-visible {
-    outline: 3px solid var(--color-cyan-300);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid var(--color-or);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   /* Le <main> reçoit le focus après un changement de page :
@@ -22,10 +96,63 @@
   main:focus {
     outline: none;
   }
+
+  /* Le triangle par défaut de <summary> est remplacé par notre icône */
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
-/* Respect de prefers-reduced-motion : si la personne a demandé
-   « moins d'animations » dans son système, on les coupe toutes. */
+/* --- Ambiance ---------------------------------------------------------------- */
+
+/* Léger grain sur tout le fond (bruit SVG très transparent, au-dessus de la page,
+   mais « transparent » aux clics grâce à pointer-events: none) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Halo de projecteur : une lumière chaude qui tombe du plafond */
+.projecteur {
+  background-image: radial-gradient(
+    ellipse 60% 70% at 50% 0%,
+    rgb(242 234 216 / 0.14),
+    rgb(201 163 90 / 0.05) 45%,
+    transparent 75%
+  );
+}
+
+/* Trait lumineux entre « 2006 » et « 2046 » : de l'or (passé) vers l'électrique (futur) */
+.trait-lumineux {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-or), var(--color-electrique));
+  box-shadow: 0 0 12px rgb(125 140 255 / 0.6);
+}
+
+/* Apparition douce des éléments au défilement (voir components/Apparition.tsx) */
+.apparition {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+.apparition.est-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Respect de prefers-reduced-motion ----------------------------------------
+   Si la personne a demandé « moins d'animations » dans son système :
+   aucune animation, aucune transition, et tout est visible tout de suite. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -34,5 +161,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .apparition {
+    opacity: 1;
+    transform: none;
   }
 }

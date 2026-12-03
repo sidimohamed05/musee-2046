@@ -2,6 +2,13 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
+// Polices installées en local (paquets @fontsource) : aucun appel à un CDN
+import '@fontsource-variable/fraunces' // titres (serif de caractère)
+import '@fontsource/ibm-plex-sans/400.css' // texte courant
+import '@fontsource/ibm-plex-sans/500.css'
+import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource/ibm-plex-mono/400.css' // données et numéros
+import '@fontsource/ibm-plex-mono/500.css'
 import './index.css'
 import Layout from './components/Layout'
 import Accueil from './pages/Accueil'
