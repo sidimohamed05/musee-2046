@@ -2,6 +2,7 @@
 // de faire parler Lumen avec useMascotte().dire(...)
 import { createContext, useContext } from 'react'
 import type { Message, Niveau, Reglages } from './reglages'
+import type { Evenement, EvenementDate } from './regles'
 
 // Le type Message est défini dans reglages.ts (sans React) ; on le réexporte ici
 export type { Message }
@@ -11,6 +12,8 @@ export type ValeurMascotte = {
   message: Message | null // message affiché dans la bulle (null = pas de bulle)
   dire: (message: Message) => void // ne fait rien en silence (ni si le niveau ne l'autorise pas)
   fermer: () => void // ferme la bulle
+  evenements: EvenementDate[] // derniers événements signalés par les pages
+  signaler: (evenement: Evenement) => void // une page prévient Lumen (étape de visite, dépassement simulé…)
   reglages: Reglages
   basculerReduite: () => void
   basculerSilence: () => void

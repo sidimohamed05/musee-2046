@@ -85,7 +85,7 @@ describe('outils', () => {
     expect(distanceLevenshtein('kitten', 'sitting')).toBe(3)
   })
 
-  it('suggererSalle : espase → Espace, sante → Santé, xyz → aucune', () => {
+  it('suggererSalle : espase → Espace, sante → Santé, xyz → aucune', () => {
     const salles = museeCalme()
     expect(suggererSalle('/salles/espase', salles)?.id).toBe('espace')
     expect(suggererSalle('/salles/sante', salles)?.nom).toBe('Santé')
@@ -98,12 +98,12 @@ describe('outils', () => {
 
 // --- Les situations ------------------------------------------------------------------
 
-describe('situation : salle saturée ou en alerte', () => {
+describe('situation : salle saturée ou en alerte', () => {
   it('propose la salle la plus calme avec les vrais chiffres', () => {
     const message = choisir(contexte({ page: 'salle', idSalle: 'sante', musee: museeSanteSaturee() }))
     expect(message).toMatchObject({ id: 'salle-saturee-sante', gravite: 'attention' })
     expect(message?.texte).toBe(
-      'La salle Santé est saturée (47 visiteurs). La salle Espace est bien plus calme : 12 visiteurs.',
+      'La salle Santé est saturée (47 visiteurs, 104 % de sa capacité). La salle Espace est bien plus calme : 12 visiteurs, 10 % de sa capacité.',
     )
     expect(message?.action).toEqual({ libelle: 'Aller en salle Espace', vers: '/salles/espace' })
   })
@@ -131,22 +131,22 @@ describe('situation : salle saturée ou en alerte', () => {
     expect(choisir(contexte({ page: 'salle', idSalle: 'sante' }))).toBeNull()
   })
 
-  it('toutes les salles en alerte : propose la moins chargée', () => {
+  it('toutes les salles en alerte : propose la moins chargée', () => {
     const musee = museeSanteSaturee().map((s) => ({ ...s, niveau: 'alerte' as const }))
     const message = choisir(contexte({ page: 'salle', idSalle: 'sante', musee }))
-    expect(message?.texte).toContain('Tout le musée est chargé ce soir. La salle Espace l’est un peu moins : 12 visiteurs.')
+    expect(message?.texte).toContain('Tout le musée est chargé ce soir. La salle Espace l’est un peu moins : 12 visiteurs, 10 % de sa capacité.')
   })
 })
 
-describe('situation : erreur 404', () => {
+describe('situation : erreur 404', () => {
   it('suggère la salle la plus proche (gravité attention)', () => {
     const message = choisir(contexte({ page: 'introuvable', cheminInconnu: '/salles/espase' }))
     expect(message?.gravite).toBe('attention')
-    expect(message?.texte).toContain('Vouliez-vous dire la salle Espace ?')
+    expect(message?.texte).toContain('Vouliez-vous dire la salle Espace ?')
     expect(message?.action).toEqual({ libelle: 'Aller en salle Espace', vers: '/salles/espace' })
   })
 
-  it('rien de proche : propose toutes les salles', () => {
+  it('rien de proche : propose toutes les salles', () => {
     const message = choisir(contexte({ page: 'introuvable', cheminInconnu: '/salles/xyz' }))
     expect(message?.action).toEqual({ libelle: 'Voir toutes les salles', vers: '/salles' })
   })
@@ -161,8 +161,8 @@ describe('situation : erreur 404', () => {
   })
 })
 
-describe('situation : inactivité', () => {
-  it('sur /visite après 60 s : astuce des flèches', () => {
+describe('situation : inactivité', () => {
+  it('sur /visite après 60 s : astuce des flèches', () => {
     expect(choisir(contexte({ page: 'visite', secondesInactivite: 59 }))).toBeNull()
     const message = choisir(contexte({ page: 'visite', secondesInactivite: 60 }))
     expect(message).toMatchObject({ id: 'astuce-fleches', gravite: 'conseil' })
@@ -174,7 +174,7 @@ describe('situation : inactivité', () => {
     expect(choisir(contexte({ page: 'visite', secondesInactivite: 120 }), memoire, reglages(), plusTard)).toBeNull()
   })
 
-  it('dans une salle : anecdote seulement en mode Bavarde', () => {
+  it('dans une salle : anecdote seulement en mode Bavarde', () => {
     const c = contexte({ page: 'salle', idSalle: 'espace', secondesInactivite: 90 })
     expect(choisir(c, MEMOIRE_VIDE, reglages({ niveau: 'normale' }))).toBeNull()
     const message = choisir(c, MEMOIRE_VIDE, reglages({ niveau: 'bavarde' }))
@@ -193,23 +193,23 @@ describe('situation : inactivité', () => {
   })
 })
 
-describe('situation : fin de la visite guidée', () => {
-  it('à la dernière étape : bravo, et la salle la plus calme', () => {
+describe('situation : fin de la visite guidée', () => {
+  it('à la dernière étape : bravo, et la salle la plus calme', () => {
     expect(choisir(contexte({ page: 'visite', etapeVisite: { index: 10, total: 12 } }))).toBeNull()
     const message = choisir(contexte({ page: 'visite', etapeVisite: { index: 11, total: 12 } }))
     expect(message).toMatchObject({ id: 'visite-terminee', gravite: 'info' })
-    expect(message?.texte).toContain('Bravo : 12 œuvres, de 2006 à 2046 !')
+    expect(message?.texte).toContain('Bravo : 12 œuvres, de 2006 à 2046 !')
     expect(message?.action?.vers).toBe('/salles/espace')
   })
 
-  it('si aucune salle n’est calme : retour au Hall', () => {
+  it('si aucune salle n’est calme : retour au Hall', () => {
     const musee = museeCalme().map((s) => ({ ...s, niveau: 'alerte' as const }))
     const message = choisir(contexte({ page: 'visite', etapeVisite: { index: 11, total: 12 }, musee }))
     expect(message?.action).toEqual({ libelle: 'Retourner au Hall', vers: '/' })
   })
 })
 
-describe('situation : « Simuler un dépassement »', () => {
+describe('situation : « Simuler un dépassement »', () => {
   const evenement = { type: 'depassement-simule' as const, idSalle: 'sante', a: T0 }
 
   it('explique la panne simulée (gravité conseil)', () => {
@@ -240,19 +240,19 @@ describe('situation : « Simuler un dépassement »', () => {
 describe('anti-pénibilité', () => {
   const fin = contexte({ page: 'visite', etapeVisite: { index: 11, total: 12 } }) // message « info »
 
-  it('mode Discrète : seulement la gravité attention', () => {
+  it('mode Discrète : seulement la gravité attention', () => {
     const discrete = reglages({ niveau: 'discrete' })
     expect(choisir(fin, MEMOIRE_VIDE, discrete)).toBeNull()
     expect(choisir(contexte({ page: 'visite', secondesInactivite: 60 }), MEMOIRE_VIDE, discrete)).toBeNull()
     expect(choisir(contexte({ page: 'salle', idSalle: 'sante', musee: museeSanteSaturee() }), MEMOIRE_VIDE, discrete)).not.toBeNull()
   })
 
-  it('silence : rien, même les alertes', () => {
+  it('silence : rien, même les alertes', () => {
     const silence = reglages({ silence: true })
     expect(choisir(contexte({ page: 'introuvable', cheminInconnu: '/x' }), MEMOIRE_VIDE, silence)).toBeNull()
   })
 
-  it('délai minimum entre deux messages non « attention » : 45 s en Normale, 15 s en Bavarde', () => {
+  it('délai minimum entre deux messages non « attention » : 45 s en Normale, 15 s en Bavarde', () => {
     const memoire: Memoire = { ...MEMOIRE_VIDE, dernierMessage: T0, dernierNonAttention: T0 }
     // Normale
     expect(choisir(fin, memoire, reglages(), T0 + DELAI_NORMALE_MS - 1)).toBeNull()
@@ -277,7 +277,7 @@ describe('anti-pénibilité', () => {
     expect(choisir(c, memoire, reglages(), T0 + NON_REPETITION_MS)?.id).toBe('salle-saturee-sante')
   })
 
-  it('bulle ouverte : remplacée seulement par un message plus grave', () => {
+  it('bulle ouverte : remplacée seulement par un message plus grave', () => {
     const infoOuverte: Memoire = { ...MEMOIRE_VIDE, affiche: { id: 'bienvenue', gravite: 'info' } }
     // « info » ne remplace pas « info »
     expect(choisir(fin, infoOuverte)).toBeNull()

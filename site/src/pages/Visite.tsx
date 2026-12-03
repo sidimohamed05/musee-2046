@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import Cartel from '../components/Cartel'
 import { numeroSalle, oeuvres } from '../components/musee'
+import { useMascotte } from '../mascotte/MascotteContext'
 
 // Le parcours suit l'ordre chronologique : de l'œuvre la plus ancienne à la plus récente.
 // ([...oeuvres] fait une copie : on ne modifie pas la liste d'origine en la triant.)
@@ -22,6 +23,13 @@ function Visite() {
   // Numéro de l'étape en cours (0 = première œuvre)
   const [index, setIndex] = useState(0)
   const etape = etapes[index]
+
+  // On prévient Lumen, la mascotte, à chaque changement d'étape
+  // (il félicite la personne à la dernière œuvre).
+  const { signaler } = useMascotte()
+  useEffect(() => {
+    signaler({ type: 'visite-etape', index, total: etapes.length })
+  }, [index, signaler])
 
   const estPremiere = index === 0
   const estDerniere = index === etapes.length - 1

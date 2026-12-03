@@ -12,6 +12,7 @@ import { Link } from 'react-router'
 import Lumen, { type EtatLumen } from './Lumen'
 import { useMascotte, type Message } from './MascotteContext'
 import type { Niveau } from './reglages'
+import { useCerveauLumen } from './useCerveauLumen'
 
 // Les 3 niveaux d'intervention, avec leur explication
 const choixNiveaux: { valeur: Niveau; nom: string; explication: string }[] = [
@@ -83,7 +84,7 @@ function Bulle({
       role="group"
       aria-label="Message de Lumen"
       className={
-        'pointer-events-auto w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl rounded-br-sm border p-4 shadow-[0_0_40px_rgb(0_0_0/0.6)] ' +
+        'pointer-events-auto w-[min(20rem,calc(100vw-1.5rem))] sm:w-[23rem] rounded-2xl rounded-br-sm border p-4 shadow-[0_0_40px_rgb(0_0_0/0.6)] ' +
         (attention ? 'border-ambre bg-fond-ambre' : 'border-or/40 bg-surface')
       }
     >
@@ -123,6 +124,9 @@ function Bulle({
 function Mascotte() {
   const { message, fermer, reglages, basculerReduite, basculerSilence, changerNiveau, changerModeClippy } =
     useMascotte()
+  // Le cerveau de Lumen : il observe le site et décide quoi dire
+  useCerveauLumen()
+
   const [reglagesOuverts, setReglagesOuverts] = useState(false)
   // Sur mobile seulement : les 3 boutons sont rangés derrière un bouton « Options »,
   // pour que Lumen prenne le moins de place possible sur l'écran.
@@ -220,7 +224,7 @@ function Mascotte() {
             id="lumen-reglages"
             role="group"
             aria-labelledby="lumen-reglages-titre"
-            className="pointer-events-auto w-[min(20rem,calc(100vw-1.5rem))] border border-or/40 bg-surface p-4 shadow-[0_0_40px_rgb(0_0_0/0.6)]"
+            className="pointer-events-auto w-[min(20rem,calc(100vw-1.5rem))] sm:w-[23rem] border border-or/40 bg-surface p-4 shadow-[0_0_40px_rgb(0_0_0/0.6)]"
           >
             <p id="lumen-reglages-titre" className="surtitre text-or">
               Réglages de Lumen
@@ -284,8 +288,9 @@ function Mascotte() {
         {/* Bulle de message (elle ne se ferme jamais toute seule) */}
         {bulleVisible && <Bulle ref={bulleRef} message={message} onFermer={fermerBulle} />}
 
-        {/* Lumen et ses boutons */}
-        <div className="pointer-events-auto flex items-end gap-2">
+        {/* Lumen et ses boutons, empilés en colonne : la colonne reste étroite
+            et tient dans la marge de droite, sans couvrir les boutons de la page. */}
+        <div className="pointer-events-auto flex flex-col items-center gap-2">
           {reglages.reduite ? (
             // Version réduite : une petite pastille ronde
             <button
@@ -309,20 +314,8 @@ function Mascotte() {
             </button>
           ) : (
             <>
-              {/* Mobile : bouton qui montre / cache les 3 boutons (caché sur grand écran) */}
-              <button
-                type="button"
-                onClick={() => setOutilsOuverts((o) => !o)}
-                aria-expanded={outilsOuverts}
-                aria-controls="lumen-outils"
-                aria-label="Options de Lumen"
-                className="mb-2 flex h-9 w-9 items-center justify-center rounded-full border border-or/40 bg-surface text-ivoire sm:hidden"
-              >
-                <Ellipsis aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
-              </button>
-
               {/* Barre d'outils verticale (sur mobile : visible seulement après « Options ») */}
-              <div id="lumen-outils" className={`flex-col gap-2 pb-2 sm:flex ${outilsOuverts ? 'flex' : 'hidden'}`}>
+              <div id="lumen-outils" className={`flex-col gap-2 sm:flex ${outilsOuverts ? 'flex' : 'hidden'}`}>
                 <BoutonOutil
                   ref={boutonReduireRef}
                   libelle="Réduire Lumen"
@@ -352,9 +345,21 @@ function Mascotte() {
                 </BoutonOutil>
               </div>
 
+              {/* Mobile : bouton qui montre / cache les 3 boutons (caché sur grand écran) */}
+              <button
+                type="button"
+                onClick={() => setOutilsOuverts((o) => !o)}
+                aria-expanded={outilsOuverts}
+                aria-controls="lumen-outils"
+                aria-label="Options de Lumen"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-or/40 bg-surface text-ivoire sm:hidden"
+              >
+                <Ellipsis aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+
               {/* Le personnage (plus petit sur mobile) */}
               <div className={reglages.modeClippy && !reglages.silence ? 'lumen-clippy' : ''}>
-                <Lumen etat={etat} className="h-16 w-14 sm:h-32 sm:w-28" />
+                <Lumen etat={etat} className="h-16 w-14 sm:h-24 sm:w-20" />
               </div>
             </>
           )}

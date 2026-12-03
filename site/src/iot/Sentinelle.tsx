@@ -60,6 +60,7 @@ import type { Evenement, Gravite } from './journal'
 import { ACTIONS, formaterHeure, type Actions, type CleAction, type EtatSentinelle } from './simulateur'
 import { niveauSalle } from './musee'
 import { useSentinelle, type Point } from './useSentinelle'
+import { useMascotte } from '../mascotte/MascotteContext'
 
 // Chart.js ne charge que les morceaux qu'on lui demande : ici, des courbes simples.
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend)
@@ -448,6 +449,14 @@ function Sentinelle({ salle }: { salle: Salle }) {
   const { etat, historique, enPause, basculerPause, simulerDepassement } = useSentinelle(salle.id)
   const indicateurs = indicateursPour(config)
 
+  // « Simuler un dépassement » : on déclenche l'incident, et on prévient
+  // Lumen, la mascotte, pour qu'il explique ce qui se passe.
+  const { signaler } = useMascotte()
+  function simulerEtPrevenir() {
+    simulerDepassement()
+    signaler({ type: 'depassement-simule', idSalle: salle.id })
+  }
+
   // Niveau de chaque mesure, niveau global, et liste des mesures en alerte
   const niveaux = niveauxDe(etat.mesures, config)
   const niveauGlobal = niveauSalle(etat, config)
@@ -517,7 +526,7 @@ function Sentinelle({ salle }: { salle: Salle }) {
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={simulerDepassement}
+            onClick={simulerEtPrevenir}
             className="inline-flex items-center gap-2 border border-rouge px-5 py-3 text-rouge transition-colors hover:bg-rouge hover:text-nuit"
           >
             <Zap {...icone} />

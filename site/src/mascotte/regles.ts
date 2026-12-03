@@ -182,7 +182,7 @@ const regleSalleSaturee: Regle = (contexte) => {
   if (!saturee && salle.niveau !== 'alerte') return null
 
   // Phrase 1 : le problème, avec les vrais chiffres
-  const phrases = [saturee ? T.texteSalleSaturee(salle.nom, salle.visiteurs) : T.texteSalleEnAlerte(salle.nom)]
+  const phrases = [saturee ? T.texteSalleSaturee(salle.nom, salle.visiteurs, salle.tauxRemplissage) : T.texteSalleEnAlerte(salle.nom)]
   if (contexte.co2EnAlerte) {
     phrases.push(contexte.ventilationActive ? T.TEXTE_CO2_VENTILATION : T.TEXTE_CO2)
   }
@@ -193,8 +193,8 @@ const regleSalleSaturee: Regle = (contexte) => {
   if (calme) {
     phrases.push(
       calme.niveau === 'normal'
-        ? T.texteSalleCalme(calme.nom, calme.visiteurs)
-        : T.texteSalleMoinsChargee(calme.nom, calme.visiteurs),
+        ? T.texteSalleCalme(calme.nom, calme.visiteurs, calme.tauxRemplissage)
+        : T.texteSalleMoinsChargee(calme.nom, calme.visiteurs, calme.tauxRemplissage),
     )
     action = { libelle: T.actionAllerEnSalle(calme.nom), vers: `/salles/${calme.id}` }
   }

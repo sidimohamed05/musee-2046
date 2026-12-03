@@ -3,25 +3,23 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { MascotteContext, type Message } from './MascotteContext'
 import { ecrireReglages, lireReglages, peutParler, stockageDuNavigateur, type Niveau } from './reglages'
+import type { Evenement, EvenementDate } from './regles'
+import { ACTION_BIENVENUE, PHRASES_CLIPPY, TEXTE_BIENVENUE } from './textes'
 
 // Message de la toute première visite
 const BIENVENUE: Message = {
   id: 'bienvenue',
-  texte: 'Bonsoir, je suis Lumen, veilleur de nuit du musée. Je reste discret, promis.',
+  texte: TEXTE_BIENVENUE,
   gravite: 'info',
-  action: { libelle: 'Commencer la visite', vers: '/visite' },
+  action: { libelle: ACTION_BIENVENUE, vers: '/visite' },
 }
 
 // Mode Clippy : des conseils inutiles, à intervalle régulier.
 // C'est VOLONTAIREMENT pénible : la personne l'a activé pour voir la différence.
-const PHRASES_CLIPPY = [
-  'Il semble que vous regardiez un musée. Voulez-vous de l’aide pour regarder ?',
-  'Astuce : pour lire un texte, commencez par la gauche.',
-  'Vous n’avez pas bougé depuis 20 secondes. Tout va bien ?',
-  'Saviez-vous que je peux aussi vous interrompre pendant que vous lisez ?',
-  'Conseil de 2046 : clignez des yeux de temps en temps.',
-]
 const INTERVALLE_CLIPPY_MS = 20_000
+
+// Nombre d'événements gardés en mémoire (les plus récents)
+const TAILLE_EVENEMENTS = 10
 
 function MascotteProvider({ children }: { children: ReactNode }) {
   // Au chargement : on lit les réglages sauvegardés (ou les valeurs par défaut).
@@ -55,6 +53,13 @@ function MascotteProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const fermer = useCallback(() => setMessage(null), [])
+
+  // Les pages préviennent Lumen de ce qui se passe (voir regles.ts).
+  // On note l'heure de chaque événement et on ne garde que les 10 derniers.
+  const [evenements, setEvenements] = useState<EvenementDate[]>([])
+  const signaler = useCallback((evenement: Evenement) => {
+    setEvenements((liste) => [...liste, { ...evenement, a: Date.now() }].slice(-TAILLE_EVENEMENTS))
+  }, [])
 
   // Mode Clippy : une phrase inutile toutes les 20 secondes (sauf en silence)
   useEffect(() => {
@@ -95,7 +100,18 @@ function MascotteProvider({ children }: { children: ReactNode }) {
 
   return (
     <MascotteContext.Provider
-      value={{ message, dire, fermer, reglages, basculerReduite, basculerSilence, changerNiveau, changerModeClippy }}
+      value={{
+        message,
+        dire,
+        fermer,
+        evenements,
+        signaler,
+        reglages,
+        basculerReduite,
+        basculerSilence,
+        changerNiveau,
+        changerModeClippy,
+      }}
     >
       {children}
     </MascotteContext.Provider>
