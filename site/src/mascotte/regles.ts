@@ -289,10 +289,10 @@ function ditRecemment(memoire: Memoire, id: string, maintenant: number): boolean
 
 // Ce message a-t-il le droit d'être dit maintenant ?
 export function autorise(message: Message, memoire: Memoire, reglages: Reglages, maintenant: number): boolean {
-  // Silence : rien du tout
-  if (reglages.silence) return false
-  // Discrète : seulement les problèmes
-  if (reglages.niveau === 'discrete' && message.gravite !== 'attention') return false
+  // Silence : rien de lui-même (il répond seulement aux demandes de la personne)
+  if (reglages.silence && !message.reponse) return false
+  // Discrète : seulement les problèmes, et les réponses aux demandes de la personne
+  if (reglages.niveau === 'discrete' && message.gravite !== 'attention' && !message.reponse) return false
   // Pas de répétition avant 5 minutes
   if (ditRecemment(memoire, message.id, maintenant)) return false
   // Délai minimum entre deux messages « info » / « conseil » (« attention » passe toujours)

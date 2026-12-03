@@ -1,8 +1,11 @@
 // Le cerveau de Lumen : ses réglages (sauvegardés), le message affiché,
 // et la fonction dire() que les autres composants peuvent appeler.
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+// Les réglages sont PARTAGÉS avec le musée 3D (voir reglagesPartages.ts).
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { MascotteContext, type Message } from './MascotteContext'
-import { ecrireReglages, lireReglages, peutParler, stockageDuNavigateur, type Niveau } from './reglages'
+import { peutParler, type Niveau } from './reglages'
+import { reglagesLumen, useReglagesLumen } from './reglagesPartages'
+import { voix } from './voix'
 import type { Evenement, EvenementDate } from './regles'
 import { ACTION_BIENVENUE, PHRASES_CLIPPY, TEXTE_BIENVENUE } from './textes'
 
@@ -22,37 +25,35 @@ const INTERVALLE_CLIPPY_MS = 20_000
 const TAILLE_EVENEMENTS = 10
 
 function MascotteProvider({ children }: { children: ReactNode }) {
-  // Au chargement : on lit les réglages sauvegardés (ou les valeurs par défaut).
-  // À la toute première visite, Lumen commence par le message de bienvenue,
-  // et on note qu'il a déjà accueilli la personne (sauvegardé juste après).
-  const [depart] = useState(() => {
-    const lus = lireReglages(stockageDuNavigateur())
-    const premiereVisite = !lus.dejaAccueilli
-    return {
-      reglages: { ...lus, dejaAccueilli: true },
-      message: premiereVisite && peutParler(lus, BIENVENUE.gravite) ? BIENVENUE : null,
-    }
+  // Les réglages partagés (relus à chaque changement, ici ou dans le musée 3D)
+  const reglages = useReglagesLumen()
+
+  // À la toute première visite, Lumen commence par le message de bienvenue
+  const [message, setMessage] = useState<Message | null>(() => {
+    const lus = reglagesLumen.lire()
+    return !lus.dejaAccueilli && peutParler(lus, BIENVENUE.gravite) ? BIENVENUE : null
   })
-  const [reglages, setReglages] = useState(depart.reglages)
-  const [message, setMessage] = useState<Message | null>(depart.message)
-
-  // Copie des réglages dans une « ref » : dire() peut ainsi lire les réglages
-  // les plus récents tout en restant la même fonction d'un affichage à l'autre.
-  const reglagesRef = useRef(reglages)
-
-  // À chaque changement de réglages : on met la copie à jour et on sauvegarde
+  // … et on note qu'il a déjà accueilli la personne
   useEffect(() => {
-    reglagesRef.current = reglages
-    ecrireReglages(stockageDuNavigateur(), reglages)
-  }, [reglages])
+    if (!reglagesLumen.lire().dejaAccueilli) reglagesLumen.modifier({ dejaAccueilli: true })
+  }, [])
 
-  // Faire parler Lumen (si ses réglages le permettent)
+  // Faire parler Lumen (si ses réglages le permettent).
+  // reglagesLumen.lire() donne toujours les réglages les plus récents.
   const dire = useCallback((nouveau: Message) => {
-    if (!peutParler(reglagesRef.current, nouveau.gravite)) return
+    if (!peutParler(reglagesLumen.lire(), nouveau.gravite, nouveau.reponse)) return
     setMessage(nouveau)
   }, [])
 
   const fermer = useCallback(() => setMessage(null), [])
+
+  // Voix : chaque nouveau message est lu à voix haute (si « Voix » est activée,
+  // voir voix.ts) ; fermer la bulle arrête la lecture.
+  useEffect(() => {
+    if (message) voix.lire(message.texte)
+    else voix.arreter()
+  }, [message])
+  useEffect(() => () => voix.arreter(), [])
 
   // Les pages préviennent Lumen de ce qui se passe (voir regles.ts).
   // On note l'heure de chaque événement et on ne garde que les 10 derniers.
@@ -77,21 +78,27 @@ function MascotteProvider({ children }: { children: ReactNode }) {
   // --- Changer les réglages ---
 
   function basculerReduite() {
-    setReglages((r) => ({ ...r, reduite: !r.reduite }))
+    reglagesLumen.modifier({ reduite: !reglages.reduite })
   }
 
   function basculerSilence() {
     // En passant en silence, Lumen se tait aussi tout de suite
     if (!reglages.silence) setMessage(null)
-    setReglages((r) => ({ ...r, silence: !r.silence }))
+    reglagesLumen.modifier({ silence: !reglages.silence })
   }
 
   function changerNiveau(niveau: Niveau) {
-    setReglages((r) => ({ ...r, niveau }))
+    reglagesLumen.modifier({ niveau })
+  }
+
+  function basculerVoix() {
+    reglagesLumen.modifier({ voix: !reglages.voix })
+    // En coupant la voix, la lecture en cours s'arrête aussitôt
+    if (reglages.voix) voix.arreter()
   }
 
   function changerModeClippy(actif: boolean) {
-    setReglages((r) => ({ ...r, modeClippy: actif }))
+    reglagesLumen.modifier({ modeClippy: actif })
     // Petite démonstration immédiate (sauf en silence)
     if (actif && !reglages.silence) {
       setMessage({ id: 'clippy-0', texte: PHRASES_CLIPPY[0], gravite: 'conseil' })
@@ -110,6 +117,7 @@ function MascotteProvider({ children }: { children: ReactNode }) {
         basculerReduite,
         basculerSilence,
         changerNiveau,
+        basculerVoix,
         changerModeClippy,
       }}
     >

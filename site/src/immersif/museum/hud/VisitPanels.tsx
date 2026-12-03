@@ -275,7 +275,7 @@ export function FinalSummary({ onClose, onReturn }: { onClose: () => void; onRet
   }, [p, passport.viewedExhibits])
   const line = lines.join(' ')
   useEffect(() => {
-    journey.say(line)
+    journey.say(line, 'lumen', { reponse: true })
   }, [line])
   return (
     <Panel title="Votre voyage en 2046" kicker="Lumen · Bilan de la visite" onClose={onClose} wide>

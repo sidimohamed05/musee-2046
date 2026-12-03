@@ -55,6 +55,27 @@ describe('lireReglages', () => {
     expect(reglages.reduite).toBe(false) // « oui » n'est pas un booléen : valeur par défaut
   })
 
+  it('« voix » est relu correctement (activée ou coupée)', () => {
+    for (const voix of [true, false]) {
+      const texte = JSON.stringify({ ...REGLAGES_PAR_DEFAUT, voix })
+      expect(lireReglages(fauxStockage({ [CLE_REGLAGES]: texte })).voix).toBe(voix)
+    }
+    // une valeur qui n'est pas un booléen → voix coupée
+    expect(lireReglages(fauxStockage({ [CLE_REGLAGES]: JSON.stringify({ voix: 'fort' }) })).voix).toBe(false)
+  })
+
+  it('ancien format, sans « voix » : voix coupée, les autres réglages sont gardés', () => {
+    const ancien = JSON.stringify({ reduite: true, silence: false, niveau: 'bavarde', modeClippy: false, dejaAccueilli: true })
+    expect(lireReglages(fauxStockage({ [CLE_REGLAGES]: ancien }))).toEqual({
+      reduite: true,
+      silence: false,
+      niveau: 'bavarde',
+      modeClippy: false,
+      dejaAccueilli: true,
+      voix: false,
+    })
+  })
+
   it('valeurs par défaut si le stockage lève une erreur', () => {
     expect(lireReglages(stockageEnPanne)).toEqual(REGLAGES_PAR_DEFAUT)
   })
@@ -63,7 +84,7 @@ describe('lireReglages', () => {
 describe('ecrireReglages', () => {
   it('une sauvegarde puis une relecture redonnent les mêmes réglages', () => {
     const stockage = fauxStockage()
-    const reglages: Reglages = { reduite: true, silence: true, niveau: 'bavarde', modeClippy: true, dejaAccueilli: true }
+    const reglages: Reglages = { reduite: true, silence: true, niveau: 'bavarde', modeClippy: true, dejaAccueilli: true, voix: true }
     expect(ecrireReglages(stockage, reglages)).toBe(true)
     expect(Object.keys(stockage.donnees)).toEqual([CLE_REGLAGES])
     expect(lireReglages(stockage)).toEqual(reglages)
@@ -86,6 +107,15 @@ describe('peutParler', () => {
     expect(peutParler(r({ niveau: 'discrete' }), 'attention')).toBe(true)
     expect(peutParler(r({ niveau: 'discrete' }), 'conseil')).toBe(false)
     expect(peutParler(r({ niveau: 'discrete' }), 'info')).toBe(false)
+  })
+
+  it('répond toujours à une demande de la personne, même en silence ou en mode discret', () => {
+    expect(peutParler(r({ silence: true }), 'info', true)).toBe(true)
+    expect(peutParler(r({ niveau: 'discrete' }), 'conseil', true)).toBe(true)
+  })
+
+  it('la voix est coupée par défaut', () => {
+    expect(REGLAGES_PAR_DEFAUT.voix).toBe(false)
   })
 
   it('en mode normal ou bavard, dit tous les messages', () => {

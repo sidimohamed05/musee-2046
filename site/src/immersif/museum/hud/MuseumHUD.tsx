@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { reglagesLumen, useReglagesLumen } from '../../../mascotte/reglagesPartages'
 import type { Zone } from '../config/layout'
 import { ROOM_SPECS } from '../config/roomSpecs'
 import { WING_IDENTITY } from '../config/wings'
@@ -6,6 +7,7 @@ import { useHasMoved, useZone } from '../state/navigation'
 import { useFocus } from '../state/interaction'
 import { journey, useJourney } from '../state/journey'
 import { LumenCaption } from './LumenCaption'
+import { ReglagesLumen3D } from './ReglagesLumen3D'
 import { ExhibitPlacard } from './ExhibitPlacard'
 import { InteractionPrompt } from './InteractionPrompt'
 import { TouchJoystick } from './TouchJoystick'
@@ -96,7 +98,9 @@ function MotionIcon({ reduced }: { reduced: boolean }) {
 export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onReturn }: MuseumHUDProps) {
   const zone = useZone()
   const hasMoved = useHasMoved()
-  const { phase, sound, voice } = useJourney()
+  const { phase, sound } = useJourney()
+  // La voix de Lumen est un réglage partagé avec tout le site
+  const { voix } = useReglagesLumen()
   const focus = useFocus()
   const showHint = arrived && !hasMoved && !focus && (phase === 'free' || phase === 'choice')
   const { title, detail } = describeZone(zone)
@@ -149,6 +153,7 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
         aria-label="Commandes du musée"
         className="pointer-events-auto absolute top-6 right-6 flex items-center gap-4 sm:top-8 sm:right-9 sm:gap-6"
       >
+        <ReglagesLumen3D onClippy={(actif) => reglagesLumen.modifier({ modeClippy: actif })} />
         <button
           type="button"
           onClick={() => journey.set({ sound: !sound })}
@@ -160,13 +165,13 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
         </button>
         <button
           type="button"
-          onClick={() => journey.set({ voice: !voice })}
-          aria-pressed={voice}
+          onClick={() => reglagesLumen.modifier({ voix: !voix })}
+          aria-pressed={voix}
           title="Voix de Lumen (sous-titres toujours affichés)"
           className="museum-link flex items-center gap-2 font-museum-ui text-[0.66rem] tracking-[0.28em] uppercase"
         >
-          <VoiceIcon on={voice} />
-          <span className="hidden lg:inline">{voice ? 'Voix activée' : 'Voix coupée'}</span>
+          <VoiceIcon on={voix} />
+          <span className="hidden lg:inline">{voix ? 'Voix activée' : 'Voix coupée'}</span>
         </button>
         <button
           type="button"

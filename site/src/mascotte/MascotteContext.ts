@@ -18,6 +18,7 @@ export type ValeurMascotte = {
   basculerReduite: () => void
   basculerSilence: () => void
   changerNiveau: (niveau: Niveau) => void
+  basculerVoix: () => void // lire les messages à voix haute (coupé par défaut)
   changerModeClippy: (actif: boolean) => void
 }
 

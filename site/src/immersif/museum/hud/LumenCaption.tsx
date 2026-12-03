@@ -1,4 +1,5 @@
 import Lumen from '../../../mascotte/Lumen'
+import { useReglagesLumen } from '../../../mascotte/reglagesPartages'
 import { useMuseum } from '../../context/useMuseum'
 import { LEAVE_TOUR_LINE, buildTour } from '../lumen/script'
 import { skipIntro } from '../journey/actions'
@@ -32,17 +33,20 @@ export function LumenCaption({ isTouch }: { isTouch: boolean }) {
   const beside = Boolean(focus) && !isTouch
   const long = (caption?.text.length ?? 0) > 200
   const { selectNavigationMode, reducedMotion } = useMuseum()
+  // « Réduire » : bulle plus petite, sans portrait (le texte reste affiché)
+  const { reduite, silence } = useReglagesLumen()
 
   const leaveTour = () => {
     director.stop()
     selectNavigationMode('free')
     journey.set({ phase: 'free' })
-    journey.say(LEAVE_TOUR_LINE)
+    journey.say(LEAVE_TOUR_LINE, 'lumen', { reponse: true })
   }
 
   const finalStop = phase === 'guided' && tourStep >= FINAL_STOP
   const attention = caption?.gravite === 'attention'
-  const taille = long || beside ? 'text-[1.02rem] sm:text-[1.18rem]' : 'text-[1.15rem] sm:text-[1.4rem]'
+  const taille =
+    reduite ? 'text-[0.95rem]' : long || beside ? 'text-[1.02rem] sm:text-[1.18rem]' : 'text-[1.15rem] sm:text-[1.4rem]'
 
   return (
     <div
@@ -55,12 +59,19 @@ export function LumenCaption({ isTouch }: { isTouch: boolean }) {
         {caption && caption.speaker === 'lumen' && (
           <div
             key={caption.key}
-            className={`museum-caption flex max-w-3xl items-start gap-4 rounded-2xl rounded-bl-sm border bg-[#070a10]/80 px-5 py-4 text-left backdrop-blur-sm ${
+            className={`museum-caption flex items-start gap-4 rounded-2xl rounded-bl-sm border bg-[#070a10]/80 text-left backdrop-blur-sm ${
+              reduite ? 'max-w-xl px-4 py-2.5' : 'max-w-3xl px-5 py-4'
+            } ${
               attention ? 'border-[#f2a65a]/70' : 'border-[#c9a35a]/35'
             }`}
           >
             {/* Portrait de Lumen (décoratif : son nom est écrit juste à côté) */}
-            <Lumen etat={attention ? 'attention' : 'parle'} className={`h-14 w-12 shrink-0 ${reducedMotion ? 'lumen-immobile' : ''}`} />
+            {!reduite && (
+              <Lumen
+                etat={silence ? 'silence' : attention ? 'attention' : 'parle'}
+                className={`h-14 w-12 shrink-0 ${reducedMotion ? 'lumen-immobile' : ''}`}
+              />
+            )}
             <p className={`font-museum-serif leading-snug text-[#f4f8fc] ${taille}`}>
               <span className={`mb-1 block font-museum-ui text-[0.6rem] tracking-[0.4em] uppercase ${attention ? 'text-[#f2a65a]' : 'text-[#c9a35a]'}`}>
                 {TITRES[caption.gravite]}

@@ -11,15 +11,8 @@ import { ArrowRight, Ellipsis, Info, Lightbulb, Minus, MoonStar, Settings2, Sun,
 import { Link } from 'react-router'
 import Lumen, { type EtatLumen } from './Lumen'
 import { useMascotte, type Message } from './MascotteContext'
-import type { Niveau } from './reglages'
+import PanneauReglages from './PanneauReglages'
 import { useCerveauLumen } from './useCerveauLumen'
-
-// Les 3 niveaux d'intervention, avec leur explication
-const choixNiveaux: { valeur: Niveau; nom: string; explication: string }[] = [
-  { valeur: 'discrete', nom: 'Discrète', explication: 'Seulement les problèmes et les erreurs.' },
-  { valeur: 'normale', nom: 'Normale', explication: 'Les problèmes et les conseils utiles.' },
-  { valeur: 'bavarde', nom: 'Bavarde', explication: 'Tout, y compris les anecdotes du futur.' },
-]
 
 // Icône et petit titre de la bulle selon la gravité du message
 const enTetesBulle = {
@@ -122,7 +115,7 @@ function Bulle({
 // --- Composant principal ----------------------------------------------------------
 
 function Mascotte() {
-  const { message, fermer, reglages, basculerReduite, basculerSilence, changerNiveau, changerModeClippy } =
+  const { message, fermer, reglages, basculerReduite, basculerSilence, changerNiveau, basculerVoix, changerModeClippy } =
     useMascotte()
   // Le cerveau de Lumen : il observe le site et décide quoi dire
   useCerveauLumen()
@@ -217,72 +210,17 @@ function Mascotte() {
         // pointer-events-none : les zones vides autour de Lumen laissent passer les clics
         className="pointer-events-none fixed right-3 bottom-3 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6"
       >
-        {/* Panneau de réglages */}
+        {/* Panneau de réglages (partagé avec le musée 3D) */}
         {reglagesOuverts && !reglages.reduite && (
-          <div
+          <PanneauReglages
             ref={panneauRef}
-            id="lumen-reglages"
-            role="group"
-            aria-labelledby="lumen-reglages-titre"
-            className="pointer-events-auto w-[min(20rem,calc(100vw-1.5rem))] sm:w-[23rem] border border-or/40 bg-surface p-4 shadow-[0_0_40px_rgb(0_0_0/0.6)]"
-          >
-            <p id="lumen-reglages-titre" className="surtitre text-or">
-              Réglages de Lumen
-            </p>
-
-            <fieldset className="mt-3">
-              <legend className="text-sm text-ivoire">Niveau d’intervention</legend>
-              <div className="mt-2 space-y-2">
-                {choixNiveaux.map((choix) => (
-                  <label key={choix.valeur} className="flex cursor-pointer items-start gap-3 text-sm">
-                    <input
-                      type="radio"
-                      name="lumen-niveau"
-                      value={choix.valeur}
-                      checked={reglages.niveau === choix.valeur}
-                      onChange={() => changerNiveau(choix.valeur)}
-                      className="mt-1 accent-or"
-                    />
-                    <span>
-                      <span className="text-ivoire">{choix.nom}</span>
-                      <span className="block text-ivoire-doux">{choix.explication}</span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            {/* Interrupteur Mode Clippy (role="switch" : annoncé « activé / désactivé ») */}
-            <div className="mt-4 border-t border-or/20 pt-4">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={reglages.modeClippy}
-                aria-describedby="lumen-clippy-explication"
-                onClick={() => changerModeClippy(!reglages.modeClippy)}
-                className="flex w-full items-center justify-between gap-3 text-left text-sm text-ivoire"
-              >
-                Mode Clippy (démonstration pénible)
-                {/* Dessin de l'interrupteur (décoratif) */}
-                <span
-                  aria-hidden="true"
-                  className={`relative h-5 w-9 shrink-0 rounded-full border transition-colors ${
-                    reglages.modeClippy ? 'border-ambre bg-ambre' : 'border-ivoire-doux bg-nuit'
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 h-3.5 w-3.5 rounded-full transition-all ${
-                      reglages.modeClippy ? 'left-4.5 bg-nuit' : 'left-0.5 bg-ivoire-doux'
-                    }`}
-                  />
-                </span>
-              </button>
-              <p id="lumen-clippy-explication" className="mt-2 text-xs text-ivoire-doux">
-                Volontairement agaçant : Lumen vous interrompt toutes les 20 secondes avec des conseils inutiles, comme
-                les assistants d’autrefois. À activer pour rire, puis à couper.
-              </p>
-            </div>
-          </div>
+            prefixe="lumen"
+            reglages={reglages}
+            onNiveau={changerNiveau}
+            onVoix={basculerVoix}
+            onClippy={changerModeClippy}
+            className="pointer-events-auto w-[min(20rem,calc(100vw-1.5rem))] sm:w-[23rem]"
+          />
         )}
 
         {/* Bulle de message (elle ne se ferme jamais toute seule) */}

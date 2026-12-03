@@ -12,6 +12,7 @@ Le sujet national sera intégré à l'étape suivante.
 | `site/src/pingouin/` | **Défi 21** – partie « pingouin » du site |
 | `site/src/immersif/` | Visite immersive 3D (route `/immersif`) – voir « Crédits » |
 | `site/src/contenu/` | Contenu du musée (6 ailes, 104 fiches), commun aux deux visites |
+| `site/src/mascotte/` | Lumen, la mascotte (défi « Faire revenir une mascotte d'antan ») |
 | `litha-coffee-loader/` | **Défi 22** – Litha Coffee Loader (projet séparé) |
 
 ## Lancer le site
@@ -42,6 +43,22 @@ elle apparaît alors dans les deux visites.
 
 Pour tester la visite immersive plus vite : `/immersif?quality=low` (graphismes allégés) et
 `/immersif?journey=free` (une fois au musée, on saute l'introduction de Lumen).
+
+## Lumen, la mascotte
+
+Lumen est le veilleur de nuit du musée : un petit robot-lanterne de 2046. C'est le **seul**
+personnage du site : en bas à droite dans la visite accessible, et en 3D (avec sa bulle) dans
+la visite immersive.
+
+Ses réglages sont les mêmes partout (`mascotte/reglagesPartages.ts`, sauvegardés sous la clé
+`lumen-reglages-v1`) : Réduire, Silence, niveau Discrète / Normale / Bavarde, Mode Clippy et Voix.
+
+- **Silence** : Lumen ne dit plus rien de lui-même et sa lumière s'éteint ; il répond encore
+  quand on le sollicite (un clic sur lui, une fiche ouverte…).
+- **Discrète** : seulement les problèmes, les erreurs et les réponses aux actions du visiteur.
+- **Voix** (coupée par défaut) : Lumen lit ses messages avec une voix française de l'appareil
+  (masculine si possible), jamais avant un premier clic ou une première touche
+  (`mascotte/voix.ts`). Le texte reste toujours affiché.
 
 ## Crédits
 

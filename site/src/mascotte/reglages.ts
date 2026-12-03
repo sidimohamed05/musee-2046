@@ -19,6 +19,9 @@ export type Message = {
   texte: string
   gravite: Gravite
   action?: { libelle: string; vers: string } // bouton facultatif : lien interne, ex. « Y aller » → /visite
+  // Vrai si c'est la réponse à une demande de la personne (elle a cliqué sur
+  // quelque chose) : Lumen répond alors même en silence ou en mode Discrète.
+  reponse?: boolean
 }
 
 export type Reglages = {
@@ -27,6 +30,7 @@ export type Reglages = {
   niveau: Niveau
   modeClippy: boolean // démonstration volontairement pénible
   dejaAccueilli: boolean // le message de bienvenue a déjà été montré
+  voix: boolean // Lumen lit ses messages à voix haute (coupé par défaut)
 }
 
 export const REGLAGES_PAR_DEFAUT: Reglages = {
@@ -35,6 +39,7 @@ export const REGLAGES_PAR_DEFAUT: Reglages = {
   niveau: 'normale',
   modeClippy: false,
   dejaAccueilli: false,
+  voix: false,
 }
 
 // Clé versionnée : si le format change un jour, on passera à « -v2 »
@@ -63,6 +68,8 @@ export function nettoyerReglages(valeur: unknown): Reglages {
     niveau: NIVEAUX.includes(v.niveau as Niveau) ? (v.niveau as Niveau) : d.niveau,
     modeClippy: typeof v.modeClippy === 'boolean' ? v.modeClippy : d.modeClippy,
     dejaAccueilli: typeof v.dejaAccueilli === 'boolean' ? v.dejaAccueilli : d.dejaAccueilli,
+    // Champ ajouté plus tard : absent des anciens réglages → valeur par défaut (voix coupée)
+    voix: typeof v.voix === 'boolean' ? v.voix : d.voix,
   }
 }
 
@@ -100,11 +107,13 @@ export function stockageDuNavigateur(): Stockage | null {
 }
 
 // Lumen a-t-il le droit de dire un message de cette gravité ?
-// - en silence : jamais ;
+// - réponse à une demande de la personne : toujours (même en silence) ;
+// - en silence : jamais rien de lui-même ;
 // - « Discrète » : seulement les problèmes (gravité « attention ») ;
-// - « Normale » et « Bavarde » : tous les messages (« Bavarde » parlera
-//   aussi plus souvent, dès que les situations du musée seront branchées).
-export function peutParler(reglages: Reglages, gravite: Gravite): boolean {
+// - « Normale » et « Bavarde » : tous les messages (« Bavarde » parle
+//   aussi plus souvent : voir les délais dans regles.ts).
+export function peutParler(reglages: Reglages, gravite: Gravite, reponse = false): boolean {
+  if (reponse) return true
   if (reglages.silence) return false
   if (reglages.niveau === 'discrete') return gravite === 'attention'
   return true

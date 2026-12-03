@@ -10,6 +10,8 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { reglagesLumen } from '../../../mascotte/reglagesPartages'
+import { parole } from '../../../mascotte/voix'
 import { lumenSignal } from '../state/journey'
 
 // Les couleurs du site (voir src/index.css)
@@ -73,29 +75,33 @@ export function LumenRobot({ reducedMotion }: { reducedMotion: boolean }) {
 
 
   // Valeurs lissées d'une image à l'autre
-  const etat = useRef({ eclat: 0, ambre: 0, temps: 0, cap: 0 })
+  const etat = useRef({ eclat: 0, ambre: 0, temps: 0, cap: 0, veille: 1 })
 
   useFrame((three, delta) => {
     const dt = Math.min(delta, 0.05)
     const e = etat.current
     if (!reducedMotion) e.temps += dt
 
-    // Éclat : faible au repos, vif quand il parle, nul tant qu'il n'est pas apparu
-    const cible = lumenSignal.visible * (0.35 + 0.65 * lumenSignal.speaking)
+    // Éclat : faible au repos, vif quand il parle, nul tant qu'il n'est pas apparu.
+    // En silence, sa lumière s'éteint (il « dort »).
+    const eteint = reglagesLumen.lire().silence
+    const cible = eteint ? 0 : lumenSignal.visible * (0.35 + 0.65 * parole.niveau)
     e.eclat = amortir(e.eclat, cible, 6, dt)
     // Or calme, ou ambre quand il signale un problème
     e.ambre = amortir(e.ambre, lumenSignal.alert, 4, dt)
     couleur.copy(OR).lerp(AMBRE, e.ambre)
 
-    m.or.color.copy(couleur).multiplyScalar(0.55 + 1.3 * e.eclat)
+    // Veilleuse : la lumière minimale au repos (presque rien en silence)
+    e.veille = amortir(e.veille, eteint ? 0.15 : 1, 3, dt)
+    m.or.color.copy(couleur).multiplyScalar(0.55 * e.veille + 1.3 * e.eclat)
     m.orDoux.color.copy(couleur)
-    m.orDoux.opacity = 0.2 + 0.4 * e.eclat
-    m.iris.color.copy(couleur).multiplyScalar(0.5 + 2.2 * e.eclat)
-    m.ivoire.color.set('#f2ead8').multiplyScalar(0.3 + 0.9 * e.eclat)
+    m.orDoux.opacity = 0.2 * e.veille + 0.4 * e.eclat
+    m.iris.color.copy(couleur).multiplyScalar(0.5 * e.veille * e.veille + 2.2 * e.eclat)
+    m.ivoire.color.set('#f2ead8').multiplyScalar(0.3 * e.veille + 0.9 * e.eclat)
     m.faisceau.uniforms.uCouleur.value.copy(couleur)
-    m.faisceau.uniforms.uForce.value = 0.05 + 0.3 * e.eclat
+    m.faisceau.uniforms.uForce.value = (0.05 + 0.3 * e.eclat) * Math.max(0, e.veille - 0.15) * 1.18
     // La petite lumière de l'antenne « respire » (fixe si animations réduites)
-    m.electrique.color.copy(ELECTRIQUE).multiplyScalar((1.2 + 0.6 * Math.sin(e.temps * 2.4)) * Math.max(0.3, e.eclat * 1.6))
+    m.electrique.color.copy(ELECTRIQUE).multiplyScalar((1.2 + 0.6 * Math.sin(e.temps * 2.4)) * Math.max(0.3 * e.veille, e.eclat * 1.6))
 
     if (!corps.current || !pupille.current) return
     if (reducedMotion) {
