@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { trouverSalle } from '../data/salles'
 import CarteInvention from '../components/CarteInvention'
 import NonTrouve from './NonTrouve'
+import Sentinelle from '../iot/Sentinelle'
 
 // Page /salles/:id : une salle et ses inventions
 function DetailSalle() {
@@ -28,10 +29,9 @@ function DetailSalle() {
       </h1>
       <p className="mt-2 text-slate-300">{salle.description}</p>
 
-      {/* EMPLACEMENT RÉSERVÉ : objet connecté de la salle.
-          Plus tard, on affichera ici l'objet connecté simulé de cette salle
-          (composant venant du dossier src/iot/). Laissé vide pour l'instant. */}
-      <div id="objet-connecte"></div>
+      {/* Objet connecté de la salle (code dans src/iot/).
+          key={salle.id} : en changeant de salle, la Sentinelle redémarre à zéro. */}
+      <Sentinelle key={salle.id} salle={salle} />
 
       <ul className="mt-6 grid gap-4 md:grid-cols-3">
         {salle.inventions.map((invention) => (
