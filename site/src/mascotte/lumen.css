@@ -1,0 +1,88 @@
+/* Micro-animations de Lumen.
+   Elles sont TOUTES dans un bloc « prefers-reduced-motion: no-preference » :
+   si la personne a demandé moins d'animations, Lumen reste immobile. */
+
+/* Transitions douces entre les états (couleur, lumière) */
+.lumen-halo,
+.lumen-faisceau,
+.lumen-iris {
+  transition: opacity 0.5s ease;
+}
+
+/* Paupière : ouverte par défaut (hauteur 0), fermée en silence (hauteur 100 %).
+   transform-box: fill-box → la transformation part du haut de la paupière elle-même. */
+.lumen-paupiere {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.lumen-silence .lumen-paupiere {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Flottement léger, comme un projecteur suspendu dans l'air */
+  .lumen-flotte {
+    animation: lumen-flotte 6s ease-in-out infinite;
+  }
+
+  /* Clignement des yeux de temps en temps (sauf quand il dort) */
+  .lumen:not(.lumen-silence) .lumen-paupiere {
+    animation: lumen-cligne 5.5s infinite;
+  }
+
+  /* Le halo pulse quand il parle */
+  .lumen-parle .lumen-halo,
+  .lumen-attention .lumen-halo {
+    animation: lumen-pulse 1.8s ease-in-out infinite;
+  }
+
+  /* Mode Clippy : il s'agite pour attirer l'attention (exprès) */
+  .lumen-clippy {
+    animation: lumen-agite 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes lumen-flotte {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes lumen-cligne {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(0);
+  }
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes lumen-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes lumen-agite {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
