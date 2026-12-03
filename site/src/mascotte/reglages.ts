@@ -13,6 +13,14 @@ export const NIVEAUX: Niveau[] = ['discrete', 'normale', 'bavarde']
 // Gravité d'un message de Lumen
 export type Gravite = 'info' | 'conseil' | 'attention'
 
+// Un message de Lumen
+export type Message = {
+  id: string // identifiant du message (ex. « bienvenue », « salle-saturee-sante »)
+  texte: string
+  gravite: Gravite
+  action?: { libelle: string; vers: string } // bouton facultatif : lien interne, ex. « Y aller » → /visite
+}
+
 export type Reglages = {
   reduite: boolean // Lumen est réduit en petite pastille
   silence: boolean // Lumen « dort » : plus aucun message

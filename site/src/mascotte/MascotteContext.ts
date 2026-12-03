@@ -1,15 +1,10 @@
 // Le « Context » de la mascotte : il permet à n'importe quel composant
 // de faire parler Lumen avec useMascotte().dire(...)
 import { createContext, useContext } from 'react'
-import type { Gravite, Niveau, Reglages } from './reglages'
+import type { Message, Niveau, Reglages } from './reglages'
 
-// Un message de Lumen
-export type Message = {
-  id: string // identifiant du message (ex. « bienvenue »)
-  texte: string
-  gravite: Gravite // 'info' | 'conseil' | 'attention'
-  action?: { libelle: string; vers: string } // bouton facultatif : lien interne, ex. « Y aller » → /visite
-}
+// Le type Message est défini dans reglages.ts (sans React) ; on le réexporte ici
+export type { Message }
 
 // Tout ce que le provider met à disposition
 export type ValeurMascotte = {
