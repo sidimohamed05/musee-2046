@@ -148,7 +148,7 @@ body:has(.immersif-racine)::after {
   outline: none;
 }
 
-/* ARIA's subtitles fade up gently with each new line */
+/* La bulle de Lumen apparaît en douceur à chaque nouvelle réplique */
 @keyframes museum-caption-in {
   from {
     opacity: 0;

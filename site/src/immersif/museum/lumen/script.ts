@@ -8,10 +8,13 @@ import { WING_IDENTITY } from '../config/wings'
 import type { PathShot } from '../state/director'
 
 /**
- * ARIA — guide virtuelle du Musée du Futur 2046. Toutes ses paroles, en français.
+ * Lumen — veilleur de nuit du Musée du Futur 2046, et guide de la visite.
+ * Toutes ses paroles, en français. C'est la même mascotte que sur le reste
+ * du site (voir src/mascotte/) : un petit robot-lanterne, au masculin.
  *
  * Règles (guide éditorial du projet) :
- *  - ton chaleureux et précis, vouvoiement ; elle parle depuis 2046 ;
+ *  - ton chaleureux et précis, vouvoiement ; il parle depuis 2046 ;
+ *  - une pointe d'humour de 2046, jamais aux dépens des faits ;
  *  - 2 à 4 phrases par intervention, l'accueil excepté ;
  *  - les défis de la Nuit de l'Info 2018 et 2020 sont présentés comme des
  *    innovations du musée, dans les salles concernées ;
@@ -23,7 +26,7 @@ import type { PathShot } from '../state/director'
 
 /** Accueil complet, en quatre écrans de sous-titres. */
 export const INTRO_LINES = [
-  'Bienvenue au Musée du Futur. Nous sommes en 2046 : vous venez de franchir vingt années en quelques secondes. Je m’appelle ARIA, et je serai votre guide.',
+  'Bienvenue au Musée du Futur. Nous sommes en 2046 : vous venez de franchir vingt années en quelques secondes. Je suis Lumen, veilleur de nuit du musée, et je serai votre guide. Rassurez-vous : en 2046, les veilleurs ne dorment plus pendant le service.',
   'Ce musée raconte quarante ans d’aventure humaine, de 2006 à 2046. Six ailes vous attendent autour de cette rotonde : la médecine, la technologie et l’intelligence artificielle, l’environnement, l’espace, la société et l’éducation, l’énergie et la vie du futur.',
   'Une règle importante : ce qui s’est passé avant 2026 est documenté et sourcé. Ce qui vient après est une projection, ou un scénario imaginé. Les socles vous le rappelleront toujours : lumière chaude pour l’histoire, violet pour l’avenir.',
   'Ce musée est aussi né de défis. En 2018, la Nuit de l’Info demandait d’imaginer l’assistance numérique d’un explorateur seul dans le désert du Namib. En 2020, avec Surfrider, de suivre les surfeurs et leur exposition à un océan pollué. Des étudiantes et étudiants de l’INSAF ont participé à ces défis. Vous les retrouverez parmi les innovations, là où ils ont leur place.',
@@ -35,14 +38,14 @@ export const RED_THREAD =
   '2018 : assister un humain dans un milieu extrême. 2020 : mesurer notre environnement grâce à celles et ceux qui le fréquentent. 2026 : partager ce savoir. 2046 : imaginer, avec prudence, ce qu’il pourrait devenir.'
 
 export const FREE_LINE =
-  'Entendu. Je reste discrète. Approchez-vous d’un socle pour ouvrir sa fiche, ou appuyez sur T pour prendre la navette. Votre passeport, touche P, garde la trace de vos découvertes.'
+  'Entendu. Je reste discret. Approchez-vous d’un socle pour ouvrir sa fiche, ou appuyez sur T pour prendre la navette. Votre passeport, touche P, garde la trace de vos découvertes.'
 export const GUIDED_LINE =
   'Très bien. Suivez-moi : je m’arrêterai devant chaque entrée, puis je vous laisserai découvrir. Vous pouvez reprendre la main à tout moment.'
 export const ASK_AGAIN_LINE = 'Préférez-vous que je vous accompagne d’aile en aile, ou explorer librement ? Vous pourrez m’appeler à tout moment.'
-export const LEAVE_TOUR_LINE = 'Vous avez la main. Je vous attends près de la galerie si vous avez besoin de moi.'
+export const LEAVE_TOUR_LINE = 'Vous avez la main. Je veille près de la galerie si vous avez besoin de moi.'
 export const VOICE_OFF_LINE = 'Voix coupée. Je continue en sous-titres.'
-export const VOICE_ON_LINE = 'Me revoici.'
-export const NO_FRENCH_VOICE_LINE = 'Voix française indisponible sur cet appareil : ARIA s’affiche en sous-titres.'
+export const VOICE_ON_LINE = 'Me revoici, de vive voix.'
+export const NO_FRENCH_VOICE_LINE = 'Voix française indisponible sur cet appareil : Lumen s’affiche en sous-titres.'
 
 /** Temps d'affichage : vitesse de lecture confortable, plus une pause. */
 export function readingTime(text: string) {
@@ -180,7 +183,7 @@ const memory = {
   niSeen: new Set<number>(),
 }
 
-export function resetAriaMemory() {
+export function resetLumenMemory() {
   memory.liaisonRooms.clear()
   memory.insafAtExhibit = false
   memory.niSeen.clear()
@@ -198,7 +201,7 @@ function liaisonFor(room: RoomId, viewed: readonly string[], trigger: { enter?: 
   return l.line
 }
 
-/** La réplique d'ARIA quand le visiteur entre dans une aile. */
+/** La réplique de Lumen quand le visiteur entre dans une aile. */
 export function wingWelcome(roomId: RoomId, viewed: readonly string[] = []) {
   const liaison = liaisonFor(roomId, viewed, { enter: roomId })
   return liaison ? `${ROOM_WELCOME[roomId]} ${liaison}` : ROOM_WELCOME[roomId]
@@ -207,7 +210,7 @@ export function wingWelcome(roomId: RoomId, viewed: readonly string[] = []) {
 /** Courte présentation d'une fiche, quand le visiteur s'en approche et l'ouvre. */
 export function exhibitIntro(ex: Exhibition, viewed: readonly string[] = []) {
   const parts: string[] = []
-  const own = ex.aria ?? `${ex.yearLabel} : ${ex.title}.`
+  const own = ex.lumen ?? `${ex.yearLabel} : ${ex.title}.`
   // Pour les fiches prospectives, le statut est toujours rappelé
   if (ex.isProjection && !/projection|scénario|imaginons|sans certitude/i.test(own)) parts.push(CERTITUDE_SPOKEN[ex.certitude])
   parts.push(own)

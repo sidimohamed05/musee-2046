@@ -18,7 +18,7 @@ export const CERTITUDE_LABEL: Record<Certitude, string> = {
   'scenario-2046': 'Scénario imaginé pour 2046',
 }
 
-/** Version courte, pour les socles et les annonces d'ARIA. */
+/** Version courte, pour les socles et les annonces de Lumen. */
 export const CERTITUDE_SPOKEN: Record<Certitude, string> = {
   'fait-verifie': 'Un fait historique vérifié.',
   'technologie-existante': 'Une technologie qui existe déjà.',
@@ -72,7 +72,7 @@ export interface FicheInput {
   chiffres?: string[]
   avantApres?: { avant: string; apres: string }
   scene?: string
-  aria?: string
+  lumen?: string
   lecture?: string
   ni?: 2018 | 2020
   sources?: ExhibitionReference[]
@@ -117,7 +117,7 @@ export function room(roomId: RoomId) {
       chiffresCles: e.chiffres,
       avantApres: e.avantApres,
       scene3D: e.scene,
-      aria: e.aria,
+      lumen: e.lumen,
       lectureDuMusee: e.lecture,
       nuitInfo: e.ni,
       references: e.sources,

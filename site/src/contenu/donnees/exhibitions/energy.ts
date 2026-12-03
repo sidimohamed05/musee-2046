@@ -39,7 +39,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     evolution: 'Modules bifaciaux, suivi du soleil, tandems.',
     perspectives: 'Surfaces solaires intégrées au bâti (H-12).',
     chiffres: ['Environ −90 % sur le coût actualisé de l’électricité photovoltaïque des grandes centrales entre 2010 et 2023 (IRENA).'],
-    aria: 'Au-dessus de vous, la canopée fonctionne sur le principe découvert par Becquerel en 1839. Ce qui a changé, c’est son prix.',
+    lumen: 'Au-dessus de vous, la canopée fonctionne sur le principe découvert par Becquerel en 1839. Ce qui a changé, c’est son prix.',
     sources: [
       src('IRENA, Renewable Power Generation Costs in 2023, 2024', 'https://www.irena.org'),
       src('NREL, « Best Research-Cell Efficiency Chart »', 'https://www.nrel.gov/pv/cell-efficiency.html'),
@@ -69,7 +69,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     evolution: 'Passage massif au LFP pour le stockage ; recherches sur le sodium-ion et les électrolytes solides.',
     perspectives: 'Batteries de seconde vie, recyclage en boucle fermée.',
     avantApres: { avant: '2010 : environ 1 474 $ par kWh de batterie.', apres: '2025 : 108 $ par kWh (BloombergNEF).' },
-    aria: 'En quinze ans, le prix des batteries a été divisé par plus de dix. C’est l’une des courbes les plus importantes de ce musée.',
+    lumen: 'En quinze ans, le prix des batteries a été divisé par plus de dix. C’est l’une des courbes les plus importantes de ce musée.',
     sources: [
       src('Fondation Nobel, prix de chimie 2019', 'https://www.nobelprize.org/prizes/chemistry/2019/summary/'),
       src('BloombergNEF, « Lithium-Ion Battery Pack Prices Fall to $108 per Kilowatt-Hour », 9 décembre 2025'),
@@ -89,7 +89,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     evolution: 'Des rotors toujours plus grands ; développement de l’éolien en mer posé, puis flottant.',
     impact: 'Une part croissante de la production électrique, notamment en Europe.',
     limites: 'Intermittence, acceptabilité locale, impacts sur les oiseaux et les chauves-souris à limiter.',
-    aria: 'Doublez la vitesse du vent, et la puissance disponible est multipliée par huit. C’est pour cela qu’on construit si haut et si loin des côtes.',
+    lumen: 'Doublez la vitesse du vent, et la puissance disponible est multipliée par huit. C’est pour cela qu’on construit si haut et si loin des côtes.',
     sources: [src('Betz (1920), principe physique'), src('Agence internationale de l’énergie, rapports Renewables', 'https://www.iea.org')],
   }),
   r.h('2006-2016', {
@@ -104,7 +104,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     probleme: 'Intégrer des productions variables exige de connaître la demande en temps réel.',
     impact: 'Facturation au réel, détection de pannes, premiers pilotages de la consommation.',
     limites: 'Vie privée (les courbes de charge révèlent des habitudes de vie), acceptabilité.',
-    aria: 'Un compteur qui parle au réseau, c’est la première brique d’un réseau intelligent. C’est aussi une donnée intime sur votre vie quotidienne.',
+    lumen: 'Un compteur qui parle au réseau, c’est la première brique d’un réseau intelligent. C’est aussi une donnée intime sur votre vie quotidienne.',
     sources: [src('Commission de régulation de l’énergie (CRE), déploiement des compteurs évolués', 'https://www.cre.fr')],
   }),
 
@@ -123,7 +123,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     fonctionnement: 'Les batteries répondent en quelques millisecondes aux variations de fréquence ; des logiciels arbitrent entre stocker, consommer et injecter.',
     impact: 'En 2025, le prix des packs pour le stockage stationnaire est tombé à 70 $/kWh selon BloombergNEF.',
     limites: 'Stockage de quelques heures, pas de quelques semaines : le défi saisonnier reste entier.',
-    aria: 'Une batterie de réseau réagit plus vite qu’aucune centrale. Mais elle ne remplace pas l’énergie qui manque pendant tout un hiver.',
+    lumen: 'Une batterie de réseau réagit plus vite qu’aucune centrale. Mais elle ne remplace pas l’énergie qui manque pendant tout un hiver.',
     sources: [src('Gouvernement d’Australie-Méridionale / AEMO, Hornsdale Power Reserve'), src('BloombergNEF, décembre 2025')],
   }),
   r.h('2016-2026', {
@@ -139,7 +139,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     probleme: 'Le chauffage des bâtiments repose encore largement sur des combustibles fossiles.',
     impact: 'Un chauffage efficace et électrifiable, donc décarbonable.',
     limites: 'Performance plus faible par grand froid, fluides frigorigènes à fort pouvoir de réchauffement s’ils fuient, coût d’installation.',
-    aria: 'Un kilowattheure d’électricité, trois kilowattheures de chaleur : la pompe à chaleur ne fabrique pas d’énergie, elle la déplace habilement.',
+    lumen: 'Un kilowattheure d’électricité, trois kilowattheures de chaleur : la pompe à chaleur ne fabrique pas d’énergie, elle la déplace habilement.',
     sources: [src('Agence internationale de l’énergie, The Future of Heat Pumps, 2022', 'https://www.iea.org')],
   }),
   r.h('2016-2026', {
@@ -187,7 +187,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     },
     scene:
       'Une maquette de ville côtière sous une pluie holographique, avec des balises solaires sur la plage. Reconstitution conceptuelle inspirée de SurfClean, présentée comme une réinterprétation et non comme une capture.',
-    aria: 'Protéger l’océan commence à terre. Quand une forte pluie tombe sur une ville côtière, les réseaux peuvent déborder vers la plage. Les données imaginées par les surfeurs en 2020 ne servent pas qu’aux surfeurs : elles peuvent guider la ville elle-même.',
+    lumen: 'Protéger l’océan commence à terre. Quand une forte pluie tombe sur une ville côtière, les réseaux peuvent déborder vers la plage. Les données imaginées par les surfeurs en 2020 ne servent pas qu’aux surfeurs : elles peuvent guider la ville elle-même.',
     lecture: 'Le rapprochement entre énergie, habitat et défi de 2020 est une interprétation du musée.',
     sources: [
       NI.sujet2020,
@@ -226,7 +226,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
       'Selon la feuille de route d’ITER (2024), le début des opérations de recherche est prévu en 2034 et les premières expériences deutérium-tritium en 2039. ITER est un réacteur expérimental, pas une centrale électrique.',
     perspectives: 'Projection : des démonstrateurs pourraient tenter de produire de l’électricité. Le musée ne présente pas la fusion commerciale comme acquise en 2046.',
     scene: 'L’Anneau de fusion : un plasma violet confiné dans un tore, avec un compteur « énergie fournie / énergie produite » qui montre l’écart entre gain scientifique et gain d’ingénierie.',
-    aria: 'Attention aux titres trop enthousiastes : en 2022, la fusion a produit plus d’énergie que celle reçue par la cible, mais pas plus que celle consommée par l’installation. La différence est immense.',
+    lumen: 'Attention aux titres trop enthousiastes : en 2022, la fusion a produit plus d’énergie que celle reçue par la cible, mais pas plus que celle consommée par l’installation. La différence est immense.',
     sources: [
       src('Lawrence Livermore National Laboratory, annonce du 13 décembre 2022', 'https://www.llnl.gov'),
       src('EUROfusion / UKAEA, communiqué de février 2024'),
@@ -247,7 +247,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     applications: 'Industrie (acier, engrais), transport lourd ; moins pertinent pour le chauffage des logements, à cause des pertes successives de conversion.',
     impact: 'Une piste pour l’industrie lourde, si l’électricité utilisée est elle-même bas carbone.',
     limites: 'Rendement global aller-retour nettement inférieur à celui d’une batterie, coût, stockage et transport d’un gaz très léger.',
-    aria: 'L’hydrogène est un vecteur d’énergie, pas une source. Il faut d’abord produire l’électricité qui le fabrique.',
+    lumen: 'L’hydrogène est un vecteur d’énergie, pas une source. Il faut d’abord produire l’électricité qui le fabrique.',
     sources: [src('Agence internationale de l’énergie, Global Hydrogen Review (édition annuelle)', 'https://www.iea.org')],
   }),
 
@@ -265,7 +265,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
       'Décaler automatiquement la recharge des voitures ou le chauffage de l’eau vers les heures de production solaire ; véhicules électriques qui restituent de l’énergie au réseau (vehicle-to-grid).',
     impact: 'Moins de pointes de consommation, moins de centrales d’appoint.',
     limites: 'Obstacles : interopérabilité des équipements, cybersécurité, vie privée, coût de rénovation du parc existant.',
-    aria: 'Le bâtiment de demain ne consomme pas seulement moins : il consomme au bon moment.',
+    lumen: 'Le bâtiment de demain ne consomme pas seulement moins : il consomme au bon moment.',
   }),
   r.f('2026-2036', {
     code: 'H-11',
@@ -279,7 +279,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     applications: 'Îles, sites isolés, quartiers, bases scientifiques. Le camp solaire et éolien de l’explorateur de 2018 en est une version miniature (salle II).',
     impact: 'Une alimentation plus résiliente face aux pannes du réseau principal.',
     limites: 'Obstacles : stockage de longue durée, coûts, résilience par temps couvert prolongé.',
-    aria: 'Une base lunaire est un micro-réseau extrême, avec une nuit de deux semaines. Un quartier autonome pose les mêmes questions, en plus doux.',
+    lumen: 'Une base lunaire est un micro-réseau extrême, avec une nuit de deux semaines. Un quartier autonome pose les mêmes questions, en plus doux.',
   }),
   r.f('2026-2036', {
     code: 'H-14',
@@ -293,7 +293,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     applications: 'Stockage stationnaire, petits véhicules, capteurs autonomes côtiers.',
     impact: 'Un stockage moins dépendant des métaux critiques.',
     limites: 'Obstacles : densité d’énergie plus faible que le lithium-ion, maturité industrielle, stockage saisonnier toujours non résolu.',
-    aria: 'Le sodium est partout, jusque dans l’eau de mer. Une batterie au sodium pour alimenter une balise qui surveille la mer : la boucle est presque bouclée.',
+    lumen: 'Le sodium est partout, jusque dans l’eau de mer. Une batterie au sodium pour alimenter une balise qui surveille la mer : la boucle est presque bouclée.',
   }),
   r.f('2026-2036', {
     code: 'H-15',
@@ -307,7 +307,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     applications: 'Isolation par l’extérieur, ventilation performante, protections solaires, pompes à chaleur.',
     impact: 'Moins de consommation, plus de confort d’été et d’hiver.',
     limites: 'Obstacles : coût, main-d’œuvre qualifiée, copropriétés, qualité des travaux.',
-    aria: 'Avant de produire plus, on peut perdre moins. C’est moins spectaculaire qu’un réacteur à fusion, et beaucoup plus sûr.',
+    lumen: 'Avant de produire plus, on peut perdre moins. C’est moins spectaculaire qu’un réacteur à fusion, et beaucoup plus sûr.',
     sources: [src('Directive (UE) 2024/1275 sur la performance énergétique des bâtiments', 'https://eur-lex.europa.eu/eli/dir/2024/1275/oj')],
   }),
 
@@ -323,7 +323,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     probleme: 'Produire et partager l’énergie au plus près des usages.',
     impact: 'Des quartiers plus résilients et une facture plus stable.',
     limites: 'Ce que le musée ne prétend pas : une autonomie totale permanente n’est ni démontrée ni forcément souhaitable ; le réseau reste un filet de sécurité mutualisé.',
-    aria: 'Autonome ne veut pas dire isolé : même en 2046, un quartier gagne à rester relié aux autres.',
+    lumen: 'Autonome ne veut pas dire isolé : même en 2046, un quartier gagne à rester relié aux autres.',
   }),
   r.f('2036-2046', {
     code: 'H-13',
@@ -337,7 +337,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     probleme: 'Canicules, fortes pluies et montée des eaux menacent les villes, surtout sur les côtes.',
     impact: 'Des villes plus fraîches, moins inondables, et des plages moins polluées après les orages.',
     limites: 'Ce qui doit être vrai : planification sur des décennies, financement, choix difficiles sur certains littoraux.',
-    aria: 'La maison de 2046 n’est pas seulement intelligente : elle est sobre, elle respire, et elle sait ce qu’elle rejette à la mer.',
+    lumen: 'La maison de 2046 n’est pas seulement intelligente : elle est sobre, elle respire, et elle sait ce qu’elle rejette à la mer.',
   }),
   r.f('2036-2046', {
     code: 'H-16',
@@ -351,7 +351,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     probleme: 'Passer du record scientifique au gain net d’électricité, durablement.',
     impact: 'Si cela fonctionne, une source d’énergie bas carbone supplémentaire pour la seconde moitié du siècle.',
     limites: 'Ce qui doit être vrai : matériaux qui résistent aux neutrons, production de tritium, coûts compétitifs. En 2046, la fusion ne pèse encore presque rien dans le mix électrique.',
-    aria: 'Retenez la différence entre un record scientifique et une centrale électrique. En 2046, la fusion reste une promesse en cours de démonstration.',
+    lumen: 'Retenez la différence entre un record scientifique et une centrale électrique. En 2046, la fusion reste une promesse en cours de démonstration.',
   }),
   r.f('2036-2046', {
     code: 'H-17',
@@ -365,7 +365,7 @@ export const ENERGY_EXHIBITIONS: Exhibition[] = [
     probleme: 'Surveiller la mer toute l’année sans câbles, sans remplacement fréquent des batteries.',
     impact: 'Une information fiable pour les baigneurs et les surfeurs, à faible coût énergétique.',
     limites: 'Ce qui doit être vrai : capteurs résistants à l’encrassement, mesures rapides validées, entretien assuré par les collectivités.',
-    aria: 'Une balise qui ne parle que lorsqu’elle a quelque chose d’important à dire : c’est la sobriété appliquée à la surveillance de la mer.',
+    lumen: 'Une balise qui ne parle que lorsqu’elle a quelque chose d’important à dire : c’est la sobriété appliquée à la surveillance de la mer.',
   }),
 ]
 

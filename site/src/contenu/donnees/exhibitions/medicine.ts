@@ -37,7 +37,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     evolution: 'Lectures longues (nanopores), séquençage de cellules uniques.',
     perspectives: 'Génome intégré au dossier médical (M-11).',
     scene: 'Une double hélice géante se déroule ; les bases s’allument une à une pendant qu’un compteur de coût chute de 2001 à 2016.',
-    aria: 'Lire votre génome a longtemps été un exploit international. Il est devenu, en dix ans, un outil de diagnostic.',
+    lumen: 'Lire votre génome a longtemps été un exploit international. Il est devenu, en dix ans, un outil de diagnostic.',
     sources: [
       src('NHGRI, « The Cost of Sequencing a Human Genome » et « DNA Sequencing Costs: Data »', 'https://www.genome.gov'),
       src('Nurk et al., « The complete sequence of a human genome », Science 376, 2022'),
@@ -57,7 +57,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     impact:
       'Des modèles de maladies « en boîte de Petri », des criblages de médicaments, une médecine régénérative sans embryons. Premières greffes expérimentales de cellules rétiniennes dérivées d’iPS au Japon en 2014.',
     limites: 'Risque de tumeurs, coût, standardisation.',
-    aria: 'Remonter l’horloge d’une cellule adulte : ce qui semblait impossible a valu un prix Nobel six ans plus tard.',
+    lumen: 'Remonter l’horloge d’une cellule adulte : ce qui semblait impossible a valu un prix Nobel six ans plus tard.',
     sources: [src('Takahashi et Yamanaka, Cell 126, 2006'), src('Fondation Nobel, médecine 2012', 'https://www.nobelprize.org'), src('RIKEN, essai clinique de 2014')],
   }),
   r.h('2006-2016', {
@@ -84,7 +84,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
       'En 2018, la naissance en Chine de bébés dont l’embryon avait été modifié a été unanimement condamnée par la communauté scientifique. La modification de la lignée germinale fait l’objet d’un large consensus de prudence.',
     evolution: '« Éditeurs de bases » et « prime editing », qui modifient une lettre sans couper les deux brins.',
     perspectives: 'Traitements de maladies monogéniques plus nombreux, à condition d’en réduire le coût.',
-    aria: 'Ce petit complexe moléculaire lit, repère et coupe. Sa puissance oblige à poser une question : jusqu’où avons-nous le droit de réécrire le vivant ?',
+    lumen: 'Ce petit complexe moléculaire lit, repère et coupe. Sa puissance oblige à poser une question : jusqu’où avons-nous le droit de réécrire le vivant ?',
     sources: [
       src('Jinek et al., Science 337, 2012'),
       src('Fondation Nobel, chimie 2020', 'https://www.nobelprize.org/prizes/chemistry/2020/summary/'),
@@ -114,7 +114,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     risques: 'Accès inégal selon les pays et les systèmes de santé.',
     evolution: 'CAR-T en essai contre les tumeurs solides et certaines maladies auto-immunes ; vaccins anticancéreux personnalisés à ARN messager en essais (M-12).',
     perspectives: 'Des cellules « prêtes à l’emploi » issues de donneurs, moins coûteuses.',
-    aria: 'Ici, le médicament, ce sont parfois les propres cellules du patient, rééduquées en laboratoire.',
+    lumen: 'Ici, le médicament, ce sont parfois les propres cellules du patient, rééduquées en laboratoire.',
     sources: [
       src('Fondation Nobel, médecine 2018', 'https://www.nobelprize.org'),
       src('FDA, approbation de Kymriah (tisagenlecleucel), août 2017'),
@@ -135,7 +135,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     impact: 'Des interventions moins invasives pour certaines indications, et un suivi médical à distance.',
     limites: 'Coût, courbe d’apprentissage, bénéfice variable selon les interventions.',
     lecture: 'La « télé-assistance vie » vers un QG, imaginée dans le défi de la Nuit de l’Info 2018 (salle II), repose sur le même principe que la télésurveillance médicale.',
-    aria: 'Un patient suivi à distance, un explorateur suivi depuis son QG : la télémédecine et le défi de 2018 partagent la même idée.',
+    lumen: 'Un patient suivi à distance, un explorateur suivi depuis son QG : la télémédecine et le défi de 2018 partagent la même idée.',
     sources: [
       src('FDA, autorisation du système da Vinci (2000)'),
       src('FDA, autorisation du Magnetom Terra (octobre 2017)'),
@@ -167,7 +167,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     risques: 'Inégalités mondiales d’accès aux doses en 2021, propriété intellectuelle, désinformation (salle V).',
     evolution: 'Formulations plus stables, ARN auto-amplifiants.',
     perspectives: 'Vaccins personnalisés contre le cancer, aujourd’hui en essais cliniques.',
-    aria: 'Une découverte publiée en 2005, discrète à l’époque, a permis de concevoir un vaccin en quelques semaines en 2020. La science fondamentale prépare des réponses à des questions qu’on ne s’est pas encore posées.',
+    lumen: 'Une découverte publiée en 2005, discrète à l’époque, a permis de concevoir un vaccin en quelques semaines en 2020. La science fondamentale prépare des réponses à des questions qu’on ne s’est pas encore posées.',
     sources: [
       src('Karikó et al., Immunity 23, 2005'),
       src('Fondation Nobel, médecine 2023', 'https://www.nobelprize.org'),
@@ -189,7 +189,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     principe: 'Apporter une copie fonctionnelle d’un gène grâce à un vecteur viral, ou modifier les cellules souches sanguines du patient pour relancer la production d’hémoglobine fœtale.',
     impact: 'Des traitements potentiellement définitifs pour des maladies auparavant incurables.',
     limites: 'Prix parmi les plus élevés de la médecine, procédures lourdes (conditionnement par chimiothérapie pour Casgevy), recul à long terme limité.',
-    aria: 'Pour la première fois, un médicament fondé sur CRISPR est autorisé. Mais à quel prix, et pour qui ?',
+    lumen: 'Pour la première fois, un médicament fondé sur CRISPR est autorisé. Mais à quel prix, et pour qui ?',
     sources: [src('FDA (Luxturna 2017, Zolgensma 2019, Casgevy 2023)'), src('MHRA, 16 novembre 2023')],
   }),
   r.h('2016-2026', {
@@ -215,7 +215,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     risques: 'Responsabilité en cas d’erreur, biais, protection des données de santé.',
     evolution: 'Modèles multimodaux combinant images, texte médical et génomique.',
     perspectives: 'Diagnostic précoce assisté par IA (M-11).',
-    aria: 'L’IA ne remplace pas le médecin ; elle lui signale ce qu’il ne doit pas manquer. La même famille d’algorithmes qui reconnaît un chat aide aujourd’hui à lire une rétine.',
+    lumen: 'L’IA ne remplace pas le médecin ; elle lui signale ce qu’il ne doit pas manquer. La même famille d’algorithmes qui reconnaît un chat aide aujourd’hui à lire une rétine.',
     sources: [
       src('FDA, autorisation De Novo d’IDx-DR, 11 avril 2018'),
       src('Jumper et al., Nature 596, 2021'),
@@ -235,7 +235,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     probleme: 'La pénurie mondiale d’organes à greffer.',
     impact: 'Des modèles pour la recherche et une piste, encore expérimentale, contre la pénurie d’organes.',
     limites: 'Rejet, risque infectieux d’origine animale, éthique animale.',
-    aria: 'Une greffe venue d’un animal : la piste est sérieuse, mais elle reste expérimentale et soulève de vraies questions éthiques.',
+    lumen: 'Une greffe venue d’un animal : la piste est sérieuse, mais elle reste expérimentale et soulève de vraies questions éthiques.',
     sources: [src('Sato et al., Nature 459, 2009'), src('University of Maryland School of Medicine, communiqués de 2022')],
   }),
   r.h('2016-2026', {
@@ -252,7 +252,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     impact: 'Un suivi continu hors de l’hôpital ; un premier ralentissement modeste du déclin cognitif.',
     limites: 'Le lécanémab ralentit modestement le déclin, avec des effets indésirables (œdèmes et micro-saignements cérébraux) qui imposent une surveillance par IRM.',
     lecture: 'Le suivi automatique de la vigilance demandé dans le défi de la Nuit de l’Info 2018 relève de cette même famille de technologies.',
-    aria: 'Surveiller la vigilance d’un explorateur ou d’un patient : le même défi technique. Le cockpit de 2018 vous attend dans le Hall des Esprits.',
+    lumen: 'Surveiller la vigilance d’un explorateur ou d’un patient : le même défi technique. Le cockpit de 2018 vous attend dans le Hall des Esprits.',
     sources: [src('FDA, communiqués de 2018 (ECG) et de juillet 2023 (lécanémab)'), src('van Dyck et al., New England Journal of Medicine, 2023')],
   }),
 
@@ -269,7 +269,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     applications: 'Dépistage ciblé selon le risque individuel ; traitements choisis selon le profil génétique de la tumeur.',
     impact: 'Des traitements plus précoces et mieux ciblés.',
     limites: 'Obstacles : faux positifs et surdiagnostic, coût, validation sur de grandes populations, équité d’accès.',
-    aria: 'Détecter plus tôt est une promesse, à condition de ne pas inquiéter inutilement des milliers de personnes en bonne santé.',
+    lumen: 'Détecter plus tôt est une promesse, à condition de ne pas inquiéter inutilement des milliers de personnes en bonne santé.',
   }),
   r.f('2026-2036', {
     code: 'M-12',
@@ -283,7 +283,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     applications: 'Vaccins personnalisés contre le cancer, réparation de tissus lésés.',
     impact: 'Des options pour des patients aujourd’hui sans solution.',
     limites: 'Obstacles : sécurité à long terme, production individualisée coûteuse, réglementation.',
-    aria: 'Un médicament fabriqué pour une seule personne : c’est techniquement envisageable. La question est de savoir combien de personnes pourront y accéder.',
+    lumen: 'Un médicament fabriqué pour une seule personne : c’est techniquement envisageable. La question est de savoir combien de personnes pourront y accéder.',
   }),
   r.f('2026-2036', {
     code: 'M-13',
@@ -298,7 +298,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     applications: 'Communication, contrôle d’un fauteuil ou d’un bras robotisé, prothèses sensibles.',
     impact: 'Une autonomie retrouvée pour des personnes très dépendantes.',
     limites: 'Obstacles : chirurgie invasive, durabilité des implants, sécurité et confidentialité des données neuronales.',
-    aria: 'Restaurer la parole par une interface neuronale : c’est déjà arrivé en essai clinique. En faire un soin courant est une autre histoire.',
+    lumen: 'Restaurer la parole par une interface neuronale : c’est déjà arrivé en essai clinique. En faire un soin courant est une autre histoire.',
   }),
   r.f('2026-2036', {
     code: 'M-16',
@@ -313,7 +313,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     applications: 'Tests de sensibilité rapides aux urgences, nouvelles molécules, bon usage des antibiotiques.',
     impact: 'Préserver l’efficacité des traitements dont dépend toute la médecine moderne (chirurgie, chimiothérapie).',
     limites: 'Obstacles : faible rentabilité des nouveaux antibiotiques, surveillance mondiale incomplète.',
-    aria: 'Une chirurgie banale redevient dangereuse si les antibiotiques ne fonctionnent plus. Cette course-là se joue dès maintenant.',
+    lumen: 'Une chirurgie banale redevient dangereuse si les antibiotiques ne fonctionnent plus. Cette course-là se joue dès maintenant.',
     sources: [src('OMS, résistance aux antimicrobiens (aide-mémoire)', 'https://www.who.int')],
   }),
 
@@ -331,7 +331,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     impact: 'Moins d’hospitalisations évitables, une prévention personnalisée.',
     limites: 'Ce qui doit être vrai : sécurité absolue des données de santé, droit à ne pas être mesuré, maintien de la relation humaine avec les soignants.',
     lecture: 'Le « cockpit » de l’explorateur de 2018 devient ici un cockpit de santé pour tous.',
-    aria: 'En 2046, la meilleure médecine pourrait être celle qu’on ne remarque pas, parce qu’elle a évité la maladie.',
+    lumen: 'En 2046, la meilleure médecine pourrait être celle qu’on ne remarque pas, parce qu’elle a évité la maladie.',
   }),
   r.f('2036-2046', {
     code: 'M-15',
@@ -344,7 +344,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     probleme: 'Les thérapies les plus avancées restent parmi les plus chères de la médecine.',
     impact: 'Un accès élargi, si la production s’industrialise et si les systèmes de santé s’organisent.',
     limites: 'Question ouverte posée au visiteur : si un traitement guérit mais coûte des millions, qui doit en bénéficier en premier ?',
-    aria: 'Je n’ai pas de réponse à vous donner ici. Si un traitement guérit mais coûte des millions, qui doit en bénéficier en premier ?',
+    lumen: 'Je n’ai pas de réponse à vous donner ici. Si un traitement guérit mais coûte des millions, qui doit en bénéficier en premier ?',
   }),
   r.f('2036-2046', {
     code: 'M-17',
@@ -358,7 +358,7 @@ export const MEDICINE_EXHIBITIONS: Exhibition[] = [
     probleme: 'La population mondiale vieillit, et les années de vie gagnées ne sont pas toujours en bonne santé.',
     impact: 'Plus d’années d’autonomie pour les personnes âgées.',
     limites: 'Ce qui doit être vrai : preuves solides chez l’humain, accès équitable, méfiance envers les promesses commerciales d’« immortalité ».',
-    aria: 'Méfiez-vous de ceux qui vendent l’immortalité. Ce qu’on peut espérer de sérieux, c’est vieillir plus longtemps en bonne santé.',
+    lumen: 'Méfiez-vous de ceux qui vendent l’immortalité. Ce qu’on peut espérer de sérieux, c’est vieillir plus longtemps en bonne santé.',
   }),
 ]
 

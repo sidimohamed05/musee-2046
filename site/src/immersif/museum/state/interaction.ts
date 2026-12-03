@@ -14,7 +14,7 @@ export type Target =
   | { kind: 'exhibit'; slotId: string }
   | { kind: 'centre'; roomId: RoomId }
   | { kind: 'compare'; roomId: RoomId }
-  | { kind: 'aria' }
+  | { kind: 'lumen' }
   | { kind: 'choice'; mode: 'guided' | 'free' }
 
 export const presence = {
@@ -51,7 +51,7 @@ function same(a: Target | null, b: Target | null) {
       return a.roomId === (b as typeof a).roomId
     case 'choice':
       return a.mode === (b as typeof a).mode
-    case 'aria':
+    case 'lumen':
       return true
   }
 }

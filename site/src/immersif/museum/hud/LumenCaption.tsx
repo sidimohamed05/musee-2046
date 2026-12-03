@@ -1,5 +1,6 @@
+import Lumen from '../../../mascotte/Lumen'
 import { useMuseum } from '../../context/useMuseum'
-import { LEAVE_TOUR_LINE, buildTour } from '../aria/script'
+import { LEAVE_TOUR_LINE, buildTour } from '../lumen/script'
 import { skipIntro } from '../journey/actions'
 import { director } from '../state/director'
 import { interaction, useFocus } from '../state/interaction'
@@ -16,17 +17,21 @@ function TextButton({ children, onClick, hint }: { children: string; onClick: ()
   )
 }
 
+// Petit titre de la bulle, selon la gravité (comme sur le reste du site)
+const TITRES = { info: 'Lumen', conseil: 'Lumen · Conseil', attention: 'Lumen · Attention' }
+
 /**
- * ARIA's words, set like film subtitles at the foot of the screen, with the
- * few choices that belong to the moment directly beneath them.
+ * La bulle de Lumen, en bas de l'écran, avec son portrait et son nom.
+ * Le texte s'affiche TOUJOURS, que la voix soit activée ou non.
+ * Juste en dessous : les quelques choix qui appartiennent au moment présent.
  */
-export function AriaCaption({ isTouch }: { isTouch: boolean }) {
+export function LumenCaption({ isTouch }: { isTouch: boolean }) {
   const { caption, phase, tourStep, tourPaused } = useJourney()
-  // While a placard is open (right side), subtitles move to the left half
+  // Pendant la lecture d'une fiche (à droite), la bulle passe sur la moitié gauche
   const focus = useFocus()
   const beside = Boolean(focus) && !isTouch
   const long = (caption?.text.length ?? 0) > 200
-  const { selectNavigationMode } = useMuseum()
+  const { selectNavigationMode, reducedMotion } = useMuseum()
 
   const leaveTour = () => {
     director.stop()
@@ -36,6 +41,8 @@ export function AriaCaption({ isTouch }: { isTouch: boolean }) {
   }
 
   const finalStop = phase === 'guided' && tourStep >= FINAL_STOP
+  const attention = caption?.gravite === 'attention'
+  const taille = long || beside ? 'text-[1.02rem] sm:text-[1.18rem]' : 'text-[1.15rem] sm:text-[1.4rem]'
 
   return (
     <div
@@ -43,20 +50,32 @@ export function AriaCaption({ isTouch }: { isTouch: boolean }) {
         beside ? 'items-start text-left sm:right-[32rem] sm:pl-10' : 'items-center text-center'
       } ${isTouch ? 'bottom-44' : 'bottom-24 sm:bottom-28'}`}
     >
-      {caption && (
-        <p
-          key={caption.key}
-          className={`museum-caption max-w-3xl font-museum-serif leading-snug text-[#f4f8fc] ${
-            long || beside ? 'text-[1.05rem] sm:text-[1.25rem]' : 'text-[1.3rem] sm:text-[1.65rem]'
-          }`}
-          aria-live="polite"
-        >
-          {caption.speaker === 'ARIA' && (
-            <span className="mr-3 align-middle font-museum-ui text-[0.6rem] tracking-[0.4em] text-[#8fe3ef] uppercase">ARIA</span>
-          )}
-          {caption.text}
-        </p>
-      )}
+      {/* Zone toujours présente : les lecteurs d'écran annoncent chaque nouvelle réplique */}
+      <div aria-live="polite" className={`flex flex-col ${beside ? 'items-start' : 'items-center'}`}>
+        {caption && caption.speaker === 'lumen' && (
+          <div
+            key={caption.key}
+            className={`museum-caption flex max-w-3xl items-start gap-4 rounded-2xl rounded-bl-sm border bg-[#070a10]/80 px-5 py-4 text-left backdrop-blur-sm ${
+              attention ? 'border-[#f2a65a]/70' : 'border-[#c9a35a]/35'
+            }`}
+          >
+            {/* Portrait de Lumen (décoratif : son nom est écrit juste à côté) */}
+            <Lumen etat={attention ? 'attention' : 'parle'} className={`h-14 w-12 shrink-0 ${reducedMotion ? 'lumen-immobile' : ''}`} />
+            <p className={`font-museum-serif leading-snug text-[#f4f8fc] ${taille}`}>
+              <span className={`mb-1 block font-museum-ui text-[0.6rem] tracking-[0.4em] uppercase ${attention ? 'text-[#f2a65a]' : 'text-[#c9a35a]'}`}>
+                {TITRES[caption.gravite]}
+              </span>
+              {caption.text}
+            </p>
+          </div>
+        )}
+        {/* Simple information du musée (sans Lumen) */}
+        {caption && caption.speaker === 'label' && (
+          <p key={caption.key} className={`museum-caption max-w-3xl font-museum-serif leading-snug text-[#f4f8fc] ${taille}`}>
+            {caption.text}
+          </p>
+        )}
+      </div>
 
       <div className="pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
         {phase === 'intro' && <TextButton onClick={skipIntro} hint="Échap">Passer l’introduction</TextButton>}

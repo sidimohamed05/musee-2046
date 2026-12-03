@@ -41,7 +41,7 @@ Pour ajouter une fiche, il suffit de l'écrire dans `contenu/donnees/exhibitions
 elle apparaît alors dans les deux visites.
 
 Pour tester la visite immersive plus vite : `/immersif?quality=low` (graphismes allégés) et
-`/immersif?journey=free` (une fois au musée, on saute l'introduction d'ARIA).
+`/immersif?journey=free` (une fois au musée, on saute l'introduction de Lumen).
 
 ## Crédits
 
@@ -55,16 +55,18 @@ En quelques lignes, voici comment il fonctionne :
 - Pendant que le visiteur lit l'accueil, le musée se prépare en arrière-plan ; la porte ne s'ouvre
   que lorsque tout est chargé.
 - Le musée est une scène **React Three Fiber** : une Grande Rotonde et six ailes. On s'y déplace au
-  clavier (Z Q S D ou flèches), à la souris ou au doigt. ARIA, le guide, propose une visite guidée ou
-  une exploration libre.
+  clavier (Z Q S D ou flèches), à la souris ou au doigt. Lumen, le veilleur de nuit du musée (la même
+  mascotte que sur le reste du site), y flotte en 3D et propose une visite guidée ou une exploration libre.
 - Le contenu (déplacé dans `site/src/contenu/donnees/`, pour être partagé avec la visite accessible) compte 104 fiches en français. Chaque fiche indique son niveau de
   certitude, du fait historique vérifié au scénario imaginé pour 2046.
 - La qualité graphique s'adapte à l'appareil ; on peut la forcer avec `?quality=low|medium|high`.
 
-Le code a été copié tel quel, avec seulement quatre petites adaptations, chacune marquée par un
+Le code a été copié tel quel, avec seulement quelques adaptations, chacune marquée par un
 commentaire `[Intégration ndi-2026]` ou expliquée en tête de fichier :
 
 - ses données et ses types sont dans `site/src/contenu/donnees/` (seuls les chemins d'import ont changé) ;
 - à la fin de la visite, on revient au Hall ;
 - sa feuille de style est limitée à `/immersif` ;
-- ses polices sont installées en local au lieu d'être chargées depuis Google Fonts.
+- ses polices sont installées en local au lieu d'être chargées depuis Google Fonts ;
+- son guide d'origine (une colonne de lumière) est devenu Lumen, notre mascotte : un seul personnage
+  sur tout le site, avec le même dessin, les mêmes réglages et la même voix.

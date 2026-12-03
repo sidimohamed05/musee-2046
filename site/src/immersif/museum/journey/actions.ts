@@ -1,6 +1,6 @@
 import type { RoomId } from '../../../contenu/donnees/types'
-import { hallThreshold } from '../aria/script'
-import { ARIA_SPOT, GALLERY } from '../config/layout'
+import { hallThreshold } from '../lumen/script'
+import { LUMEN_SPOT, GALLERY } from '../config/layout'
 import { director } from '../state/director'
 import { navInput } from '../state/navigation'
 import { interaction } from '../state/interaction'
@@ -12,14 +12,14 @@ export function stepBack() {
   director.returnToSaved(1.8)
 }
 
-/** Jump past ARIA's introduction straight to the choice. */
+/** Jump past Lumen's introduction straight to the choice. */
 export function skipIntro() {
   if (journey.get().phase === 'intro') journey.set({ phase: 'choice' })
 }
 
 /* ------------------------------- transit -------------------------------- */
 
-export type TransitDestination = RoomId | 'rotunda' | 'aria'
+export type TransitDestination = RoomId | 'rotunda' | 'lumen'
 
 /**
  * Move the visitor to a destination through the museum's transit system:
@@ -35,7 +35,7 @@ export function transitTo(dest: TransitDestination, reducedMotion: boolean, onVe
   }
   let pose: { x: number; z: number; yaw: number; pitch: number }
   if (dest === 'rotunda') pose = { x: 0, z: GALLERY.startZ - 5, yaw: 0, pitch: 0.16 }
-  else if (dest === 'aria') pose = { x: 0, z: ARIA_SPOT.z + 5.5, yaw: 0, pitch: 0.04 }
+  else if (dest === 'lumen') pose = { x: 0, z: LUMEN_SPOT.z + 5.5, yaw: 0, pitch: 0.04 }
   else {
     const t = hallThreshold(dest)
     pose = { x: t.x, z: t.z, yaw: t.yaw, pitch: 0.08 }

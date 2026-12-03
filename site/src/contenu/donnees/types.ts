@@ -102,8 +102,8 @@ export interface Exhibition {
   avantApres?: { avant: string; apres: string }
   /** Suggested 3D staging (shown as a curatorial note). */
   scene3D?: string
-  /** ARIA's short spoken introduction for this exhibit. */
-  aria?: string
+  /** Courte présentation de la fiche, dite par Lumen. */
+  lumen?: string
   /** Interpretations made by the museum, always flagged as such. */
   lectureDuMusee?: string
   /** Innovation challenge of the Nuit de l'Info this exhibit belongs to. */

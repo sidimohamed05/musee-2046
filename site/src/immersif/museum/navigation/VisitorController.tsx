@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import {
-  ARIA_SPOT,
+  LUMEN_SPOT,
   ARRIVAL_POSE,
   CHOICE_GATES,
   EYE_HEIGHT,
@@ -315,7 +315,7 @@ export function VisitorController({ paused = false, reducedMotion, hoverParallax
     const compare = roomIndex >= 0 ? COMPARES[roomIndex] : null
     const compareDist = compare ? Math.hypot(compare[0] - s.x, compare[1] - s.z) : Infinity
 
-    // Prompt priority: choice gate > exhibit > before/after > installation > portal > ARIA
+    // Prompt priority: choice gate > exhibit > before/after > installation > portal > Lumen
     let prompt: Target | null = null
     if (phase === 'choice') {
       if (Math.hypot(CHOICE_GATES.guided.x - s.x, CHOICE_GATES.guided.z - s.z) < 2.2) prompt = { kind: 'choice', mode: 'guided' }
@@ -325,7 +325,7 @@ export function VisitorController({ paused = false, reducedMotion, hoverParallax
     if (!prompt && roomIndex >= 0 && compareDist < 2.6) prompt = { kind: 'compare', roomId: WING_ORDER[roomIndex] }
     if (!prompt && roomIndex >= 0 && centreDist < centreReach + 4.5) prompt = { kind: 'centre', roomId: WING_ORDER[roomIndex] }
     if (!prompt && bestPortal >= 0 && bestStrength > 0.5) prompt = { kind: 'portal', index: bestPortal }
-    if (!prompt && phase === 'free' && Math.hypot(ARIA_SPOT.x - s.x, ARIA_SPOT.z - s.z) < 4.5) prompt = { kind: 'aria' }
+    if (!prompt && phase === 'free' && Math.hypot(LUMEN_SPOT.x - s.x, LUMEN_SPOT.z - s.z) < 4.5) prompt = { kind: 'lumen' }
     if (director.isBusy() || director.isHolding()) prompt = null
     interaction.setPrompt(prompt)
   }

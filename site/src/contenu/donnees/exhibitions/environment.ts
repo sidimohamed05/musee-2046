@@ -43,7 +43,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
       'Température de surface 2011–2020 : environ +1,09 °C par rapport à 1850–1900 (GIEC AR6, groupe I, 2021).',
       'En 2025, la température moyenne mondiale a dépassé d’environ 1,44 °C (± 0,13 °C) la moyenne 1850–1900 ; 2015–2025 sont les onze années les plus chaudes jamais mesurées (OMM, janvier 2026).',
     ],
-    aria: 'Avant de parler de solutions, comprenons le mécanisme. La Terre garde plus d’énergie qu’elle n’en renvoie, et c’est l’océan qui en absorbe la plus grande part. Gardez l’océan en tête : il reviendra plus loin dans cette salle.',
+    lumen: 'Avant de parler de solutions, comprenons le mécanisme. La Terre garde plus d’énergie qu’elle n’en renvoie, et c’est l’océan qui en absorbe la plus grande part. Gardez l’océan en tête : il reviendra plus loin dans cette salle.',
     sources: [
       src('GIEC, AR6 WG1, Résumé à l’intention des décideurs, 2021', 'https://www.ipcc.ch/report/ar6/wg1/'),
       src('OMM, « WMO confirms 2025 was one of warmest years on record », 14 janvier 2026', 'https://wmo.int'),
@@ -80,7 +80,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
       avant: 'Quelques stations côtières et des campagnes en bateau.',
       apres: 'Une image radar de chaque côte européenne en quelques jours.',
     },
-    aria: 'Un satellite voit toute une côte ; il ne voit pas ce que respire un surfeur dans une vague. C’est cette échelle, toute petite et toute humaine, que le défi de 2020 a voulu mesurer.',
+    lumen: 'Un satellite voit toute une côte ; il ne voit pas ce que respire un surfeur dans une vague. C’est cette échelle, toute petite et toute humaine, que le défi de 2020 a voulu mesurer.',
     sources: [src('JAXA, mission GOSAT'), src('NASA JPL, mission OCO-2'), src('ESA / Copernicus, Sentinel-1', 'https://www.copernicus.eu')],
   }),
   r.h('2006-2016', {
@@ -97,7 +97,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
       'Des flotteurs autonomes dérivent, plongent jusqu’à environ 2 000 m, remontent en mesurant la température et la salinité, puis transmettent leurs données par satellite. Le réseau a atteint 3 000 flotteurs en novembre 2007.',
     impact: 'Une vision en trois dimensions du réchauffement océanique.',
     limites: 'Zones peu couvertes (sous la glace, grands fonds), coût de renouvellement.',
-    aria: 'Des milliers de robots dérivent en ce moment dans l’océan pour prendre sa température.',
+    lumen: 'Des milliers de robots dérivent en ce moment dans l’océan pour prendre sa température.',
     sources: [src('Argo Program, « Argo reaches 3000 floats », 2007', 'https://argo.ucsd.edu')],
   }),
   r.h('2006-2016', {
@@ -117,7 +117,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     limites:
       'La surveillance est saisonnière ; la pollution chimique n’entre pas dans cette évaluation (l’AEE le précise elle-même) ; les pratiquants d’hiver, comme les surfeurs, sont hors du cadre.',
     lecture: 'C’est exactement la lacune visée par Surfrider et par le sujet de la Nuit de l’Info 2020 (C-07).',
-    aria: 'Vingt ans de surveillance ont amélioré les eaux de baignade européennes. Mais cette surveillance s’arrête souvent à la fin de l’été, alors que les surfeurs, eux, continuent.',
+    lumen: 'Vingt ans de surveillance ont amélioré les eaux de baignade européennes. Mais cette surveillance s’arrête souvent à la fin de l’été, alors que les surfeurs, eux, continuent.',
     sources: [
       src('Directive 2006/7/CE', 'https://eur-lex.europa.eu/eli/dir/2006/7/oj'),
       src('Agence européenne pour l’environnement, « European bathing water quality in 2025 » (2026)', 'https://www.eea.europa.eu'),
@@ -138,7 +138,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
       'Les analyses bactériologiques se font en laboratoire, avec un résultat en 24 à 48 h. Des sondes mesurent en continu la turbidité, la température, l’oxygène dissous ou la conductivité. Les échantillonneurs passifs accumulent les polluants chimiques pendant une période d’immersion, puis sont analysés en laboratoire.',
     impact: 'Une surveillance plus fine dans le temps et dans l’espace.',
     limites: 'Délai des analyses microbiologiques, dérive des capteurs à bas coût et étalonnage.',
-    aria: 'Mesurer une bactérie prend encore une journée ou plus. Voilà pourquoi la prévention compte autant que la mesure.',
+    lumen: 'Mesurer une bactérie prend encore une journée ou plus. Voilà pourquoi la prévention compte autant que la mesure.',
     sources: [src('Directive 2006/7/CE, annexe V (méthodes de référence)'), src('Ifremer, échantillonneurs passifs', 'https://www.ifremer.fr')],
   }),
   r.h('2016-2026', {
@@ -155,7 +155,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
       'Depuis des décennies, Surfrider Foundation Europe organise les Ocean Initiatives, des collectes de déchets dont les données servent à étudier l’origine des déchets aquatiques ; la 26e édition a eu lieu en 2020.',
     impact: 'Les citoyens deviennent des contributeurs de la connaissance, pas seulement ses destinataires.',
     limites: 'Qualité et homogénéité des données, biais de localisation (on mesure là où vont les volontaires), maintien de la motivation.',
-    aria: 'Une donnée citoyenne bien collectée vaut de l’or : elle couvre des lieux et des moments que les réseaux officiels n’atteignent pas.',
+    lumen: 'Une donnée citoyenne bien collectée vaut de l’or : elle couvre des lieux et des moments que les réseaux officiels n’atteignent pas.',
     sources: [src('Surfrider Foundation Europe, communiqué Ocean Initiatives, 7 septembre 2020', 'https://surfrider.eu')],
   }),
   r.h('2016-2026', {
@@ -202,7 +202,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     },
     scene:
       'Une vague holographique ; une planche qui la surfe ; des points de mesure qui s’élèvent vers une carte côtière. Reconstitution conceptuelle inspirée de SurfClean, sans capture originale.',
-    aria: 'En 2020, Surfrider demandait de suivre les sessions des surfeurs et leur exposition aux pollutions, bactériologiques comme chimiques. Le projet SurfClean, réalisé pendant cette édition par l’équipe BigEight, permettait par exemple de consulter la qualité de l’eau d’une plage et les déchets signalés par d’autres surfeurs. Il a été récompensé dans des défis partenaires.',
+    lumen: 'En 2020, Surfrider demandait de suivre les sessions des surfeurs et leur exposition aux pollutions, bactériologiques comme chimiques. Le projet SurfClean, réalisé pendant cette édition par l’équipe BigEight, permettait par exemple de consulter la qualité de l’eau d’une plage et les déchets signalés par d’autres surfeurs. Il a été récompensé dans des défis partenaires.',
     lecture:
       'Le « réseau de capteurs humains » et le rapprochement avec CURL sont des lectures du musée. Le mini-jeu « façon Among Us » évoque le défi « EMERGENCY MEETING!! », mais aucune source ne confirme ce lien.',
     sources: [
@@ -229,7 +229,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     impact: 'Des prévisions plus rapides, plus nombreuses et moins coûteuses en énergie de calcul.',
     limites: 'Ces modèles apprennent du passé et peuvent mal représenter des extrêmes inédits ; ils dépendent toujours des observations et des modèles physiques.',
     lecture: 'L’alerte de coup de chaleur du cockpit de 2018 (salle II) bénéficierait directement de ces progrès.',
-    aria: 'Prévoir la météo en quelques minutes plutôt qu’en quelques heures : l’IA ne remplace pas la physique, elle l’accélère.',
+    lumen: 'Prévoir la météo en quelques minutes plutôt qu’en quelques heures : l’IA ne remplace pas la physique, elle l’accélère.',
     sources: [
       src('Lam et al., « Learning skillful medium-range global weather forecasting », Science, 2023'),
       src('CEPMMT, mise en service opérationnelle de l’AIFS, 2025', 'https://www.ecmwf.int'),
@@ -249,7 +249,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     fonctionnement: 'Le traité permet de créer des aires marines protégées en haute mer, d’encadrer les ressources génétiques marines et d’exiger des études d’impact.',
     impact: 'Un instrument mondial pour protéger des écosystèmes jusque-là sans statut.',
     limites: 'Sa mise en œuvre, son financement et le contrôle effectif en mer restent à construire.',
-    aria: 'La haute mer couvre environ les deux tiers de l’océan. Depuis janvier 2026, elle a enfin un cadre juridique de protection.',
+    lumen: 'La haute mer couvre environ les deux tiers de l’océan. Depuis janvier 2026, elle a enfin un cadre juridique de protection.',
     sources: [
       src('CDB, Cadre mondial Kunming-Montréal, 2022', 'https://www.cbd.int'),
       src('ONU Info, « UN high seas treaty clears ratification threshold », septembre 2025'),
@@ -268,7 +268,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     probleme: 'Une large part des déchets retrouvés sur les plages vient de la terre.',
     impact: 'Les déchets signalés par les surfeurs (C-07) et collectés lors des Ocean Initiatives renseignent sur leur origine (emballages, filtres de cigarette, pêche…) et orientent les politiques publiques.',
     limites: 'Le recyclage du plastique reste partiel ; les microplastiques sont difficiles à collecter une fois dispersés.',
-    aria: 'Chaque déchet ramassé sur une plage raconte d’où il vient. C’est une donnée, autant qu’un geste.',
+    lumen: 'Chaque déchet ramassé sur une plage raconte d’où il vient. C’est une donnée, autant qu’un geste.',
     sources: [src('Loi n° 2020-105 du 10 février 2020 (AGEC)', 'https://www.legifrance.gouv.fr'), src('Surfrider Foundation Europe, rapports environnementaux annuels')],
   }),
 
@@ -287,7 +287,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     impact: 'Une surveillance étendue à toute l’année, ce que réclamait Surfrider.',
     limites: 'Obstacles : encrassement biologique des capteurs en mer, étalonnage, énergie (salle VI), difficulté de mesurer les bactéries en temps réel.',
     perspectives: 'Indicateur à surveiller : des méthodes de détection microbiologique rapide validées par les autorités sanitaires.',
-    aria: 'Le rêve des défis de 2020 se rapproche : des mesures en continu, partout où l’on se baigne. Il reste à rendre ces capteurs fiables et sobres.',
+    lumen: 'Le rêve des défis de 2020 se rapproche : des mesures en continu, partout où l’on se baigne. Il reste à rendre ces capteurs fiables et sobres.',
   }),
   r.f('2026-2036', {
     code: 'C-12',
@@ -301,7 +301,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     applications: 'Bulletins de qualité de l’eau prévisionnels, alertes aux usagers, aide à la gestion des réseaux d’assainissement.',
     impact: 'Passer de la constatation à l’anticipation.',
     limites: 'Obstacles : données d’entraînement locales suffisantes, responsabilités clairement établies en cas d’erreur.',
-    aria: 'Demain, on consultera peut-être la qualité de l’eau prévue pour samedi, comme on consulte la météo.',
+    lumen: 'Demain, on consultera peut-être la qualité de l’eau prévue pour samedi, comme on consulte la météo.',
   }),
   r.f('2026-2036', {
     code: 'C-13',
@@ -316,7 +316,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     applications: 'Suivi des espèces rares ou invasives, évaluation de la restauration d’un milieu.',
     impact: 'Des inventaires plus rapides et plus fréquents.',
     limites: 'Obstacles : bases de référence génétiques incomplètes, quantification, standardisation.',
-    aria: 'Le séquençage sert aussi à recenser les poissons d’une rivière à partir d’un verre d’eau.',
+    lumen: 'Le séquençage sert aussi à recenser les poissons d’une rivière à partir d’un verre d’eau.',
   }),
   r.f('2026-2036', {
     code: 'C-16',
@@ -331,7 +331,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     applications: 'Alertes envoyées aux opérateurs, vérification des engagements de réduction.',
     impact: 'L’un des leviers les plus rapides pour ralentir le réchauffement à court terme.',
     limites: 'Obstacles : résolution des capteurs, suites données aux alertes, accès aux sites.',
-    aria: 'Détecter une fuite depuis l’orbite ne sert à rien si personne ne la répare. La donnée n’est que le début.',
+    lumen: 'Détecter une fuite depuis l’orbite ne sert à rien si personne ne la répare. La donnée n’est que le début.',
     sources: [src('PNUE, International Methane Emissions Observatory', 'https://www.unep.org')],
   }),
 
@@ -348,7 +348,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     probleme: 'Comprendre et protéger des écosystèmes qui changent vite.',
     impact: 'Une connaissance partagée, utile aux décisions locales comme mondiales.',
     limites: 'Ce qui doit être vrai : données ouvertes et protégées, protocoles reconnus, financement public durable.',
-    aria: 'Le satellite et le surfeur se complètent : l’un voit grand, l’autre voit juste.',
+    lumen: 'Le satellite et le surfeur se complètent : l’un voit grand, l’autre voit juste.',
   }),
   r.f('2036-2046', {
     code: 'C-15',
@@ -361,7 +361,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     probleme: 'Réparer des écosystèmes dégradés, et vérifier que la réparation fonctionne.',
     impact: 'Des milieux restaurés et suivis dans la durée.',
     limites: 'La technologie ne remplace pas la réduction des émissions et des pollutions à la source.',
-    aria: 'Aucun capteur ne nettoie l’océan. Les données servent à décider ; l’action reste humaine.',
+    lumen: 'Aucun capteur ne nettoie l’océan. Les données servent à décider ; l’action reste humaine.',
   }),
   r.f('2036-2046', {
     code: 'C-17',
@@ -375,7 +375,7 @@ export const ENVIRONMENT_EXHIBITIONS: Exhibition[] = [
     probleme: 'Aujourd’hui, la surveillance obligatoire européenne reste centrée sur la saison balnéaire.',
     impact: 'Les surfeurs d’hiver seraient enfin protégés comme les baigneurs d’été.',
     limites: 'Ce qui doit être vrai : méthodes de mesure rapides et validées, volonté politique, financement des contrôles. Rien n’est décidé à ce jour.',
-    aria: 'Ce n’est qu’un scénario : la Commission européenne n’a pas révisé la directive en 2025. Mais c’est exactement ce que les données des surfeurs pourraient aider à obtenir.',
+    lumen: 'Ce n’est qu’un scénario : la Commission européenne n’a pas révisé la directive en 2025. Mais c’est exactement ce que les données des surfeurs pourraient aider à obtenir.',
   }),
 ]
 

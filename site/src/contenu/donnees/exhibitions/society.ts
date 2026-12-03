@@ -34,7 +34,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     risques: 'Reconnaissance des diplômes, modèle économique, dépendance à la connexion.',
     evolution: 'Micro-certifications, formats hybrides, apprentissage adaptatif (S-05).',
     perspectives: 'Des parcours personnalisés tout au long de la vie (S-10).',
-    aria: 'En 2012, un cours d’université pouvait réunir plus d’étudiants qu’une ville entière. Mais suivre un cours n’est pas le terminer.',
+    lumen: 'En 2012, un cours d’université pouvait réunir plus d’étudiants qu’une ville entière. Mais suivre un cours n’est pas le terminer.',
     sources: [
       src('UNESCO, Déclaration de Paris sur les ressources éducatives libres, 2012', 'https://www.unesco.org'),
       src('Ministère de l’Enseignement supérieur et de la Recherche, lancement de FUN MOOC, 2013'),
@@ -55,7 +55,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     impact: 'Mobilisations citoyennes, information instantanée, nouvelles formes de lien social.',
     limites:
       'Désinformation, harcèlement, bulles de filtres, effets sur l’attention et la santé mentale des jeunes (domaine de recherche actif, aux conclusions débattues).',
-    aria: 'Les réseaux sociaux ont donné une voix à chacun. Ils ont aussi appris à capter notre attention mieux que quiconque.',
+    lumen: 'Les réseaux sociaux ont donné une voix à chacun. Ils ont aussi appris à capter notre attention mieux que quiconque.',
     sources: [src('OCDE et UNESCO, rapports sur l’éducation et le numérique')],
   }),
   r.h('2006-2016', {
@@ -72,7 +72,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     impact:
       'Apprendre en faisant. Les éditions 2018 (explorateur en conditions extrêmes) et 2020 (surfeurs et qualité de l’eau) sont présentées comme innovations dans les salles II, III, IV et VI. Des étudiantes et étudiants de l’INSAF ont participé à ces défis.',
     limites: 'Le travail produit en une nuit reste à l’état de prototype ; la fatigue ; une diversité encore insuffisante dans les équipes.',
-    aria: 'La Nuit de l’Info est née en 2007 : une nuit, un sujet national, des étudiants dans toute la France. Les éditions 2018 et 2020, présentées dans ce musée, montrent qu’un hackathon peut aborder des questions très sérieuses : la survie en milieu extrême et la qualité de l’eau.',
+    lumen: 'La Nuit de l’Info est née en 2007 : une nuit, un sujet national, des étudiants dans toute la France. Les éditions 2018 et 2020, présentées dans ce musée, montrent qu’un hackathon peut aborder des questions très sérieuses : la survie en milieu extrême et la qualité de l’eau.',
     sources: [
       src('Bulletin 1024 de la Société informatique de France, n° 15 (2020) et n° 17 (2021)'),
       src('Nuit de l’Info', 'https://www.nuitdelinfo.com'),
@@ -94,7 +94,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     fonctionnement: 'Des bénévoles rédigent et corrigent ; l’historique de chaque modification est public ; les affirmations doivent être sourcées ; les conflits se règlent par la discussion.',
     impact: 'Une ressource de référence pour des milliards de recherches, et un modèle de collaboration ouverte.',
     limites: 'Qualité inégale selon les sujets et les langues, vandalisme, faible diversité des contributeurs.',
-    aria: 'Une encyclopédie écrite par des bénévoles semblait une idée naïve. Sa force, c’est que chaque modification laisse une trace.',
+    lumen: 'Une encyclopédie écrite par des bénévoles semblait une idée naïve. Sa force, c’est que chaque modification laisse une trace.',
     sources: [src('Wikimedia Foundation', 'https://wikimediafoundation.org')],
   }),
 
@@ -123,7 +123,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     evolution: 'Formats hybrides durables dans le supérieur et la formation continue.',
     perspectives: 'Des systèmes éducatifs plus résilients, sans remplacer le présentiel.',
     chiffres: ['En 2025, environ 6 milliards de personnes utilisent Internet, mais 2,2 milliards restent hors ligne, dont 96 % dans des pays à revenu faible ou intermédiaire (UIT, Facts and Figures 2025).'],
-    aria: 'Quand l’école a dû passer en ligne, chacun a découvert la même chose : sans connexion, il n’y a pas de classe virtuelle. Plus de deux milliards de personnes n’utilisent toujours pas Internet.',
+    lumen: 'Quand l’école a dû passer en ligne, chacun a découvert la même chose : sans connexion, il n’y a pas de classe virtuelle. Plus de deux milliards de personnes n’utilisent toujours pas Internet.',
     sources: [
       src('UNESCO, suivi mondial des fermetures d’écoles liées à la Covid-19, 2020'),
       src('Banque mondiale, UNESCO et UNICEF, The State of the Global Education Crisis, 2021'),
@@ -153,7 +153,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     risques: 'Protection des données des mineurs, intégrité académique, esprit critique. L’UNESCO recommande notamment de fixer un âge minimal d’utilisation en classe.',
     evolution: 'Des tuteurs spécialisés, alignés sur les programmes scolaires.',
     perspectives: 'Voir S-09.',
-    aria: 'Je suis moi-même une intelligence artificielle, alors laissez-moi être honnête : je peux me tromper. Apprendre, c’est aussi apprendre à vérifier.',
+    lumen: 'Je suis moi-même une intelligence artificielle, alors laissez-moi être honnête : je peux me tromper. Apprendre, c’est aussi apprendre à vérifier.',
     sources: [
       src('UNESCO, Guidance for generative AI in education and research, septembre 2023', 'https://www.unesco.org'),
       src('UNESCO, Recommandation sur l’éthique de l’intelligence artificielle, novembre 2021'),
@@ -173,7 +173,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     fonctionnement: 'Consentement, droit d’accès et d’effacement, obligations proportionnées au risque pour les systèmes d’IA.',
     impact: 'L’Europe fixe des règles qui influencent les pratiques bien au-delà de ses frontières.',
     limites: 'Application inégale, géants du numérique hors de l’UE, rythme de l’innovation supérieur à celui de la loi.',
-    aria: 'Vos données vous appartiennent : c’est un principe inscrit dans la loi européenne depuis 2018. Le faire respecter est un travail permanent.',
+    lumen: 'Vos données vous appartiennent : c’est un principe inscrit dans la loi européenne depuis 2018. Le faire respecter est un travail permanent.',
     sources: [
       src('Règlement (UE) 2016/679 (RGPD)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'),
       src('Règlement (UE) 2024/1689 (AI Act)', 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj'),
@@ -192,9 +192,9 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
       'Juin 2018 : publication des règles WCAG 2.1 par le W3C, puis WCAG 2.2 en octobre 2023. L’Acte européen sur l’accessibilité s’applique à de nombreux produits et services depuis le 28 juin 2025.',
     probleme: 'Rendre les services numériques utilisables par les personnes en situation de handicap.',
     fonctionnement: 'Lecteurs d’écran, sous-titrage automatique, synthèse vocale, navigation au clavier.',
-    impact: 'Ce musée applique ces principes : sous-titres d’ARIA, mode sans voix, navigation au clavier, animations réduites.',
+    impact: 'Ce musée applique ces principes : sous-titres de Lumen, mode sans voix, navigation au clavier, animations réduites.',
     limites: 'Une accessibilité souvent pensée trop tard dans les projets.',
-    aria: 'Ce musée doit pouvoir se visiter sans la voix, sans souris et sans animations. Un progrès qui exclut n’en est pas tout à fait un.',
+    lumen: 'Ce musée doit pouvoir se visiter sans la voix, sans souris et sans animations. Un progrès qui exclut n’en est pas tout à fait un.',
     sources: [src('W3C, WCAG 2.1 (2018) et 2.2 (2023)', 'https://www.w3.org/WAI/'), src('Directive (UE) 2019/882 (Acte européen sur l’accessibilité)')],
   }),
   r.h('2016-2026', {
@@ -209,7 +209,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     probleme: 'S’adapter à des outils et à des organisations du travail qui changent vite.',
     impact: 'Selon les analyses de l’OCDE, l’automatisation et l’IA modifient les tâches plus que les métiers entiers ; la formation continue devient une nécessité.',
     limites: 'Inégalités entre métiers « télétravaillables » ou non ; isolement ; frontière floue entre vie professionnelle et personnelle.',
-    aria: 'Ce qui change le plus vite, ce ne sont pas les métiers, ce sont les tâches. Apprendre devient une activité de toute la vie.',
+    lumen: 'Ce qui change le plus vite, ce ne sont pas les métiers, ce sont les tâches. Apprendre devient une activité de toute la vie.',
     sources: [src('OCDE, Employment Outlook 2023 (consacré à l’IA et au marché du travail)', 'https://www.oecd.org')],
   }),
   r.h('2016-2026', {
@@ -226,7 +226,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     impact: 'Un accès plus large aux résultats de la recherche, pour les chercheurs, les étudiants et les citoyens.',
     limites: 'Frais de publication parfois élevés, revues « prédatrices », inégalités entre disciplines et pays.',
     lecture: 'Les sources des fiches de ce musée sont, autant que possible, des documents librement consultables.',
-    aria: 'Si vous pouvez cliquer sur la plupart des sources de ce musée, c’est en partie grâce à la science ouverte.',
+    lumen: 'Si vous pouvez cliquer sur la plupart des sources de ce musée, c’est en partie grâce à la science ouverte.',
     sources: [src('cOAlition S, Plan S, 2018', 'https://www.coalition-s.org'), src('HAL, archive ouverte pluridisciplinaire', 'https://hal.science')],
   }),
 
@@ -244,7 +244,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     applications: 'Un tuteur qui repère une erreur de raisonnement et adapte l’exercice ; des simulations pour s’entraîner sans risque (chirurgie, secours, astronautes : salle IV).',
     impact: 'Un accompagnement plus personnalisé, au service de l’enseignant.',
     limites: 'Obstacles : fiabilité, coût du matériel immersif, formation des enseignants, preuves d’efficacité à grande échelle.',
-    aria: 'Un tuteur pour chaque élève, c’est un rêve ancien. La technologie le rend envisageable ; elle ne le rend pas automatique.',
+    lumen: 'Un tuteur pour chaque élève, c’est un rêve ancien. La technologie le rend envisageable ; elle ne le rend pas automatique.',
   }),
   r.f('2026-2036', {
     code: 'S-10',
@@ -258,7 +258,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     applications: 'Parcours de reconversion personnalisés, contenus traduits et adaptés aux handicaps.',
     impact: 'Une éducation plus accessible tout au long de la vie.',
     limites: 'Obstacles : connexion des 2,2 milliards de personnes hors ligne, langues peu dotées en données, reconnaissance des acquis.',
-    aria: 'Un cours traduit dans votre langue et adapté à votre façon d’apprendre : c’est possible, à condition d’être connecté. Ce n’est pas le cas de tout le monde.',
+    lumen: 'Un cours traduit dans votre langue et adapté à votre façon d’apprendre : c’est possible, à condition d’être connecté. Ce n’est pas le cas de tout le monde.',
   }),
   r.f('2026-2036', {
     code: 'S-15',
@@ -273,7 +273,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     applications: 'Cours de vérification de l’information, marquage de l’origine des contenus, outils de détection.',
     impact: 'Des citoyens mieux armés contre la manipulation.',
     limites: 'Obstacles : course entre génération et détection, temps scolaire limité, défiance envers les institutions.',
-    aria: 'Je pourrais imiter n’importe quelle voix. C’est précisément pour cela que vous devez apprendre à vérifier d’où vient ce que vous entendez.',
+    lumen: 'Je pourrais imiter n’importe quelle voix. C’est précisément pour cela que vous devez apprendre à vérifier d’où vient ce que vous entendez.',
     sources: [src('Coalition for Content Provenance and Authenticity (C2PA)', 'https://c2pa.org')],
   }),
 
@@ -290,7 +290,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     probleme: 'Les grands défis (climat, santé, océan) dépassent les frontières des écoles et des pays.',
     impact: 'Une intelligence collective étudiante au service de problèmes réels.',
     limites: 'Ce qui doit être vrai : accès universel, protection des données, place préservée pour la rencontre physique.',
-    aria: 'Imaginez une Nuit de l’Info qui ne s’arrête jamais, avec des étudiants de tous les continents. C’est un scénario, mais il commence par des nuits comme celles de 2018 et de 2020.',
+    lumen: 'Imaginez une Nuit de l’Info qui ne s’arrête jamais, avec des étudiants de tous les continents. C’est un scénario, mais il commence par des nuits comme celles de 2018 et de 2020.',
   }),
   r.f('2036-2046', {
     code: 'S-12',
@@ -303,7 +303,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     probleme: 'L’abondance d’information ne garantit pas la compréhension.',
     impact: 'Des citoyens capables de décider en connaissance de cause.',
     limites: 'Ce qui doit être vrai : enseignants formés, temps consacré à l’esprit critique, accès équitable aux outils.',
-    aria: 'En 2046, le savoir est partout. La compétence rare est de savoir le trier, le vérifier et le partager.',
+    lumen: 'En 2046, le savoir est partout. La compétence rare est de savoir le trier, le vérifier et le partager.',
   }),
   r.f('2036-2046', {
     code: 'S-16',
@@ -317,7 +317,7 @@ export const SOCIETY_EXHIBITIONS: Exhibition[] = [
     probleme: 'Beaucoup de prototypes de hackathon restent sans suite.',
     impact: 'Des outils utiles qui survivent à la nuit où ils sont nés.',
     limites: 'Ce qui doit être vrai : financement de la maintenance, propriété intellectuelle claire, reconnaissance du travail étudiant.',
-    aria: 'Un prototype codé en une nuit peut devenir un outil durable, si quelqu’un prend le relais le lendemain matin.',
+    lumen: 'Un prototype codé en une nuit peut devenir un outil durable, si quelqu’un prend le relais le lendemain matin.',
   }),
 ]
 

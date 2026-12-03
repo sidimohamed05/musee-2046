@@ -28,8 +28,8 @@ function describe(target: Target): { title: string; action: string } | null {
       return { title: `${ROOM_SPECS[target.roomId].installation.title} · installation`, action: 'Observer' }
     case 'compare':
       return { title: 'Avant / Après · 2006 · 2026 · 2046', action: 'Comparer' }
-    case 'aria':
-      return { title: 'ARIA', action: 'Demander un guide' }
+    case 'lumen':
+      return { title: 'Lumen', action: 'Demander un guide' }
     case 'choice':
       return { title: target.mode === 'guided' ? 'Visite guidée' : 'Exploration libre', action: 'Choisir' }
   }

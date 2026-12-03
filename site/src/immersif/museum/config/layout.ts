@@ -261,12 +261,12 @@ function inRoom(roomId: RoomId, u: number, v: number): boolean {
   return false
 }
 
-/* ------------------------------ ARIA ------------------------------------- */
+/* ------------------ Lumen, veilleur de nuit du musée ------------------- */
 
-export const ARIA_SPOT = { x: 0, z: GALLERY.gateZ - 16 } as const
+export const LUMEN_SPOT = { x: 0, z: GALLERY.gateZ - 16 } as const
 export const CHOICE_GATES = {
-  guided: { x: 3.4, z: ARIA_SPOT.z + 0.6 },
-  free: { x: -3.4, z: ARIA_SPOT.z + 0.6 },
+  guided: { x: 3.4, z: LUMEN_SPOT.z + 0.6 },
+  free: { x: -3.4, z: LUMEN_SPOT.z + 0.6 },
 } as const
 
 /* ------------------------- walkable space -------------------------------- */
@@ -277,7 +277,7 @@ function inRotunda(x: number, z: number): boolean {
 }
 
 function inGallery(x: number, z: number): boolean {
-  if (Math.hypot(x - ARIA_SPOT.x, z - ARIA_SPOT.z) < 1.15) return false
+  if (Math.hypot(x - LUMEN_SPOT.x, z - LUMEN_SPOT.z) < 1.15) return false
   return (
     Math.abs(x) <= GALLERY.width / 2 - 1.2 &&
     z >= GALLERY.startZ - 3 &&

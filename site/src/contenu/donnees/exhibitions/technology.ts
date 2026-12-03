@@ -29,7 +29,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
       'Une start-up peut déployer un service mondial sans posséder de matériel. Le cloud est l’infrastructure qui a rendu possibles le big data, puis l’entraînement des grands modèles d’IA.',
     limites: 'Dépendance à quelques fournisseurs, souveraineté des données, consommation d’électricité et d’eau des centres de données.',
     perspectives: 'Répartition des calculs entre le cloud et la « périphérie », au plus près des capteurs (voir T-09).',
-    aria: 'Tout ce que vous verrez dans cette salle repose sur une idée simple de 2006 : ne plus posséder ses ordinateurs, mais les louer à distance.',
+    lumen: 'Tout ce que vous verrez dans cette salle repose sur une idée simple de 2006 : ne plus posséder ses ordinateurs, mais les louer à distance.',
     sources: [src('AWS, annonces de lancement de S3 (mars 2006) et d’EC2 (août 2006)')],
   }),
   r.h('2006-2016', {
@@ -48,7 +48,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     impact:
       'C’est la base matérielle de la géolocalisation grand public, de la santé connectée et de la science participative. Le cockpit de l’explorateur de 2018 (T-07) et l’application des surfeurs de 2020 (salle III) sont pensés pour ce format.',
     limites: 'Fracture numérique, dépendance, extraction des métaux, durée de vie courte des appareils.',
-    aria: 'Ce petit objet contient un GPS, une boussole, des accéléromètres… C’est un laboratoire de poche que deux défis de la Nuit de l’Info ont mis au service de l’humain.',
+    lumen: 'Ce petit objet contient un GPS, une boussole, des accéléromètres… C’est un laboratoire de poche que deux défis de la Nuit de l’Info ont mis au service de l’humain.',
     sources: [src('Apple, communiqué du 9 janvier 2007'), src('Open Handset Alliance / Google, 2008')],
   }),
   r.h('2006-2016', {
@@ -90,7 +90,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
       apres: '2016 : un réseau apprend seul à partir d’un million d’images étiquetées.',
     },
     scene: 'Le Réseau de neurones central s’illumine couche par couche ; une image traverse le réseau et ses caractéristiques apparaissent en motifs lumineux.',
-    aria: 'En 2012, un réseau de neurones a soudain divisé les erreurs de ses concurrents. Approchez-vous : chaque couche que vous voyez apprend à reconnaître un niveau de détail différent.',
+    lumen: 'En 2012, un réseau de neurones a soudain divisé les erreurs de ses concurrents. Approchez-vous : chaque couche que vous voyez apprend à reconnaître un niveau de détail différent.',
     sources: [
       src('Krizhevsky, Sutskever, Hinton, « ImageNet Classification with Deep Convolutional Neural Networks », NeurIPS 2012'),
       src('Deng et al., « ImageNet », CVPR 2009'),
@@ -114,7 +114,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     impact:
       'Prototypage rapide, prothèses sur mesure (salle I), pièces de rechange produites sur place, ce qui compte en milieu isolé (salle IV).',
     limites: 'Cadence et solidité des pièces imprimées, certification de la sécurité des cobots.',
-    aria: 'Ici, le robot ne remplace pas l’humain : il travaille à côté de lui. C’est l’idée même des robots du défi de 2018.',
+    lumen: 'Ici, le robot ne remplace pas l’humain : il travaille à côté de lui. C’est l’idée même des robots du défi de 2018.',
     sources: [src('Norme ISO/TS 15066 (2016) sur la sécurité des robots collaboratifs'), src('Projet RepRap (Université de Bath)')],
   }),
 
@@ -149,12 +149,12 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
       'Désinformation, droits d’auteur sur les données d’entraînement, vie privée, biais, dépendance. Le règlement européen sur l’IA (AI Act), entré en vigueur le 1er août 2024, encadre les usages selon leur niveau de risque.',
     evolution: 'Modèles multimodaux (texte, image, son), puis agents capables d’enchaîner des actions avec des outils (T-12).',
     perspectives: 'Fiabilité vérifiable, modèles plus petits embarqués sur l’appareil, contrôle humain renforcé.',
-    lecture: 'ARIA elle-même représente ce type d’assistant.',
+    lecture: 'Lumen lui-même représente ce type d’assistant.',
     avantApres: {
       avant: '2016 : un assistant vocal comprend des commandes fixes (« règle une alarme »).',
       apres: '2026 : un modèle de langage rédige, explique et adapte sa réponse à la question.',
     },
-    aria: 'Je dois beaucoup à cette découverte de 2017 : l’attention. Regardez comment chaque mot d’une phrase « regarde » les autres pour en saisir le sens.',
+    lumen: 'Je dois beaucoup à cette découverte de 2017 : l’attention. Regardez comment chaque mot d’une phrase « regarde » les autres pour en saisir le sens.',
     sources: [
       src('Vaswani et al., « Attention Is All You Need », NeurIPS 2017', 'https://arxiv.org/abs/1706.03762'),
       src('OpenAI, annonce du 30 novembre 2022'),
@@ -176,7 +176,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     impact: 'On peut anticiper une panne, tester un scénario ou guider un robot sans risque pour le système réel.',
     limites: 'Qualité et coût des capteurs, cybersécurité, fidélité limitée des modèles.',
     lecture: 'Le « tableau de bord » du camp de l’explorateur de la Nuit de l’Info 2018 est un jumeau numérique simplifié de son environnement.',
-    aria: 'Un jumeau numérique, c’est un double virtuel qui vit au rythme de son modèle réel. Le camp de l’explorateur de 2018 en avait déjà besoin.',
+    lumen: 'Un jumeau numérique, c’est un double virtuel qui vit au rythme de son modèle réel. Le camp de l’explorateur de 2018 en avait déjà besoin.',
     sources: [
       src('NASA, rapports sur les jumeaux numériques des véhicules spatiaux (années 2010)'),
       src('ISO 23247 (2021), cadre de jumeau numérique pour la fabrication'),
@@ -228,7 +228,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     },
     scene:
       'Reconstitution conceptuelle du scénario, pas d’un projet d’équipe : un hologramme du cockpit flotte au-dessus de six modules, QrX16 le suit et CH2019 veille sur le camp.',
-    aria: 'Imaginez un explorateur seul pendant 121 jours dans le désert du Namib, avec un robot 4x4 qui le suit et un petit robot qui détecte les serpents autour du camp. Le sujet de 2018 demandait de lui construire un cockpit numérique : santé, météo, position, énergie, alertes. Chaque information affichée peut éviter un danger.',
+    lumen: 'Imaginez un explorateur seul pendant 121 jours dans le désert du Namib, avec un robot 4x4 qui le suit et un petit robot qui détecte les serpents autour du camp. Le sujet de 2018 demandait de lui construire un cockpit numérique : santé, météo, position, énergie, alertes. Chaque information affichée peut éviter un danger.',
     lecture: 'Les mises en perspective (évolution depuis 2018, applications aux astronautes) sont des lectures du musée, signalées comme telles.',
     sources: [NI.sujet2018, NI.edition2018],
   }),
@@ -249,7 +249,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
       'Robots d’inspection industrielle, rovers martiens (Perseverance navigue en partie de façon autonome, salle IV), robots agricoles.',
     impact: 'Les robots passent de la simple exécution de consignes à des décisions locales, sous supervision humaine.',
     limites: 'Terrains imprévus, énergie, sûreté de fonctionnement, responsabilité en cas d’accident.',
-    aria: 'Suivre un humain dans le sable, revenir seul au camp : ce que le défi de 2018 confiait à QrX16 est exactement ce que la robotique autonome cherche à fiabiliser.',
+    lumen: 'Suivre un humain dans le sable, revenir seul au camp : ce que le défi de 2018 confiait à QrX16 est exactement ce que la robotique autonome cherche à fiabiliser.',
     sources: [
       src('Durrant-Whyte et Bailey, « Simultaneous Localization and Mapping », IEEE Robotics & Automation Magazine, 2006'),
       src('NASA JPL, navigation autonome AutoNav de Perseverance'),
@@ -270,7 +270,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     limites: 'Puissance et énergie limitées sur l’appareil, mises à jour de sécurité.',
     lecture:
       'En milieu extrême, c’est vital : dans le désert ou en mer, la connexion est rare et coûteuse. Le cockpit de 2018 et les capteurs des surfeurs de 2020 doivent trier localement ce qu’ils transmettent.',
-    aria: 'Quand le réseau disparaît, l’intelligence doit être dans l’objet lui-même. En 2020, ce sont des surfeurs qui ont servi de capteurs.',
+    lumen: 'Quand le réseau disparaît, l’intelligence doit être dans l’objet lui-même. En 2020, ce sont des surfeurs qui ont servi de capteurs.',
     sources: [src('ETSI, Multi-access Edge Computing (spécifications depuis 2014)')],
   }),
   r.h('2016-2026', {
@@ -287,7 +287,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     fonctionnement: 'Chiffrement, authentification forte, mises à jour, segmentation des réseaux, détection d’intrusion.',
     impact: 'La protection des données devient un droit opposable et une obligation de conception.',
     limites: 'Course permanente entre attaquants et défenseurs ; maillons humains (hameçonnage).',
-    aria: 'Une assistance qui peut être piratée devient une menace. La sécurité n’est pas une option.',
+    lumen: 'Une assistance qui peut être piratée devient une menace. La sécurité n’est pas une option.',
     sources: [
       src('National Audit Office (Royaume-Uni), « Investigation: WannaCry cyber attack and the NHS », 2017'),
       src('Règlement (UE) 2016/679 (RGPD)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'),
@@ -309,7 +309,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     impact: 'Une étape vers des machines fiables, sans application pratique à grande échelle démontrée à ce jour.',
     limites:
       'Les qubits sont très fragiles (décohérence) et demandent un refroidissement proche du zéro absolu ; aucune application pratique à grande échelle n’est démontrée.',
-    aria: 'Prudence : l’informatique quantique progresse, mais elle n’a pas encore changé votre quotidien. Elle reste un pari de la recherche.',
+    lumen: 'Prudence : l’informatique quantique progresse, mais elle n’a pas encore changé votre quotidien. Elle reste un pari de la recherche.',
     sources: [src('Arute et al., Nature 574, 2019'), src('Google Quantum AI, Nature, 2024, « Quantum error correction below the surface code threshold »')],
   }),
 
@@ -329,7 +329,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     limites:
       'Obstacles : fiabilité sur de longues séquences d’actions, sécurité (actions irréversibles), responsabilité juridique, sobriété énergétique.',
     perspectives: 'Indicateurs à surveiller : taux d’erreur sur des tâches réelles, cadres de certification, part des décisions validées par un humain.',
-    aria: 'Demain, un assistant pourrait non seulement prévenir l’explorateur du danger, mais lui proposer un itinéraire de repli. À condition qu’il sache dire quand il n’est pas sûr.',
+    lumen: 'Demain, un assistant pourrait non seulement prévenir l’explorateur du danger, mais lui proposer un itinéraire de repli. À condition qu’il sache dire quand il n’est pas sûr.',
   }),
   r.f('2026-2036', {
     code: 'T-13',
@@ -343,7 +343,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     applications: 'Prothèses intelligentes (salle I), robots d’aide à domicile, capteurs environnementaux autonomes (salle III).',
     impact: 'Moins de données envoyées, plus de confidentialité, des réactions plus rapides.',
     limites: 'Obstacles : énergie, coût, acceptabilité sociale, maintenance.',
-    aria: 'L’intelligence qui tient dans une puce de quelques milliwatts : c’est la condition pour assister là où le réseau n’arrive pas.',
+    lumen: 'L’intelligence qui tient dans une puce de quelques milliwatts : c’est la condition pour assister là où le réseau n’arrive pas.',
   }),
   r.f('2026-2036', {
     code: 'T-14',
@@ -358,7 +358,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     applications: 'Accessibilité, aide aux opérateurs sur le terrain, consignes en réalité augmentée pour la maintenance.',
     impact: 'Une technologie utilisable par davantage de personnes, dans davantage de situations.',
     limites: 'Obstacles : invasivité des interfaces neuronales, sécurité des données neuronales, coût.',
-    aria: 'Une bonne interface, c’est celle qu’on oublie. Mais une interface qui lit le cerveau doit être la mieux protégée de toutes.',
+    lumen: 'Une bonne interface, c’est celle qu’on oublie. Mais une interface qui lit le cerveau doit être la mieux protégée de toutes.',
   }),
   r.f('2026-2036', {
     code: 'T-18',
@@ -374,7 +374,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     impact: 'Une IA dont l’empreinte devient un critère de conception, au même titre que la précision.',
     limites: 'Obstacles : effet rebond (plus d’usages compensent les gains), mesures encore peu standardisées.',
     perspectives: 'Indicateurs à surveiller : énergie par requête publiée, part des calculs alimentés par des énergies bas carbone.',
-    aria: 'Une réponse brillante qui coûte trop d’énergie n’est pas une bonne réponse. L’IA de demain devra aussi être sobre.',
+    lumen: 'Une réponse brillante qui coûte trop d’énergie n’est pas une bonne réponse. L’IA de demain devra aussi être sobre.',
     sources: [src('Agence internationale de l’énergie, « Energy and AI », 2025', 'https://www.iea.org')],
   }),
 
@@ -391,7 +391,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
       'Vision : des équipes mixtes où les explorateurs, soignants et ingénieurs disposent d’un « copilote » qui connaît leurs limites physiologiques.',
     impact: 'Des décisions mieux informées, avec une responsabilité humaine clairement identifiée.',
     limites: 'Ce qui doit être vrai : IA explicables, données protégées, compétences humaines entretenues pour éviter la dépendance.',
-    aria: 'En 2046, la bonne question n’est plus « que sait faire la machine ? », mais « comment décidons-nous ensemble ? »',
+    lumen: 'En 2046, la bonne question n’est plus « que sait faire la machine ? », mais « comment décidons-nous ensemble ? »',
   }),
   r.f('2036-2046', {
     code: 'T-16',
@@ -404,7 +404,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     contexte: 'Vision : des réseaux d’énergie simulés en continu (salle VI) ; des bâtiments qui adaptent lumière, ventilation et chaleur à leurs occupants.',
     impact: 'Des infrastructures qui anticipent plutôt que de réagir.',
     limites: 'Obstacles : coût des capteurs, vie privée, consommation énergétique du numérique lui-même.',
-    aria: 'Simuler une ville entière avant de la modifier : c’est le jumeau numérique de 2018 devenu urbain.',
+    lumen: 'Simuler une ville entière avant de la modifier : c’est le jumeau numérique de 2018 devenu urbain.',
   }),
   r.f('2036-2046', {
     code: 'T-17',
@@ -418,7 +418,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
       'Vision : les héritiers de QrX16 accompagnent secouristes, explorateurs polaires et astronautes ; ceux de CH2019 veillent sur les camps, les fermes et les habitats lunaires.',
     impact: 'Moins d’exposition au danger pour les humains, plus d’autonomie pour les personnes fragiles.',
     limites: 'Obstacles : autonomie énergétique, robustesse, cadre juridique, maintien de la décision humaine.',
-    aria: 'Les robots imaginés en 2018 pour une nuit de code ont peut-être des descendants bien réels. C’est en tout cas l’un des futurs possibles.',
+    lumen: 'Les robots imaginés en 2018 pour une nuit de code ont peut-être des descendants bien réels. C’est en tout cas l’un des futurs possibles.',
   }),
   r.f('2036-2046', {
     code: 'T-19',
@@ -431,7 +431,7 @@ export const TECHNOLOGY_EXHIBITIONS: Exhibition[] = [
     contexte: 'Vision : des modèles et jeux de données ouverts, documentés et audités, maintenus par des consortiums publics et académiques.',
     impact: 'Des étudiants, des associations et des collectivités capables d’innover comme pendant une Nuit de l’Info, mais à grande échelle.',
     limites: 'Ce qui doit être vrai : financement durable, gouvernance claire, sécurité des modèles ouverts.',
-    aria: 'Les grandes innovations de ce musée ont souvent commencé par du partage : un code ouvert, une donnée publique, une nuit de travail en équipe.',
+    lumen: 'Les grandes innovations de ce musée ont souvent commencé par du partage : un code ouvert, une donnée publique, une nuit de travail en équipe.',
   }),
 ]
 

@@ -145,7 +145,7 @@ export function WelcomeScreen() {
           </li>
           <li className="flex items-center gap-4">
             <span className="h-px w-8 bg-[#8a6cff]" aria-hidden="true" />
-            Six ailes · Guidées par ARIA
+            Six ailes · Guidées par Lumen
           </li>
           <li className="flex items-center gap-4">
             <span className="h-px w-8 bg-[#9fdcff]" aria-hidden="true" />

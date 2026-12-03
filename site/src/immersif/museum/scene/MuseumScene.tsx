@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react'
-import { AriaPresence } from '../aria/AriaPresence'
+import { LumenPresence } from '../lumen/LumenPresence'
 import { Gallery } from '../architecture/Gallery'
 import { Portals } from '../architecture/Portals'
 import { Rotunda } from '../architecture/Rotunda'
@@ -85,7 +85,7 @@ export const MuseumScene = memo(function MuseumScene({
       {WING_ORDER.slice(0, wingsBuilt).map((roomId) => (
         <RoomWing key={roomId} roomId={roomId} fontsReady={fontsReady} reducedMotion={reducedMotion} />
       ))}
-      <AriaPresence fontsReady={fontsReady} reducedMotion={reducedMotion} />
+      <LumenPresence fontsReady={fontsReady} reducedMotion={reducedMotion} />
 
       <LightShaft reducedMotion={reducedMotion} strength={quality.postprocessing ? 0.06 : 0.08} />
       <DustMotes count={quality.dustCount} reducedMotion={reducedMotion} />

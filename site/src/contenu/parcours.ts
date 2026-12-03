@@ -1,5 +1,5 @@
 // Le parcours de la visite guidée (/visite).
-// La visite guidée du musée 3D (ARIA) s'arrête devant les 6 ailes, pas devant
+// La visite guidée du musée 3D (Lumen) s'arrête devant les 6 ailes, pas devant
 // des fiches : on ne peut donc pas la reprendre telle quelle. On prend ici,
 // dans chaque aile, une fiche « histoire vérifiée » et une fiche « projection
 // ou scénario », soit 12 étapes, puis on les range de 2006 à 2046.

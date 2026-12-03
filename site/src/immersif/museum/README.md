@@ -1,6 +1,6 @@
 # `src/museum` — the 2046 museum building
 
-Everything after the time-travel sequence happens inside **one persistent, full-screen 3D building** (`MuseumExperience`). There are no separate pages: ARIA, the lobby, the six wings and the passport all live here.
+Everything after the time-travel sequence happens inside **one persistent, full-screen 3D building** (`MuseumExperience`). There are no separate pages: Lumen (the museum's night watchman and guide), the lobby, the six wings and the passport all live here.
 
 ## Layout (metres, see `config/layout.ts`)
 
@@ -29,8 +29,8 @@ Everything after the time-travel sequence happens inside **one persistent, full-
 | `navigation/` | `VisitorController` (in-canvas camera, inertia, collision, idle drift, glide) and `useVisitorInput` (DOM input) |
 | `scene/` | Lighting plan, post-processing (three's own EffectComposer), performance governor |
 | `state/` | Quality tiers, navigation/wayfinding, camera **director** (cinematic shots), interaction (presence/prompt/focus), journey |
-| `hud/` | Wayfinding HUD, ARIA's subtitles, interaction prompt, exhibit label panel, touch joystick |
-| `aria/` | ARIA's presence (light column + orbits), choice gates, script and guided-tour stops |
+| `hud/` | Wayfinding HUD, Lumen's speech bubble (`LumenCaption`), interaction prompt, exhibit label panel, touch joystick |
+| `lumen/` | Lumen in 3D (`LumenRobot`: lantern, eye-lens, antenna, fins, beam), choice gates, script and guided-tour stops |
 | `journey/` | `JourneyConductor`: intro → choice → guided/free, entering wings, exhibit focus, Cell orbit, stage sync |
 | `audio/` | Synthesised ambience (room tone, Wing I heartbeat) and optional speech-synthesis voice |
 | `rooms/medicine/` | Wing I — The Theatre of the Living Body (see below) |
@@ -62,4 +62,4 @@ Everything after the time-travel sequence happens inside **one persistent, full-
 
 - `?quality=high|medium|low` forces a tier and disables automatic degrading
 - `?pose=x,z,yawDeg,pitchDeg` skips the arrival and starts at a viewpoint, e.g. `?pose=8,14,30,6`
-- `?journey=free` skips ARIA's introduction (and the first-entry reveal), e.g. inside Wing I: `?journey=free&pose=35.57,28.37,-128.6,8`
+- `?journey=free` skips Lumen's introduction (and the first-entry reveal), e.g. inside Wing I: `?journey=free&pose=35.57,28.37,-128.6,8`

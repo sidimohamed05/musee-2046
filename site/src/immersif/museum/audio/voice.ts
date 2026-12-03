@@ -1,16 +1,16 @@
-import { ariaSignal } from '../state/journey'
+import { lumenSignal } from '../state/journey'
 
 /**
- * Voix d'ARIA (synthèse vocale du navigateur), en français uniquement.
+ * Voix de Lumen (synthèse vocale du navigateur), en français uniquement.
  *
  *  - Choisit en priorité une voix fr-FR naturelle ou neuronale, sinon toute
  *    voix fr-* ; ne retombe JAMAIS sur une voix anglaise. Sans voix française,
- *    ARIA reste en sous-titres (voir `voice.hasFrench()`).
+ *    Lumen reste en sous-titres (voir `voice.hasFrench()`).
  *  - Une seule lecture à la fois : la lecture en cours est annulée avant d'en
  *    lancer une nouvelle.
  *  - La réplique est découpée par phrases, ce qui évite les coupures de
  *    certains moteurs sur les textes longs.
- * Quand la voix est coupée, la lumière d'ARIA « parle » quand même grâce à une
+ * Quand la voix est coupée, la lumière de Lumen « parle » quand même grâce à une
  * enveloppe simulée, pour que sa présence reste vivante.
  */
 
@@ -47,17 +47,17 @@ function stopSimulation() {
   simulateRaf = null
 }
 
-/** Anime la lumière d'ARIA pendant la durée d'une réplique, sans audio. */
+/** Anime la lumière de Lumen pendant la durée d'une réplique, sans audio. */
 function simulate(seconds: number) {
   stopSimulation()
   const start = performance.now()
   const tick = () => {
     const t = (performance.now() - start) / 1000
     if (t > seconds) {
-      ariaSignal.speaking = 0
+      lumenSignal.speaking = 0
       return
     }
-    ariaSignal.speaking = 0.45 + 0.35 * Math.abs(Math.sin(t * 9.0) * Math.sin(t * 2.3 + 1))
+    lumenSignal.speaking = 0.45 + 0.35 * Math.abs(Math.sin(t * 9.0) * Math.sin(t * 2.3 + 1))
     simulateRaf = window.requestAnimationFrame(tick)
   }
   tick()
@@ -105,18 +105,18 @@ export const voice = {
       u.rate = 0.97
       u.pitch = 1
       u.onstart = () => {
-        if (my === token) ariaSignal.speaking = 0.6
+        if (my === token) lumenSignal.speaking = 0.6
       }
       u.onboundary = () => {
         if (my !== token) return
-        ariaSignal.speaking = 1
+        lumenSignal.speaking = 1
         if (simulateTimer !== null) window.clearTimeout(simulateTimer)
         simulateTimer = window.setTimeout(() => {
-          ariaSignal.speaking = 0.5
+          lumenSignal.speaking = 0.5
         }, 120)
       }
       u.onend = () => {
-        if (my === token && i === parts.length - 1) ariaSignal.speaking = 0
+        if (my === token && i === parts.length - 1) lumenSignal.speaking = 0
       }
       synth.speak(u)
     })
@@ -124,7 +124,7 @@ export const voice = {
   stop() {
     token++
     stopSimulation()
-    ariaSignal.speaking = 0
+    lumenSignal.speaking = 0
     if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
   },
 }

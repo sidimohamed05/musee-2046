@@ -9,7 +9,7 @@ import { useVisitorInput } from './navigation/useVisitorInput'
 import { MuseumScene } from './scene/MuseumScene'
 import { director } from './state/director'
 import { interaction } from './state/interaction'
-import { ariaSignal, journey } from './state/journey'
+import { lumenSignal, journey } from './state/journey'
 import { resetNavInput, wayfinding } from './state/navigation'
 import { useQuality } from './state/quality'
 
@@ -54,7 +54,7 @@ export function MuseumExperience({ active = true }: { active?: boolean }) {
     director.state.saved = null
     interaction.setFocus(null)
     interaction.setPrompt(null)
-    ariaSignal.visible = 0
+    lumenSignal.visible = 0
     return true
   })
 

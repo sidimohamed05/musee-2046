@@ -11,12 +11,12 @@ import {
   VOICE_OFF_LINE,
   VOICE_ON_LINE,
   buildTour,
-  resetAriaMemory,
+  resetLumenMemory,
   exhibitIntro,
   hallThreshold,
   readingTime,
   wingWelcome,
-} from '../aria/script'
+} from '../lumen/script'
 import { ambience } from '../audio/ambience'
 import { voice } from '../audio/voice'
 import { NAVE, WING_ORDER, isWingOpen, wingToWorld, worldToWing, yawToward } from '../config/layout'
@@ -25,14 +25,14 @@ import { WING_IDENTITY } from '../config/wings'
 import { CENTRE_HEIGHT, beforeAfterWorld, centreWorld, findSlot, slotFocusPose } from '../rooms/slots'
 import { director } from '../state/director'
 import { interaction, presence, type Target } from '../state/interaction'
-import { ariaSignal, journey, useJourney } from '../state/journey'
+import { lumenSignal, journey, useJourney } from '../state/journey'
 import { skipIntro, stepBack } from './actions'
 import { navInput, useZone } from '../state/navigation'
 
 const roomById = Object.fromEntries(THEMATIC_ROOMS.map((r) => [r.id, r]))
 
 /**
- * Runs the visitor's journey: ARIA's introduction and the choice between a
+ * Runs the visitor's journey: Lumen's introduction and the choice between a
  * guided journey and free exploration, the guided tour, entering wings,
  * framing exhibits, the Cell's orbit, and keeping the museum context (stage,
  * visited rooms, viewed exhibits) in step with where the visitor stands.
@@ -50,9 +50,9 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
   const viewed = () => museumRef.current.passport.viewedExhibits
 
   // A fresh memory for every visit (liaisons, mention of the INSAF)
-  useEffect(() => resetAriaMemory(), [])
+  useEffect(() => resetLumenMemory(), [])
 
-  // Voice toggle: ARIA acknowledges it (and says so when no French voice exists)
+  // Voice toggle: Lumen acknowledges it (and says so when no French voice exists)
   const firstVoice = useRef(true)
   useEffect(() => {
     if (firstVoice.current) {
@@ -68,15 +68,15 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
   useEffect(() => {
     if (!arrived) return
     if (journey.get().phase !== 'arriving') return
-    // Development aid: ?journey=free skips ARIA's introduction
+    // Development aid: ?journey=free skips Lumen's introduction
     if (new URLSearchParams(window.location.search).get('journey') === 'free') {
       revealed.current = true
-      ariaSignal.visible = 1
+      lumenSignal.visible = 1
       journey.set({ phase: 'free' })
       return
     }
     navInput.walkLocked = true
-    ariaSignal.visible = 1
+    lumenSignal.visible = 1
     journey.set({ phase: 'intro' })
   }, [arrived])
 
@@ -104,7 +104,7 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
   /* --------------------------- voice ------------------------------------ */
   useEffect(() => {
     if (!caption) return
-    if (caption.speaker === 'ARIA') voice.speak(caption.text, voiceOn, readingTime(caption.text))
+    if (caption.speaker === 'lumen') voice.speak(caption.text, voiceOn, readingTime(caption.text))
     // Captions in free exploration fade on their own
     if (journey.get().phase === 'free') {
       const t = window.setTimeout(() => {
@@ -125,7 +125,7 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
     ambience.setRoom(zone.kind === 'room' && zone.roomId === 'medicine' ? 'medicine' : 'hall')
     if (zone.kind === 'room' && !welcomed.current.has(zone.roomId) && journey.get().phase !== 'guided') {
       welcomed.current.add(zone.roomId)
-      // ARIA stays silent while a placard is being read
+      // Lumen stays silent while a placard is being read
       if (!interaction.getFocus()) journey.say(wingWelcome(zone.roomId, viewed()))
     }
   }, [zone])
@@ -257,7 +257,7 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
         }
         return
       }
-      case 'aria': {
+      case 'lumen': {
         if (journey.get().phase === 'free') journey.set({ phase: 'choice' })
         return
       }

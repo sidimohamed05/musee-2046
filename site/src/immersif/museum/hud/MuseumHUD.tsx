@@ -5,7 +5,7 @@ import { WING_IDENTITY } from '../config/wings'
 import { useHasMoved, useZone } from '../state/navigation'
 import { useFocus } from '../state/interaction'
 import { journey, useJourney } from '../state/journey'
-import { AriaCaption } from './AriaCaption'
+import { LumenCaption } from './LumenCaption'
 import { ExhibitPlacard } from './ExhibitPlacard'
 import { InteractionPrompt } from './InteractionPrompt'
 import { TouchJoystick } from './TouchJoystick'
@@ -162,7 +162,7 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
           type="button"
           onClick={() => journey.set({ voice: !voice })}
           aria-pressed={voice}
-          title="Voix d’ARIA (sous-titres toujours affichés)"
+          title="Voix de Lumen (sous-titres toujours affichés)"
           className="museum-link flex items-center gap-2 font-museum-ui text-[0.66rem] tracking-[0.28em] uppercase"
         >
           <VoiceIcon on={voice} />
@@ -256,7 +256,7 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
       )}
 
       <InteractionPrompt isTouch={isTouch} />
-      <AriaCaption isTouch={isTouch} />
+      <LumenCaption isTouch={isTouch} />
       <ExhibitPlacard />
 
       {isTouch && arrived && !panel && <TouchJoystick />}

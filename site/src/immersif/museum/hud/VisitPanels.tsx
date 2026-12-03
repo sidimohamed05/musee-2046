@@ -8,7 +8,7 @@ import { WING_IDENTITY } from '../config/wings'
 import { transitTo, type TransitDestination } from '../journey/actions'
 import { ALL_SLOTS } from '../rooms/slots'
 import { journey } from '../state/journey'
-import { farewellLines } from '../aria/script'
+import { farewellLines } from '../lumen/script'
 
 const roomById = Object.fromEntries(THEMATIC_ROOMS.map((r) => [r.id, r]))
 
@@ -180,8 +180,8 @@ export function TransitPanel({ onClose, reducedMotion, onVeil }: { onClose: () =
         <button type="button" onClick={() => go('rotunda')} className="museum-link font-museum-ui text-[0.66rem] tracking-[0.26em] uppercase">
           La Grande Rotonde
         </button>
-        <button type="button" onClick={() => go('aria')} className="museum-link font-museum-ui text-[0.66rem] tracking-[0.26em] uppercase">
-          Retrouver ARIA
+        <button type="button" onClick={() => go('lumen')} className="museum-link font-museum-ui text-[0.66rem] tracking-[0.26em] uppercase">
+          Retrouver Lumen
         </button>
       </div>
     </Panel>
@@ -278,7 +278,7 @@ export function FinalSummary({ onClose, onReturn }: { onClose: () => void; onRet
     journey.say(line)
   }, [line])
   return (
-    <Panel title="Votre voyage en 2046" kicker="ARIA · Bilan de la visite" onClose={onClose} wide>
+    <Panel title="Votre voyage en 2046" kicker="Lumen · Bilan de la visite" onClose={onClose} wide>
       {lines.map((l) => (
         <p key={l} className="mt-3 font-museum-serif text-[1.1rem] leading-relaxed text-[#e6edf5] first:mt-0">
           {l}

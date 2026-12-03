@@ -86,3 +86,10 @@
     transform: rotate(6deg);
   }
 }
+
+/* Dans le musée 3D, le bouton « Animations réduites » immobilise aussi le portrait */
+.lumen-immobile .lumen-flotte,
+.lumen-immobile .lumen-paupiere,
+.lumen-immobile .lumen-halo {
+  animation: none !important;
+}

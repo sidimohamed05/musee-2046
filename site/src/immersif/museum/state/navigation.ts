@@ -32,7 +32,7 @@ export interface NavInput {
   lastInputAt: number
   /** True while the arrival cinematic owns the camera. */
   locked: boolean
-  /** Visitor may look around but not walk (e.g. while ARIA introduces the museum). */
+  /** Visitor may look around but not walk (e.g. while Lumen introduces the museum). */
   walkLocked: boolean
 }
 

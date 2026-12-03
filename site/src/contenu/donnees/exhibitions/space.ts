@@ -39,7 +39,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     evolution: 'Stations commerciales en projet ; la NASA prévoit la désorbitation contrôlée de l’ISS vers 2030.',
     perspectives: 'Habitats lunaires (E-14) et vaisseaux interplanétaires.',
     chiffres: ['Mission d’environ un an (340 jours) de Scott Kelly à bord de l’ISS en 2015–2016 (NASA).'],
-    aria: 'Ici, le cobaye le plus précieux est l’astronaute lui-même. Chaque jour en orbite nous apprend ce que l’humain devra affronter plus loin.',
+    lumen: 'Ici, le cobaye le plus précieux est l’astronaute lui-même. Chaque jour en orbite nous apprend ce que l’humain devra affronter plus loin.',
     sources: [
       src('Garrett-Bakelman et al., « The NASA Twins Study », Science 364, 2019'),
       src('NASA, ISS Facts and Figures', 'https://www.nasa.gov/international-space-station/'),
@@ -61,7 +61,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
       'Kepler mesurait la baisse infime de luminosité d’une étoile lorsqu’une planète passe devant elle (méthode des transits). Curiosity analyse roches et atmosphère avec un laboratoire embarqué alimenté par un générateur radio-isotopique.',
     impact: 'On sait désormais que les planètes sont courantes dans la galaxie, et que Mars a abrité de l’eau liquide durable dans le passé.',
     limites: 'Délai de communication Terre-Mars de plusieurs minutes, qui impose une autonomie partielle des robots.',
-    aria: 'Quand un message met plusieurs minutes à arriver, le robot doit savoir se débrouiller. C’est le même problème que celui du robot QrX16 dans le désert.',
+    lumen: 'Quand un message met plusieurs minutes à arriver, le robot doit savoir se débrouiller. C’est le même problème que celui du robot QrX16 dans le désert.',
     sources: [src('NASA, Kepler Mission (bilan)'), src('NASA JPL, Mars Science Laboratory'), src('ESA, Rosetta', 'https://www.esa.int')],
   }),
   r.h('2006-2016', {
@@ -88,7 +88,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     limites: 'Remise en état entre deux vols, charge utile réduite par le carburant de retour.',
     risques: 'Encombrement des orbites, débris spatiaux, pollution lumineuse gênant l’astronomie.',
     perspectives: 'Un accès plus régulier à l’orbite et à la Lune (E-11).',
-    aria: 'Ce premier étage est revenu se poser debout. Ce geste a changé l’économie de l’espace.',
+    lumen: 'Ce premier étage est revenu se poser debout. Ce geste a changé l’économie de l’espace.',
     sources: [src('SpaceX, communiqué ORBCOMM-2, 21 décembre 2015'), src('NASA, Commercial Crew Program, Demo-2 (30 mai 2020)')],
   }),
   r.h('2006-2016', {
@@ -106,7 +106,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     impact: 'Des données sur le sommeil, la cohésion et la santé des équipages isolés, avant tout vol lointain.',
     limites: 'Un analogue reproduit certaines contraintes, jamais toutes (ni microgravité ni rayonnement cosmique).',
     lecture: 'C’est le point de départ de la fiche Nuit de l’Info 2018 de cette salle (E-07).',
-    aria: 'Avant de partir pour Mars, des équipages sont restés 520 jours enfermés à Moscou. La Terre a ses propres « planètes » d’entraînement.',
+    lumen: 'Avant de partir pour Mars, des équipages sont restés 520 jours enfermés à Moscou. La Terre a ses propres « planètes » d’entraînement.',
     sources: [src('ESA, Mars500'), src('ESA, Concordia'), NI.sujet2018],
   }),
 
@@ -136,7 +136,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     risques: 'Coût et retards du projet, débat sur son nom.',
     evolution: 'Le télescope Nancy Grace Roman (NASA) est en préparation.',
     perspectives: 'Chercher des signes chimiques d’habitabilité.',
-    aria: 'Ce miroir a voyagé plié dans la coiffe d’une fusée Ariane, puis s’est déployé seul dans l’espace. Il regarde une lumière partie il y a plus de 13 milliards d’années.',
+    lumen: 'Ce miroir a voyagé plié dans la coiffe d’une fusée Ariane, puis s’est déployé seul dans l’espace. Il regarde une lumière partie il y a plus de 13 milliards d’années.',
     sources: [
       src('NASA, Webb Mission', 'https://science.nasa.gov/mission/webb/'),
       src('ESA, Webb', 'https://www.esa.int'),
@@ -158,7 +158,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
       'L’expérience MOXIE de Perseverance a produit de l’oxygène à partir du CO₂ de l’atmosphère martienne, environ 122 g au total entre 2021 et 2023 : une démonstration de faisabilité de l’utilisation des ressources locales (ISRU).',
     impact: 'La preuve qu’on peut commencer à « vivre sur place », à l’échelle d’une expérience.',
     limites: 'Quantités minuscules par rapport aux besoins d’un équipage ; le programme de retour des échantillons martiens est incertain.',
-    aria: 'Fabriquer son oxygène sur place plutôt que l’emporter : sur Mars, c’est déjà un peu arrivé, à l’échelle d’une expérience.',
+    lumen: 'Fabriquer son oxygène sur place plutôt que l’emporter : sur Mars, c’est déjà un peu arrivé, à l’échelle d’une expérience.',
     sources: [src('CNSA (Chang’e 4, Chang’e 6)'), src('NASA JPL (Perseverance, Ingenuity, MOXIE)'), src('ISRO (Chandrayaan-3)')],
   }),
   r.h('2016-2026', {
@@ -203,7 +203,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     },
     scene:
       'Une alcôve coupée en deux : à gauche, les dunes ocre du Namib et le robot QrX16 ; à droite, le régolithe gris de la Lune et un rover d’assistance. Une même interface flotte au-dessus des deux scènes.',
-    aria: 'Regardez les deux côtés de cette vitrine : un désert sur Terre, une base sur la Lune. Le défi de 2018 et une future mission lunaire partagent presque tout : un humain isolé, des robots, une énergie limitée, un centre de contrôle lointain. Sur Terre, on peut se tromper et recommencer ; c’est pour cela qu’on s’entraîne d’abord ici.',
+    lumen: 'Regardez les deux côtés de cette vitrine : un désert sur Terre, une base sur la Lune. Le défi de 2018 et une future mission lunaire partagent presque tout : un humain isolé, des robots, une énergie limitée, un centre de contrôle lointain. Sur Terre, on peut se tromper et recommencer ; c’est pour cela qu’on s’entraîne d’abord ici.',
     lecture: 'Le tableau des correspondances et la projection vers 2046 sont des lectures du musée ; le lien avec l’exploration spatiale, lui, figure dans le sujet officiel.',
     sources: [NI.sujet2018, NI.edition2018, src('ESA, Mars500'), src('NASA, « Artemis II Mission Milestones: An Image and Video Recap », 2026')],
   }),
@@ -222,7 +222,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
       'Des milliers de satellites en orbite basse assurent une connexion à faible latence. La navigation par satellite calcule une position à partir du temps de trajet des signaux de plusieurs satellites, dont les horloges atomiques sont synchronisées.',
     impact: 'Connexion des régions isolées, ce que le sujet de 2018 supposait pour joindre le QG ; messageries d’urgence par satellite.',
     limites: 'Débris spatiaux, gêne pour l’astronomie, dépendance stratégique.',
-    aria: 'Pour joindre le QG depuis le désert, il faut des satellites. Il y en a désormais des milliers au-dessus de nos têtes, avec leurs promesses et leurs débris.',
+    lumen: 'Pour joindre le QG depuis le désert, il faut des satellites. Il y en a désormais des milliers au-dessus de nos têtes, avec leurs promesses et leurs débris.',
     sources: [src('Agence de l’UE pour le programme spatial (EUSPA), Galileo'), src('SpaceX, lancement Starlink de mai 2019')],
   }),
   r.h('2016-2026', {
@@ -238,7 +238,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     probleme: 'Valider les systèmes de support vie et les opérations d’équipage en espace lointain avant un atterrissage.',
     impact: 'Première étape habitée du retour vers la surface lunaire.',
     limites: 'Un survol n’est pas un atterrissage ; les étapes suivantes dépendent de nouveaux atterrisseurs.',
-    aria: 'En avril 2026, quatre astronautes sont allés plus loin de la Terre qu’aucun humain avant eux. C’était il y a vingt ans, de mon point de vue.',
+    lumen: 'En avril 2026, quatre astronautes sont allés plus loin de la Terre qu’aucun humain avant eux. C’était il y a vingt ans, de mon point de vue.',
     sources: [src('NASA, « Artemis II Mission Milestones », 2026', 'https://www.nasa.gov/mission/artemis-ii/')],
   }),
   r.h('2016-2026', {
@@ -255,7 +255,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     impact: 'Ces recherches conditionnent toute mission habitée de longue durée.',
     limites: 'La protection contre les rayons cosmiques galactiques reste un problème non résolu.',
     lecture: 'Le module « Santé et vigilance » du cockpit de la Nuit de l’Info 2018 répond à ce même besoin.',
-    aria: 'Surveiller la vigilance d’un explorateur ou d’un astronaute : c’est le même défi, avec vingt minutes de délai en plus.',
+    lumen: 'Surveiller la vigilance d’un explorateur ou d’un astronaute : c’est le même défi, avec vingt minutes de délai en plus.',
     sources: [src('NASA Human Research Program'), src('Science 364, 2019 (Twins Study)')],
   }),
 
@@ -272,7 +272,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     probleme: 'Poser à nouveau des humains sur la Lune, de façon sûre et répétable.',
     impact: 'Un retour durable préparerait des séjours longs et des bases.',
     limites: 'Obstacles : maturité des atterrisseurs, ravitaillement en orbite, combinaisons, budget. Le calendrier reste soumis aux aléas techniques.',
-    aria: 'Les calendriers spatiaux changent souvent. Je vous donne les dates annoncées, pas des certitudes.',
+    lumen: 'Les calendriers spatiaux changent souvent. Je vous donne les dates annoncées, pas des certitudes.',
     sources: [src('NASA, annonce du 27 février 2026 relayée par Spaceflight Now'), src('Aerospace America (AIAA), 2026')],
   }),
   r.f('2026-2036', {
@@ -287,7 +287,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     applications: 'Extraire la glace d’eau des cratères polaires lunaires pour boire, respirer et produire du carburant.',
     impact: 'Une logistique allégée, condition d’une présence durable.',
     limites: 'Obstacles : quantité et accessibilité réelles de la glace, poussière abrasive, énergie disponible pendant la nuit lunaire.',
-    aria: 'Produire et stocker l’énergie sur la Lune pose les mêmes questions qu’un quartier autonome sur Terre. Vous le verrez au Jardin solaire.',
+    lumen: 'Produire et stocker l’énergie sur la Lune pose les mêmes questions qu’un quartier autonome sur Terre. Vous le verrez au Jardin solaire.',
   }),
   r.f('2026-2036', {
     code: 'E-13',
@@ -301,7 +301,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     applications: 'Robots qui préparent un site avant l’arrivée des humains, ramènent un astronaute blessé ou inspectent l’habitat.',
     impact: 'Moins de sorties risquées pour les équipages.',
     limites: 'Obstacles : poussière, froid de la nuit lunaire, autonomie énergétique, fiabilité.',
-    aria: 'Un robot qui ramène l’explorateur au camp : en 2018, c’était QrX16 dans le sable. Demain, ce pourrait être un rover dans le régolithe.',
+    lumen: 'Un robot qui ramène l’explorateur au camp : en 2018, c’était QrX16 dans le sable. Demain, ce pourrait être un rover dans le régolithe.',
   }),
   r.f('2026-2036', {
     code: 'E-17',
@@ -316,7 +316,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     applications: 'Désorbitation systématique en fin de vie, manœuvres d’évitement automatisées, missions de nettoyage.',
     impact: 'Préserver l’accès à l’orbite dont dépendent la navigation, la météo et les télécommunications.',
     limites: 'Obstacles : coût, coordination internationale, absence de règles contraignantes communes.',
-    aria: 'L’orbite basse est une ressource partagée. Si on la pollue, on perd la météo, le GPS et les liaisons des explorateurs.',
+    lumen: 'L’orbite basse est une ressource partagée. Si on la pollue, on perd la météo, le GPS et les liaisons des explorateurs.',
     sources: [src('ESA, Space Environment Report (édition annuelle)', 'https://www.esa.int')],
   }),
 
@@ -333,7 +333,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     probleme: 'Vivre durablement hors de la Terre.',
     impact: 'Un laboratoire permanent et une étape vers Mars.',
     limites: 'Ce qui doit être vrai : maîtrise de l’ISRU, protection contre les rayonnements, chaîne logistique régulière, coopération internationale.',
-    aria: 'Une base lunaire, c’est le camp de l’explorateur du Namib, dans un désert sans air.',
+    lumen: 'Une base lunaire, c’est le camp de l’explorateur du Namib, dans un désert sans air.',
   }),
   r.f('2036-2046', {
     code: 'E-15',
@@ -347,7 +347,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     probleme: 'Rendre l’activité spatiale moins dépendante de chaque lancement depuis la Terre.',
     impact: 'Une économie spatiale plus autonome.',
     limites: 'Obstacles : coût, sûreté nucléaire, gouvernance des ressources spatiales.',
-    aria: 'Un dépôt de carburant en orbite, c’est une station-service pour l’exploration. Encore faut-il décider à qui appartient l’espace.',
+    lumen: 'Un dépôt de carburant en orbite, c’est une station-service pour l’exploration. Encore faut-il décider à qui appartient l’espace.',
   }),
   r.f('2036-2046', {
     code: 'E-16',
@@ -360,7 +360,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     probleme: 'Un voyage de plusieurs mois, sans retour possible rapide, avec des communications différées.',
     impact: 'La première présence humaine sur une autre planète.',
     limites: 'Ce qui doit être vrai : protection contre les rayonnements, autonomie médicale, production locale d’oxygène et de carburant, financement durable.',
-    aria: 'Mars reste l’horizon. Chaque désert, chaque station polaire, chaque nuit de code consacrée à un explorateur isolé rapproche un peu ce rêve.',
+    lumen: 'Mars reste l’horizon. Chaque désert, chaque station polaire, chaque nuit de code consacrée à un explorateur isolé rapproche un peu ce rêve.',
   }),
   r.f('2036-2046', {
     code: 'E-18',
@@ -374,7 +374,7 @@ export const SPACE_EXHIBITIONS: Exhibition[] = [
     probleme: 'Distinguer une signature biologique d’un phénomène purement chimique.',
     impact: 'Une réponse, même partielle, à l’une des plus anciennes questions de l’humanité.',
     limites: 'Ce qui doit être vrai : des instruments capables d’isoler la lumière d’une planète à côté de son étoile ; une grande prudence d’interprétation.',
-    aria: 'Si un jour on détecte une trace de vie ailleurs, souvenez-vous : la prudence comptera plus que l’enthousiasme.',
+    lumen: 'Si un jour on détecte une trace de vie ailleurs, souvenez-vous : la prudence comptera plus que l’enthousiasme.',
   }),
 ]
 
