@@ -4,6 +4,7 @@ import Header from './Header'
 import Footer from './Footer'
 import MascotteProvider from '../mascotte/MascotteProvider'
 import Mascotte from '../mascotte/Mascotte'
+import PoussiereLumiere from '../scene/PoussiereLumiere'
 
 // Mise en page commune à toutes les pages :
 // lien d'évitement, en-tête, contenu de la page, pied de page.
@@ -28,6 +29,9 @@ function Layout() {
     // MascotteProvider : Lumen, la mascotte, est disponible sur toutes les pages
     <MascotteProvider>
       <div className="flex min-h-screen flex-col">
+        {/* Poussière de lumière derrière le contenu (sauf le Hall, qui a son tunnel du temps) */}
+        {pathname !== '/' && <PoussiereLumiere />}
+
         {/* Lien « Aller au contenu » : invisible, il apparaît quand on appuie sur Tab */}
         <a
           href="#contenu"

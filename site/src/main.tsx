@@ -17,6 +17,7 @@ import DetailSalle from './pages/DetailSalle'
 import Visite from './pages/Visite'
 import NonTrouve from './pages/NonTrouve'
 import MuseeProvider from './iot/MuseeProvider'
+import AnimationProvider from './scene/AnimationProvider'
 
 // Liste des pages du site : à chaque adresse (path) correspond une page.
 // Toutes les pages sont affichées à l'intérieur du Layout (en-tête + pied de page).
@@ -40,7 +41,10 @@ createRoot(document.getElementById('root')!).render(
     {/* Le store du musée entoure TOUTES les pages : les 4 salles sont simulées
         en même temps, pendant toute la visite du site. */}
     <MuseeProvider>
-      <RouterProvider router={router} />
+      {/* Choix « animation en pause », partagé par le bouton et les scènes 3D */}
+      <AnimationProvider>
+        <RouterProvider router={router} />
+      </AnimationProvider>
     </MuseeProvider>
   </StrictMode>,
 )

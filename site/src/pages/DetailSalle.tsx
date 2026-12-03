@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { trouverSalle } from '../data/salles'
@@ -6,7 +7,9 @@ import Cartel from '../components/Cartel'
 import { IconeSalle } from '../components/IconesMusee'
 import { numeroSalle } from '../components/musee'
 import NonTrouve from './NonTrouve'
-import Sentinelle from '../iot/Sentinelle'
+
+// La Sentinelle (et Chart.js, assez lourd) n'est téléchargée qu'en ouvrant une salle
+const Sentinelle = lazy(() => import('../iot/Sentinelle'))
 
 // Page /salles/:id : une salle et ses œuvres
 function DetailSalle() {
@@ -56,7 +59,11 @@ function DetailSalle() {
             d'avancer même quand on quitte la page.
             key={salle.id} ne remet à zéro que l'affichage (panneau de détails,
             alerte acquittée) quand on passe d'une salle à une autre. */}
-        <Sentinelle key={salle.id} salle={salle} />
+        <Suspense
+          fallback={<p className="mt-24 border border-or/30 bg-surface p-8 text-ivoire-doux">Chargement de la Sentinelle…</p>}
+        >
+          <Sentinelle key={salle.id} salle={salle} />
+        </Suspense>
       </div>
     </>
   )

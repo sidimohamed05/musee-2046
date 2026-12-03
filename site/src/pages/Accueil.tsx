@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import Apparition from '../components/Apparition'
 import PortesSalles from '../components/PortesSalles'
+import TunnelDuTemps from '../scene/TunnelDuTemps'
 
 // Page d'accueil : le Hall du musée
 function Accueil() {
@@ -10,8 +11,12 @@ function Accueil() {
       {/* React 19 place automatiquement ce <title> dans le <head> */}
       <title>Hall – Musée des réussites de l’Humanité</title>
 
-      {/* Hero plein écran : un grand titre sous un projecteur */}
-      <section className="projecteur flex min-h-[85svh] flex-col items-center justify-center px-5 py-20 text-center">
+      {/* Hero plein écran : un grand titre sous un projecteur, devant le tunnel du temps.
+          voile-titre : dégradé sombre derrière le texte, pour qu'il reste lisible. */}
+      <section className="voile-titre projecteur flex min-h-[85svh] flex-col sm:min-h-svh items-center justify-center px-5 py-20 text-center">
+        {/* Scène 3D décorative (derrière tout le contenu) */}
+        <TunnelDuTemps />
+
         <p className="surtitre text-or">Ouvert la nuit · Entrée libre</p>
 
         <h1 className="mt-8 max-w-4xl text-5xl leading-[1.05] sm:text-7xl lg:text-8xl">
@@ -41,8 +46,9 @@ function Accueil() {
         </Link>
       </section>
 
-      {/* Les 4 galeries */}
-      <section className="conteneur mt-16">
+      {/* Les 4 galeries. fond-apres-hero : un fond qui passe du transparent
+          à la nuit, pour que le tunnel ne gêne jamais la lecture de cette partie. */}
+      <section className="fond-apres-hero conteneur pt-16">
         <Apparition>
           <p className="surtitre text-or">Plan du musée</p>
           <h2 className="mt-3 text-4xl sm:text-5xl">Quatre galeries</h2>

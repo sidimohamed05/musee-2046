@@ -1,5 +1,6 @@
 import { Landmark } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
+import BoutonAnimation from '../scene/BoutonAnimation'
 
 // Liens du menu principal
 const liens = [
@@ -19,28 +20,33 @@ function Header() {
           Musée des réussites
         </Link>
 
-        {/* aria-label distingue ce menu des autres <nav> éventuelles */}
-        <nav aria-label="Menu principal">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {liens.map((lien) => (
-              <li key={lien.vers}>
-                {/* NavLink ajoute tout seul aria-current="page" sur la page active.
-                    "end" évite que "/" soit actif sur toutes les pages.
-                    La page active est soulignée en or (pas seulement une couleur). */}
-                <NavLink
-                  to={lien.vers}
-                  end={lien.vers === '/'}
-                  className={({ isActive }) =>
-                    'surtitre inline-block py-2 underline-offset-8 hover:text-ivoire hover:underline ' +
-                    (isActive ? 'text-or underline decoration-or' : 'text-ivoire-doux')
-                  }
-                >
-                  {lien.texte}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-1">
+          {/* aria-label distingue ce menu des autres <nav> éventuelles */}
+          <nav aria-label="Menu principal">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {liens.map((lien) => (
+                <li key={lien.vers}>
+                  {/* NavLink ajoute tout seul aria-current="page" sur la page active.
+                      "end" évite que "/" soit actif sur toutes les pages.
+                      La page active est soulignée en or (pas seulement une couleur). */}
+                  <NavLink
+                    to={lien.vers}
+                    end={lien.vers === '/'}
+                    className={({ isActive }) =>
+                      'surtitre inline-block py-2 underline-offset-8 hover:text-ivoire hover:underline ' +
+                      (isActive ? 'text-or underline decoration-or' : 'text-ivoire-doux')
+                    }
+                  >
+                    {lien.texte}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Pause / reprise des animations de fond (choix sauvegardé) */}
+          <BoutonAnimation />
+        </div>
       </div>
     </header>
   )

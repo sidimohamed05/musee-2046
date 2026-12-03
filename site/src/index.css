@@ -130,6 +130,20 @@ body::after {
   );
 }
 
+/* Voile sombre derrière les titres posés sur une scène 3D : le texte reste
+   lisible (contraste WCAG AA) même si des particules passent derrière.
+   Il s'ajoute au halo .projecteur (les deux dégradés se superposent). */
+.voile-titre.projecteur {
+  background-image:
+    radial-gradient(ellipse 60% 70% at 50% 0%, rgb(242 234 216 / 0.1), transparent 70%),
+    radial-gradient(ellipse 55% 48% at 50% 50%, rgb(14 12 10 / 0.88), rgb(14 12 10 / 0.6) 60%, transparent 90%);
+}
+
+/* Sous le hero : on recouvre doucement la scène 3D (dégradé vers la nuit) */
+.fond-apres-hero {
+  background-image: linear-gradient(to bottom, transparent, var(--color-nuit) 4rem);
+}
+
 /* Trait lumineux entre « 2006 » et « 2046 » : de l'or (passé) vers l'électrique (futur) */
 .trait-lumineux {
   height: 1px;
