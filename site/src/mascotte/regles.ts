@@ -15,7 +15,7 @@ import * as T from './textes'
 // Les pages du site
 // (« salle » = la page d'une aile, /salles/medecine ; « fiche » = /salles/medecine/crispr…
 //  « immersif » = le musée 3D, /immersif)
-export type Page = 'accueil' | 'salles' | 'salle' | 'fiche' | 'visite' | 'introuvable' | 'immersif'
+export type Page = 'accueil' | 'salles' | 'salle' | 'fiche' | 'visite' | 'apropos' | 'introuvable' | 'immersif'
 
 // Événements signalés par les pages (voir useMascotte().signaler)
 export type Evenement =
@@ -90,6 +90,7 @@ export function pageDepuisChemin(
   if (propre === '/' || propre === '') return { page: 'accueil' }
   if (propre === '/salles') return { page: 'salles' }
   if (propre === '/visite') return { page: 'visite' }
+  if (propre === '/a-propos') return { page: 'apropos' }
 
   const morceaux = propre.split('/') // « /salles/espace » → ['', 'salles', 'espace']
   const aileConnue = morceaux[1] === 'salles' && idsSalles.includes(morceaux[2])

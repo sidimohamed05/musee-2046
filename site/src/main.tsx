@@ -12,6 +12,7 @@ import '@fontsource/ibm-plex-mono/500.css'
 import './index.css'
 import Layout from './components/Layout'
 import Accueil from './pages/Accueil'
+import APropos from './pages/APropos'
 import { DetailFiche, DetailSalle, ListeSalles, Visite } from './pagesDifferees'
 import NonTrouve from './pages/NonTrouve'
 import RouteImmersive from './RouteImmersive'
@@ -37,6 +38,7 @@ const router = createBrowserRouter([
       { path: 'salles/:aile', element: <DetailSalle /> },
       { path: 'salles/:aile/:fiche', element: <DetailFiche /> },
       { path: 'visite', element: <Visite /> },
+      { path: 'a-propos', element: <APropos /> },
       // "*" = toute autre adresse → page 404
       { path: '*', element: <NonTrouve /> },
     ],
@@ -45,7 +47,7 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* Le store du musée entoure TOUTES les pages : les 4 salles sont simulées
+    {/* Le store du musée entoure TOUTES les pages : les 6 ailes sont simulées
         en même temps, pendant toute la visite du site. */}
     <MuseeProvider>
       {/* Choix « animation en pause », partagé par le bouton et les scènes 3D */}

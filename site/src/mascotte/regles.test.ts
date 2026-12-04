@@ -72,6 +72,8 @@ describe('outils', () => {
     expect(pageDepuisChemin('/', ids)).toEqual({ page: 'accueil' })
     expect(pageDepuisChemin('/salles/', ids)).toEqual({ page: 'salles' })
     expect(pageDepuisChemin('/visite', ids)).toEqual({ page: 'visite' })
+    // La page À propos existe : ce n'est pas une adresse inconnue
+    expect(pageDepuisChemin('/a-propos', ids)).toEqual({ page: 'apropos' })
     expect(pageDepuisChemin('/salles/espace', ids)).toEqual({ page: 'salle', idSalle: 'espace' })
     expect(pageDepuisChemin('/salles/espase', ids)).toEqual({ page: 'introuvable', cheminInconnu: '/salles/espase' })
     // Une fiche d'une aile connue
