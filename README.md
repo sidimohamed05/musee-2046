@@ -24,6 +24,13 @@ npm run dev      # http://localhost:5173
 npm run build    # construit le site dans site/dist
 ```
 
+### Déploiement (Vercel)
+
+Sur Vercel, choisir `site/` comme dossier racine du projet. `site/vercel.json` lance
+`npm ci` puis `npm run build`, publie `dist/`, et renvoie toutes les adresses vers
+`index.html` : les routes profondes (`/salles/medecine`, `/immersif`…) marchent donc
+aussi quand on les ouvre directement ou qu'on recharge la page.
+
 Le site a deux entrées, proposées dans le Hall :
 
 - **Visite immersive 3D** (`/immersif`) : WebGL, idéale sur ordinateur, avec le son ;

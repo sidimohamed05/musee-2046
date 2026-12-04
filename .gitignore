@@ -7,3 +7,9 @@ dist/
 # Fichiers de variables d'environnement (secrets)
 .env
 .env.*
+
+# Configuration locale de Vercel (créée par « vercel link »)
+.vercel/
+
+# Profil temporaire de Chromium (captures d'écran de test)
+.chrome-tmp/
