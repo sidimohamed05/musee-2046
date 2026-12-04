@@ -197,6 +197,7 @@ const regleIntrouvable: Regle = (contexte) => {
     return {
       id,
       texte: T.texteSalleIntrouvable(salle.nom),
+      voix: [`introuvable-${salle.id}`],
       gravite: 'attention',
       action: { libelle: T.actionAllerEnSalle(salle.nom), vers: `/salles/${salle.id}` },
     }
@@ -204,6 +205,7 @@ const regleIntrouvable: Regle = (contexte) => {
   return {
     id,
     texte: T.TEXTE_ADRESSE_INCONNUE,
+    voix: ['adresse-inconnue'],
     gravite: 'attention',
     action: { libelle: T.ACTION_TOUTES_LES_SALLES, vers: '/salles' },
   }
@@ -220,8 +222,11 @@ const regleSalleSaturee: Regle = (contexte, _memoire, _reglages, maintenant) => 
 
   // Phrase 1 : le problème, avec les vrais chiffres
   const phrases = [saturee ? T.texteSalleSaturee(salle.nom, salle.visiteurs, salle.tauxRemplissage) : T.texteSalleEnAlerte(salle.nom)]
+  // À l'oral, une version générique, sans chiffres (le texte complet reste affiché)
+  const voix = [saturee ? 'aile-saturee' : 'aile-en-alerte']
   if (contexte.co2EnAlerte) {
     phrases.push(contexte.ventilationActive ? T.TEXTE_CO2_VENTILATION : T.TEXTE_CO2)
+    voix.push(contexte.ventilationActive ? 'co2-ventilation' : 'co2')
   }
 
   // Phrase 2 : la solution (une autre salle)
@@ -234,6 +239,7 @@ const regleSalleSaturee: Regle = (contexte, _memoire, _reglages, maintenant) => 
         ? T.texteSalleCalme(calme.nom, calme.visiteurs, calme.tauxRemplissage)
         : T.texteSalleMoinsChargee(calme.nom, calme.visiteurs, calme.tauxRemplissage),
     )
+    voix.push(calme.niveau === 'normal' ? 'aile-calme' : 'aile-moins-chargee')
     // Dans le musée 3D, le bouton prend la navette jusqu'à cette aile
     const libelle = enTroisD ? T.actionNavette(calme.nom) : T.actionAllerEnSalle(calme.nom)
     action = { libelle, vers: `/salles/${calme.id}` }
@@ -243,9 +249,9 @@ const regleSalleSaturee: Regle = (contexte, _memoire, _reglages, maintenant) => 
   // Lumen répond à chaque fois (nouvel id), même s'il l'a déjà dit, même en silence.
   const simulation = enTroisD ? evenementRecent(contexte, salle.id, maintenant) : undefined
   if (simulation) {
-    return { id: `salle-saturee-${salle.id}-${simulation.a}`, texte: phrases.join(' '), gravite: 'attention', action, reponse: true }
+    return { id: `salle-saturee-${salle.id}-${simulation.a}`, texte: phrases.join(' '), voix, gravite: 'attention', action, reponse: true }
   }
-  return { id: `salle-saturee-${salle.id}`, texte: phrases.join(' '), gravite: 'attention', action }
+  return { id: `salle-saturee-${salle.id}`, texte: phrases.join(' '), voix, gravite: 'attention', action }
 }
 
 // Le dernier « Simuler un dépassement » de cette salle, s'il date de moins d'une minute
@@ -263,7 +269,7 @@ const regleDepassement: Regle = (contexte, _memoire, _reglages, maintenant) => {
       e.type === 'depassement-simule' && e.idSalle === contexte.idSalle && maintenant - e.a <= DUREE_EVENEMENT_MS,
   )
   if (!recent) return null
-  return { id: `depassement-${contexte.idSalle}`, texte: T.TEXTE_DEPASSEMENT, gravite: 'conseil' }
+  return { id: `depassement-${contexte.idSalle}`, texte: T.TEXTE_DEPASSEMENT, voix: ['depassement'], gravite: 'conseil' }
 }
 
 // Situation 5 : dernière étape de la visite guidée
@@ -276,7 +282,7 @@ const regleFinVisite: Regle = (contexte) => {
     calme && calme.niveau === 'normal'
       ? { libelle: T.actionFinVisiteSalle(calme.nom), vers: `/salles/${calme.id}` }
       : { libelle: T.ACTION_RETOUR_HALL, vers: '/' }
-  return { id: 'visite-terminee', texte: T.texteFinVisite(etape.total), gravite: 'info', action }
+  return { id: 'visite-terminee', texte: T.texteFinVisite(etape.total), voix: ['visite-terminee'], gravite: 'info', action }
 }
 
 // Inactivité : vrai si la personne ne bouge plus depuis 60 s, et que Lumen
@@ -291,7 +297,7 @@ function estInactif(contexte: Contexte, memoire: Memoire, maintenant: number): b
 const regleAstuceFleches: Regle = (contexte, memoire, _reglages, maintenant) => {
   if (contexte.page !== 'visite' || !estInactif(contexte, memoire, maintenant)) return null
   if (memoire.dits['astuce-fleches'] !== undefined) return null // déjà dite une fois : c'est assez
-  return { id: 'astuce-fleches', texte: T.TEXTE_ASTUCE_FLECHES, gravite: 'conseil' }
+  return { id: 'astuce-fleches', texte: T.TEXTE_ASTUCE_FLECHES, voix: ['astuce-fleches'], gravite: 'conseil' }
 }
 
 // Situation 4b : inactif dans une salle, en mode Bavarde → une anecdote
@@ -304,7 +310,7 @@ const regleAnecdote: Regle = (contexte, memoire, reglages, maintenant) => {
   for (let i = 0; i < anecdotes.length; i++) {
     const id = `anecdote-${contexte.idSalle}-${i}`
     if (!ditRecemment(memoire, id, maintenant)) {
-      return { id, texte: anecdotes[i], gravite: 'info' }
+      return { id, texte: anecdotes[i], voix: [id], gravite: 'info' }
     }
   }
   return null
@@ -317,7 +323,7 @@ const regleInviteFiche: Regle = (contexte, memoire, _reglages, maintenant) => {
   if (!enExplorationLibre(contexte)) return null
   const fiche = contexte.musee3d.ficheDevant
   if (!fiche || contexte.musee3d.ficheOuverte || !estInactif(contexte, memoire, maintenant)) return null
-  return { id: `invite-fiche-${fiche.id}`, texte: T.texteInviteFiche(fiche.titre), gravite: 'conseil' }
+  return { id: `invite-fiche-${fiche.id}`, texte: T.texteInviteFiche(fiche.titre), voix: ['invite-fiche'], gravite: 'conseil' }
 }
 
 // Situation 3D-d : visiteur perdu (plusieurs chocs contre les murs, ou longtemps
@@ -327,7 +333,7 @@ const reglePerdu: Regle = (contexte, memoire) => {
   if (memoire.dits['perdu'] !== undefined) return null // déjà dit : plus jamais
   const { chocsRecents, secondesSansAile, zone } = contexte.musee3d
   const perdu = chocsRecents >= SEUIL_CHOCS || (zone !== 'aile' && secondesSansAile >= DELAI_PERDU_S)
-  return perdu ? { id: 'perdu', texte: T.TEXTE_PERDU, gravite: 'conseil' } : null
+  return perdu ? { id: 'perdu', texte: T.TEXTE_PERDU, voix: ['perdu'], gravite: 'conseil' } : null
 }
 
 // Situation 3D-e : passeport complet (les 6 ailes visitées), une fois
@@ -337,6 +343,7 @@ const reglePasseportComplet: Regle = (contexte, memoire) => {
   return {
     id: 'passeport-complet',
     texte: T.TEXTE_PASSEPORT_COMPLET,
+    voix: ['passeport-complet'],
     gravite: 'info',
     action: { libelle: T.ACTION_BILAN, vers: '#bilan' },
   }

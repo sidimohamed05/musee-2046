@@ -8,7 +8,7 @@ import { WING_IDENTITY } from '../config/wings'
 import { transitTo, type TransitDestination } from '../journey/actions'
 import { ALL_SLOTS } from '../rooms/slots'
 import { journey } from '../state/journey'
-import { farewellLines } from '../lumen/script'
+import { farewellLines, voixDuBilan } from '../lumen/script'
 
 const roomById = Object.fromEntries(THEMATIC_ROOMS.map((r) => [r.id, r]))
 
@@ -275,8 +275,9 @@ export function FinalSummary({ onClose, onReturn }: { onClose: () => void; onRet
   }, [p, passport.viewedExhibits])
   const line = lines.join(' ')
   useEffect(() => {
-    journey.say(line, 'lumen', { reponse: true })
-  }, [line])
+    // À l'oral, le bilan chiffré est remplacé par une phrase générique (voir voixDuBilan)
+    journey.say(line, 'lumen', { reponse: true, voix: voixDuBilan(p.viewed) })
+  }, [line, p.viewed])
   return (
     <Panel title="Votre voyage en 2046" kicker="Lumen · Bilan de la visite" onClose={onClose} wide>
       {lines.map((l) => (

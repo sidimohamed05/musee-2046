@@ -7,12 +7,13 @@ import { peutParler, type Niveau } from './reglages'
 import { reglagesLumen, useReglagesLumen } from './reglagesPartages'
 import { voix } from './voix'
 import type { Evenement, EvenementDate } from './regles'
-import { ACTION_BIENVENUE, PHRASES_CLIPPY, TEXTE_BIENVENUE } from './textes'
+import { ACTION_BIENVENUE, TEXTE_BIENVENUE, phraseClippy } from './textes'
 
 // Message de la toute première visite
 const BIENVENUE: Message = {
   id: 'bienvenue',
   texte: TEXTE_BIENVENUE,
+  voix: ['bienvenue'],
   gravite: 'info',
   action: { libelle: ACTION_BIENVENUE, vers: '/visite' },
 }
@@ -50,7 +51,7 @@ function MascotteProvider({ children }: { children: ReactNode }) {
   // Voix : chaque nouveau message est lu à voix haute (si « Voix » est activée,
   // voir voix.ts) ; fermer la bulle arrête la lecture.
   useEffect(() => {
-    if (message) voix.lire(message.texte)
+    if (message) voix.lire(message.texte, message.voix)
     else voix.arreter()
   }, [message])
   useEffect(() => () => voix.arreter(), [])
@@ -68,8 +69,7 @@ function MascotteProvider({ children }: { children: ReactNode }) {
     let numero = 0
     const minuterie = setInterval(() => {
       numero = numero + 1
-      const texte = PHRASES_CLIPPY[numero % PHRASES_CLIPPY.length]
-      setMessage({ id: `clippy-${numero}`, texte, gravite: 'conseil' })
+      setMessage({ id: `clippy-${numero}`, ...phraseClippy(numero), gravite: 'conseil' })
     }, INTERVALLE_CLIPPY_MS)
     // Nettoyage : on arrête dès que le mode est coupé (ou en silence)
     return () => clearInterval(minuterie)
@@ -93,15 +93,17 @@ function MascotteProvider({ children }: { children: ReactNode }) {
 
   function basculerVoix() {
     reglagesLumen.modifier({ voix: !reglages.voix })
-    // En coupant la voix, la lecture en cours s'arrête aussitôt
+    // En coupant la voix, la lecture en cours s'arrête aussitôt ;
+    // en l'activant, on prépare la liste des fichiers audio
     if (reglages.voix) voix.arreter()
+    else void voix.preparer()
   }
 
   function changerModeClippy(actif: boolean) {
     reglagesLumen.modifier({ modeClippy: actif })
     // Petite démonstration immédiate (sauf en silence)
     if (actif && !reglages.silence) {
-      setMessage({ id: 'clippy-0', texte: PHRASES_CLIPPY[0], gravite: 'conseil' })
+      setMessage({ id: 'clippy-0', ...phraseClippy(0), gravite: 'conseil' })
     }
   }
 

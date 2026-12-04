@@ -1,0 +1,446 @@
+{
+  "voix": "Piper, voix fr_FR-upmc-medium, locuteur « pierre »",
+  "licence": "CC BY-SA 4.0",
+  "repliques": {
+    "accueil-1": {
+      "fichier": "accueil-1-6fe27e94.mp3",
+      "empreinte": "10ee966fe27e94",
+      "duree": 18.69
+    },
+    "accueil-2": {
+      "fichier": "accueil-2-80f3c27f.mp3",
+      "empreinte": "0ceb6280f3c27f",
+      "duree": 18.4
+    },
+    "accueil-3": {
+      "fichier": "accueil-3-dccaee78.mp3",
+      "empreinte": "0be462dccaee78",
+      "duree": 17.15
+    },
+    "accueil-4": {
+      "fichier": "accueil-4-28777196.mp3",
+      "empreinte": "0ddace28777196",
+      "duree": 26.22
+    },
+    "accueil-5": {
+      "fichier": "accueil-5-1f313d42.mp3",
+      "empreinte": "15285b1f313d42",
+      "duree": 4.51
+    },
+    "adieu": {
+      "fichier": "adieu-f2038c7b.mp3",
+      "empreinte": "0c4b84f2038c7b",
+      "duree": 22.7
+    },
+    "adresse-inconnue": {
+      "fichier": "adresse-inconnue-9bae3346.mp3",
+      "empreinte": "109cb99bae3346",
+      "duree": 5.16
+    },
+    "aile-calme": {
+      "fichier": "aile-calme-58e45342.mp3",
+      "empreinte": "0b4d6358e45342",
+      "duree": 3.78
+    },
+    "aile-en-alerte": {
+      "fichier": "aile-en-alerte-6272a1d9.mp3",
+      "empreinte": "1ac2c86272a1d9",
+      "duree": 1.94
+    },
+    "aile-energy": {
+      "fichier": "aile-energy-6ecd4da7.mp3",
+      "empreinte": "1c05476ecd4da7",
+      "duree": 17.6
+    },
+    "aile-environment": {
+      "fichier": "aile-environment-48faafdb.mp3",
+      "empreinte": "09784248faafdb",
+      "duree": 22.22
+    },
+    "aile-medicine": {
+      "fichier": "aile-medicine-9a93d216.mp3",
+      "empreinte": "0080b99a93d216",
+      "duree": 17.44
+    },
+    "aile-moins-chargee": {
+      "fichier": "aile-moins-chargee-44dbb6f6.mp3",
+      "empreinte": "0774c144dbb6f6",
+      "duree": 6.52
+    },
+    "aile-saturee": {
+      "fichier": "aile-saturee-936e08c7.mp3",
+      "empreinte": "012750936e08c7",
+      "duree": 1.84
+    },
+    "aile-society": {
+      "fichier": "aile-society-4e535586.mp3",
+      "empreinte": "1eb5b64e535586",
+      "duree": 17.08
+    },
+    "aile-space": {
+      "fichier": "aile-space-67c806e8.mp3",
+      "empreinte": "1d04bb67c806e8",
+      "duree": 14.84
+    },
+    "aile-technology": {
+      "fichier": "aile-technology-320130cd.mp3",
+      "empreinte": "109af6320130cd",
+      "duree": 23.6
+    },
+    "anecdote-energie-0": {
+      "fichier": "anecdote-energie-0-1cbc4cb5.mp3",
+      "empreinte": "1868ba1cbc4cb5",
+      "duree": 11.53
+    },
+    "anecdote-energie-1": {
+      "fichier": "anecdote-energie-1-d05c5948.mp3",
+      "empreinte": "168f71d05c5948",
+      "duree": 9.35
+    },
+    "anecdote-energie-2": {
+      "fichier": "anecdote-energie-2-d604ab2d.mp3",
+      "empreinte": "0a0a2ad604ab2d",
+      "duree": 8.56
+    },
+    "anecdote-environnement-0": {
+      "fichier": "anecdote-environnement-0-09f5fab8.mp3",
+      "empreinte": "09f3b309f5fab8",
+      "duree": 7.55
+    },
+    "anecdote-environnement-1": {
+      "fichier": "anecdote-environnement-1-b21cb7b4.mp3",
+      "empreinte": "002611b21cb7b4",
+      "duree": 12.52
+    },
+    "anecdote-environnement-2": {
+      "fichier": "anecdote-environnement-2-de9083f4.mp3",
+      "empreinte": "07ed91de9083f4",
+      "duree": 10.14
+    },
+    "anecdote-espace-0": {
+      "fichier": "anecdote-espace-0-5bf05485.mp3",
+      "empreinte": "0cf0dd5bf05485",
+      "duree": 10.45
+    },
+    "anecdote-espace-1": {
+      "fichier": "anecdote-espace-1-17963471.mp3",
+      "empreinte": "1bb85a17963471",
+      "duree": 9.61
+    },
+    "anecdote-espace-2": {
+      "fichier": "anecdote-espace-2-903de91a.mp3",
+      "empreinte": "01dd5f903de91a",
+      "duree": 9.54
+    },
+    "anecdote-medecine-0": {
+      "fichier": "anecdote-medecine-0-8aa4723d.mp3",
+      "empreinte": "1bb8488aa4723d",
+      "duree": 8.22
+    },
+    "anecdote-medecine-1": {
+      "fichier": "anecdote-medecine-1-fed02747.mp3",
+      "empreinte": "03af12fed02747",
+      "duree": 11.9
+    },
+    "anecdote-medecine-2": {
+      "fichier": "anecdote-medecine-2-094bf9d7.mp3",
+      "empreinte": "031294094bf9d7",
+      "duree": 8.41
+    },
+    "anecdote-societe-0": {
+      "fichier": "anecdote-societe-0-656647f1.mp3",
+      "empreinte": "0790fa656647f1",
+      "duree": 6.79
+    },
+    "anecdote-societe-1": {
+      "fichier": "anecdote-societe-1-ae7562e2.mp3",
+      "empreinte": "0362ddae7562e2",
+      "duree": 9.37
+    },
+    "anecdote-societe-2": {
+      "fichier": "anecdote-societe-2-39c66383.mp3",
+      "empreinte": "19a96239c66383",
+      "duree": 7.5
+    },
+    "anecdote-technologie-0": {
+      "fichier": "anecdote-technologie-0-93626c7e.mp3",
+      "empreinte": "166ac893626c7e",
+      "duree": 7.87
+    },
+    "anecdote-technologie-1": {
+      "fichier": "anecdote-technologie-1-550e62c0.mp3",
+      "empreinte": "0a4e56550e62c0",
+      "duree": 11.76
+    },
+    "anecdote-technologie-2": {
+      "fichier": "anecdote-technologie-2-eb40f4bf.mp3",
+      "empreinte": "14898eeb40f4bf",
+      "duree": 7.72
+    },
+    "astuce-fleches": {
+      "fichier": "astuce-fleches-453e2f42.mp3",
+      "empreinte": "0967ad453e2f42",
+      "duree": 5.1
+    },
+    "bienvenue": {
+      "fichier": "bienvenue-2c3d0ad5.mp3",
+      "empreinte": "0085082c3d0ad5",
+      "duree": 6.88
+    },
+    "bilan": {
+      "fichier": "bilan-fb8fed23.mp3",
+      "empreinte": "18f6fafb8fed23",
+      "duree": 5.93
+    },
+    "bilan-vide": {
+      "fichier": "bilan-vide-106907b3.mp3",
+      "empreinte": "1b9603106907b3",
+      "duree": 6.5
+    },
+    "choix": {
+      "fichier": "choix-355e7387.mp3",
+      "empreinte": "01f4d1355e7387",
+      "duree": 6.72
+    },
+    "clippy-1": {
+      "fichier": "clippy-1-676ca37e.mp3",
+      "empreinte": "12659f676ca37e",
+      "duree": 5.09
+    },
+    "clippy-2": {
+      "fichier": "clippy-2-4e69a89e.mp3",
+      "empreinte": "1cc4cb4e69a89e",
+      "duree": 4.28
+    },
+    "clippy-3": {
+      "fichier": "clippy-3-b4b912de.mp3",
+      "empreinte": "079fc7b4b912de",
+      "duree": 4.15
+    },
+    "clippy-4": {
+      "fichier": "clippy-4-8721bb24.mp3",
+      "empreinte": "0581218721bb24",
+      "duree": 3.91
+    },
+    "clippy-5": {
+      "fichier": "clippy-5-323fdf1e.mp3",
+      "empreinte": "05ae1a323fdf1e",
+      "duree": 4.18
+    },
+    "co2": {
+      "fichier": "co2-8263bc19.mp3",
+      "empreinte": "0f7a4b8263bc19",
+      "duree": 2.28
+    },
+    "co2-ventilation": {
+      "fichier": "co2-ventilation-046d294b.mp3",
+      "empreinte": "167ed9046d294b",
+      "duree": 4.76
+    },
+    "depassement": {
+      "fichier": "depassement-15209da6.mp3",
+      "empreinte": "06eebc15209da6",
+      "duree": 13.83
+    },
+    "guidee": {
+      "fichier": "guidee-75d4b909.mp3",
+      "empreinte": "0c99d075d4b909",
+      "duree": 9.37
+    },
+    "installation-energy": {
+      "fichier": "installation-energy-9a7f5bfc.mp3",
+      "empreinte": "0d94d09a7f5bfc",
+      "duree": 20.56
+    },
+    "installation-environment": {
+      "fichier": "installation-environment-1d519783.mp3",
+      "empreinte": "013a1e1d519783",
+      "duree": 23.31
+    },
+    "installation-medicine": {
+      "fichier": "installation-medicine-991e91b9.mp3",
+      "empreinte": "1e9155991e91b9",
+      "duree": 19.25
+    },
+    "installation-society": {
+      "fichier": "installation-society-7f26a464.mp3",
+      "empreinte": "1efe807f26a464",
+      "duree": 13.51
+    },
+    "installation-space": {
+      "fichier": "installation-space-0b53f0e0.mp3",
+      "empreinte": "0ee5ee0b53f0e0",
+      "duree": 20.49
+    },
+    "installation-technology": {
+      "fichier": "installation-technology-2e98d18d.mp3",
+      "empreinte": "09b21e2e98d18d",
+      "duree": 25.51
+    },
+    "introuvable-energie": {
+      "fichier": "introuvable-energie-794253cc.mp3",
+      "empreinte": "004f76794253cc",
+      "duree": 6.02
+    },
+    "introuvable-environnement": {
+      "fichier": "introuvable-environnement-8d234a1a.mp3",
+      "empreinte": "02be048d234a1a",
+      "duree": 6.24
+    },
+    "introuvable-espace": {
+      "fichier": "introuvable-espace-0f5ec3b7.mp3",
+      "empreinte": "1406200f5ec3b7",
+      "duree": 6.01
+    },
+    "introuvable-medecine": {
+      "fichier": "introuvable-medecine-caba78f8.mp3",
+      "empreinte": "14e340caba78f8",
+      "duree": 6.13
+    },
+    "introuvable-societe": {
+      "fichier": "introuvable-societe-d21661ac.mp3",
+      "empreinte": "036ba3d21661ac",
+      "duree": 6.03
+    },
+    "introuvable-technologie": {
+      "fichier": "introuvable-technologie-a090e29b.mp3",
+      "empreinte": "16f0b9a090e29b",
+      "duree": 6.44
+    },
+    "invite-fiche": {
+      "fichier": "invite-fiche-af35dba7.mp3",
+      "empreinte": "1a2b44af35dba7",
+      "duree": 5.16
+    },
+    "liaison-1": {
+      "fichier": "liaison-1-c30426b9.mp3",
+      "empreinte": "01fa72c30426b9",
+      "duree": 5.38
+    },
+    "liaison-10": {
+      "fichier": "liaison-10-517bd3fc.mp3",
+      "empreinte": "116d8d517bd3fc",
+      "duree": 7.07
+    },
+    "liaison-2": {
+      "fichier": "liaison-2-b57e1c41.mp3",
+      "empreinte": "09837bb57e1c41",
+      "duree": 6.32
+    },
+    "liaison-3": {
+      "fichier": "liaison-3-7c718c37.mp3",
+      "empreinte": "1f76917c718c37",
+      "duree": 5.19
+    },
+    "liaison-4": {
+      "fichier": "liaison-4-67cebeb3.mp3",
+      "empreinte": "07647f67cebeb3",
+      "duree": 6.11
+    },
+    "liaison-5": {
+      "fichier": "liaison-5-e63ae176.mp3",
+      "empreinte": "17948be63ae176",
+      "duree": 7.02
+    },
+    "liaison-6": {
+      "fichier": "liaison-6-039bc3b9.mp3",
+      "empreinte": "0d7c7b039bc3b9",
+      "duree": 4.93
+    },
+    "liaison-7": {
+      "fichier": "liaison-7-03cc8489.mp3",
+      "empreinte": "0ddf0703cc8489",
+      "duree": 4.43
+    },
+    "liaison-8": {
+      "fichier": "liaison-8-7beb75a7.mp3",
+      "empreinte": "145dd97beb75a7",
+      "duree": 6.95
+    },
+    "liaison-9": {
+      "fichier": "liaison-9-674a3184.mp3",
+      "empreinte": "02e51b674a3184",
+      "duree": 5.37
+    },
+    "libre": {
+      "fichier": "libre-5c6fb34a.mp3",
+      "empreinte": "17c01c5c6fb34a",
+      "duree": 13.97
+    },
+    "passeport-complet": {
+      "fichier": "passeport-complet-5ee821cb.mp3",
+      "empreinte": "0aae505ee821cb",
+      "duree": 7.4
+    },
+    "perdu": {
+      "fichier": "perdu-31621d6b.mp3",
+      "empreinte": "05bf5031621d6b",
+      "duree": 10.84
+    },
+    "reprendre-la-main": {
+      "fichier": "reprendre-la-main-b419e9f5.mp3",
+      "empreinte": "0b1f24b419e9f5",
+      "duree": 5.44
+    },
+    "visite-1": {
+      "fichier": "visite-1-c290961e.mp3",
+      "empreinte": "0f4bfcc290961e",
+      "duree": 9.09
+    },
+    "visite-10": {
+      "fichier": "visite-10-80b475fe.mp3",
+      "empreinte": "0ea72180b475fe",
+      "duree": 10.28
+    },
+    "visite-2": {
+      "fichier": "visite-2-64c3a43c.mp3",
+      "empreinte": "1f06a364c3a43c",
+      "duree": 12.19
+    },
+    "visite-3": {
+      "fichier": "visite-3-d3317790.mp3",
+      "empreinte": "0fc581d3317790",
+      "duree": 18.52
+    },
+    "visite-4": {
+      "fichier": "visite-4-cec8fb13.mp3",
+      "empreinte": "1d5e18cec8fb13",
+      "duree": 14.57
+    },
+    "visite-5": {
+      "fichier": "visite-5-73a47502.mp3",
+      "empreinte": "1976c873a47502",
+      "duree": 18.09
+    },
+    "visite-6": {
+      "fichier": "visite-6-6958aa1e.mp3",
+      "empreinte": "18ad866958aa1e",
+      "duree": 17.55
+    },
+    "visite-7": {
+      "fichier": "visite-7-bcd66936.mp3",
+      "empreinte": "086a81bcd66936",
+      "duree": 15.41
+    },
+    "visite-8": {
+      "fichier": "visite-8-91eec870.mp3",
+      "empreinte": "0f615491eec870",
+      "duree": 12.73
+    },
+    "visite-9": {
+      "fichier": "visite-9-6d8e3141.mp3",
+      "empreinte": "08d9536d8e3141",
+      "duree": 16.29
+    },
+    "visite-terminee": {
+      "fichier": "visite-terminee-a38282c8.mp3",
+      "empreinte": "1b3d97a38282c8",
+      "duree": 6.59
+    },
+    "voix-activee": {
+      "fichier": "voix-activee-6ad74a75.mp3",
+      "empreinte": "136df16ad74a75",
+      "duree": 2.7
+    }
+  }
+}

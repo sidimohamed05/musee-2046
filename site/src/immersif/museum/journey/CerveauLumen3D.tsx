@@ -14,7 +14,7 @@ import { SLUGS } from '../../../contenu/ailes'
 import { useMusee } from '../../../iot/MuseeContext'
 import { useReglagesLumen } from '../../../mascotte/reglagesPartages'
 import { choisirMessage, MEMOIRE_VIDE, type Contexte, type Contexte3D, type Memoire } from '../../../mascotte/regles'
-import { PHRASES_CLIPPY } from '../../../mascotte/textes'
+import { phraseClippy } from '../../../mascotte/textes'
 import { ACTIVITES, etatPourLumen } from '../../../mascotte/useCerveauLumen'
 import { useMuseum } from '../../context/useMuseum'
 import { findSlot } from '../rooms/slots'
@@ -122,7 +122,7 @@ export function CerveauLumen3D() {
       const resultat = choisirMessage(contexte, { ...memoire.current, affiche }, reglages, maintenant)
       memoire.current = resultat.memoire
       const m = resultat.message
-      if (m) journey.say(m.texte, 'lumen', { gravite: m.gravite, action: m.action, id: m.id, reponse: m.reponse })
+      if (m) journey.say(m.texte, 'lumen', { gravite: m.gravite, action: m.action, id: m.id, reponse: m.reponse, voix: m.voix })
     }
   })
 
@@ -144,9 +144,9 @@ export function CerveauLumen3D() {
     const minuterie = window.setInterval(() => {
       if (journey.get().phase === 'arriving' || journey.get().phase === 'intro') return
       numero = numero + 1
-      const texte = PHRASES_CLIPPY[numero % PHRASES_CLIPPY.length]
+      const { texte, voix } = phraseClippy(numero)
       // C'est la personne qui a demandé ce mode : ses phrases passent même en Discrète
-      journey.say(texte, 'lumen', { gravite: 'conseil', id: `clippy-${numero}`, reponse: true })
+      journey.say(texte, 'lumen', { gravite: 'conseil', id: `clippy-${numero}`, reponse: true, voix })
     }, INTERVALLE_CLIPPY_MS)
     return () => window.clearInterval(minuterie)
   }, [reglages.modeClippy, reglages.silence])

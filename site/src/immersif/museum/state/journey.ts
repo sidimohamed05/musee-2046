@@ -27,6 +27,8 @@ export interface Caption {
   action?: { libelle: string; vers: string }
   // Identifiant de la réplique, quand elle vient du cerveau de Lumen (regles.ts)
   id?: string
+  // Répliques à lire à voix haute (identifiants du registre src/mascotte/repliques.ts)
+  voix?: string[]
 }
 
 export interface JourneyState {
@@ -65,6 +67,7 @@ type OptionsReplique = {
   // Réponse à une demande du visiteur (il a cliqué, choisi, ouvert une fiche) :
   // Lumen répond même en silence ou en mode Discrète
   reponse?: boolean
+  voix?: string[] // répliques parlées (voir Caption)
 }
 
 export const journey = {
@@ -80,7 +83,9 @@ export const journey = {
     if (text && speaker === 'lumen' && !peutParler(reglagesLumen.lire(), gravite, options.reponse)) return false
     state = {
       ...state,
-      caption: text ? { speaker, text, key: ++captionKey, gravite, action: options.action, id: options.id } : null,
+      caption: text
+        ? { speaker, text, key: ++captionKey, gravite, action: options.action, id: options.id, voix: options.voix }
+        : null,
     }
     lumenSignal.alert = text && speaker === 'lumen' && gravite === 'attention' ? 1 : 0
     emit()

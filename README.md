@@ -40,6 +40,9 @@ On le contrôle entièrement : Réduire, Silence, niveau Discrète / Normale / B
 défaut) et un Mode Clippy, volontairement pénible, en option. Les choix sont gardés dans le navigateur
 et valent pour les deux visites.
 
+Sa **voix** est enregistrée à l'avance avec Piper, une synthèse vocale libre (voir « La voix de Lumen »
+plus bas) : elle sonne pareil sur tous les appareils, et le texte reste toujours affiché.
+
 Tout le détail (situations, règles anti-pénibilité, démo en 2 minutes, limites) :
 **[docs/DEFI-MASCOTTE.md](docs/DEFI-MASCOTTE.md)**.
 
@@ -60,7 +63,9 @@ dépassement ») et, en 3D, sur la plaque « Climat de l'aile ». Aucun vrai cap
 | `site/` | Le site (React, Vite, TypeScript, Tailwind CSS) |
 | `site/src/pages/` | Les pages de la visite accessible (Hall, ailes, fiches, visite guidée, À propos…) |
 | `site/src/contenu/` | Le contenu du musée (6 ailes, 104 fiches), commun aux deux visites |
-| `site/src/mascotte/` | Lumen : dessin, bulle, réglages, voix, moteur de règles (`regles.ts`) |
+| `site/src/mascotte/` | Lumen : dessin, bulle, réglages, voix, moteur de règles (`regles.ts`), registre des répliques parlées (`repliques.ts`) |
+| `site/public/voix/lumen/` | Les répliques parlées de Lumen (MP3) et leur manifeste |
+| `site/scripts/` | Le script qui fabrique ces fichiers audio (`npm run voix`) |
 | `site/src/iot/` | La Sentinelle : simulateur, seuils, actions automatiques |
 | `site/src/immersif/` | La visite immersive 3D (voir « Crédits ») |
 | `site/src/scene/` | L'animation du Hall |
@@ -89,9 +94,40 @@ cd site
 npm run test
 ```
 
-147 tests (Vitest), dans 7 fichiers `*.test.ts` : le moteur de règles et les réglages de Lumen
-(`src/mascotte/`), la Sentinelle (`src/iot/`), le contenu (`src/contenu/`) et l'animation du Hall
-(`src/scene/`).
+153 tests (Vitest), dans 8 fichiers `*.test.ts` : le moteur de règles, les réglages, la voix et le
+registre des répliques de Lumen (`src/mascotte/`), la Sentinelle (`src/iot/`), le contenu
+(`src/contenu/`) et l'animation du Hall (`src/scene/`). Un test vérifie aussi que les fichiers audio
+sont à jour et pèsent moins de 6 Mo.
+
+## La voix de Lumen
+
+Les répliques parlées de Lumen sont des fichiers MP3 (mono, environ 32 kb/s) rangés dans
+`site/public/voix/lumen/`, avec un manifeste (`manifeste.json`) qui dit quel fichier correspond à quelle
+réplique. Le site ne charge un fichier qu'au moment de le lire, et seulement si la voix est activée.
+
+- Chaque réplique a un **identifiant stable** (`bienvenue`, `aile-saturee`, `accueil-1`…), rangé dans le
+  registre `site/src/mascotte/repliques.ts`.
+- Quand un message affiché contient des chiffres qui changent (nombre de visiteurs, taux de remplissage,
+  titre d'une fiche), Lumen dit à voix haute une **version générique**, sans chiffres ; le texte complet
+  reste affiché.
+- Les présentations des 104 fiches ne sont pas lues à voix haute (le site serait trop lourd) : Lumen les
+  affiche, et sa lumière s'anime quand même.
+- S'il manque un fichier, Lumen reste en texte : il n'y a pas de voix de secours.
+
+Pour régénérer les fichiers après avoir changé un texte, il faut Python avec Piper :
+
+```bash
+# une seule fois, en dehors du dépôt (pas besoin de sudo)
+python3 -m venv ~/hackathon/outils-voix/venv
+~/hackathon/outils-voix/venv/bin/pip install piper-tts soundfile numpy
+# puis télécharger fr_FR-upmc-medium.onnx et fr_FR-upmc-medium.onnx.json
+# (dépôt rhasspy/piper-voices, dossier fr/fr_FR/upmc/medium) dans ~/hackathon/outils-voix/voix/
+
+cd site
+npm run voix     # ne régénère que les répliques nouvelles ou modifiées
+```
+
+Les chemins de Python et du modèle peuvent être changés avec les variables `VOIX_PYTHON` et `VOIX_MODELE`.
 
 ## Déploiement (Vercel)
 
@@ -121,14 +157,20 @@ Son code a été copié avec quelques adaptations, chacune marquée par un comme
 - ses polices sont installées en local au lieu d'être chargées depuis Google Fonts ;
 - son guide d'origine (une colonne de lumière) est devenu Lumen : un seul personnage sur tout le site.
 
-**La voix de Lumen** est celle de la synthèse vocale du navigateur (voix française de l'appareil,
-masculine si possible). Aucun fichier audio n'est fourni.
+**La voix de Lumen** est la voix « pierre » du modèle Piper `fr_FR-upmc-medium`
+([rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices)), entraîné sur les enregistrements
+UPMC du projet MaryTTS ([upmc-pierre-data](https://github.com/marytts/upmc-pierre-data)), sous licence
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Piper est un logiciel libre. Les
+fichiers audio de Lumen (`site/public/voix/lumen/`) sont fabriqués avec cette voix : ils sont partagés
+sous la même licence, CC BY-SA 4.0.
 
 ## Licences des ressources
 
 - **Dessins** : Lumen (SVG) et le logo sont faits pour ce projet ; les textures du musée 3D sont calculées
   par le code.
 - **Sons** : l'ambiance du musée 3D est synthétisée par le navigateur, sans fichier audio.
+- **Voix de Lumen** : voix « pierre » (Piper `fr_FR-upmc-medium`, corpus UPMC de MaryTTS), CC BY-SA 4.0 ;
+  les MP3 de `site/public/voix/lumen/` sont sous la même licence.
 - **Polices** : Fraunces, IBM Plex Sans, IBM Plex Mono, Manrope et Sora (SIL Open Font License 1.1) ;
   Syncopate (Apache 2.0). Elles sont servies par le site lui-même.
 - **Bibliothèques** : React, React Router, Three.js, React Three Fiber, Chart.js (MIT) ; Lucide (ISC) ;

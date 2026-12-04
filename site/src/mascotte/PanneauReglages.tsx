@@ -143,7 +143,7 @@ function PanneauReglages({
       <Interrupteur
         id={`${prefixe}-voix`}
         libelle="Voix"
-        explication="Lumen lit ses messages à voix haute, avec une voix française de votre appareil. Le texte reste toujours affiché."
+        explication="Lumen lit ses messages à voix haute (voix enregistrée à l’avance). Le texte reste toujours affiché."
         actif={reglages.voix}
         onBascule={onVoix}
       />

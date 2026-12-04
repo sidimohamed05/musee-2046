@@ -1,7 +1,7 @@
 import Lumen from '../../../mascotte/Lumen'
 import { useReglagesLumen } from '../../../mascotte/reglagesPartages'
 import { useMuseum } from '../../context/useMuseum'
-import { LEAVE_TOUR_LINE, buildTour } from '../lumen/script'
+import { LEAVE_TOUR_LINE, VOIX_REPRENDRE, buildTour } from '../lumen/script'
 import { skipIntro } from '../journey/actions'
 import { director } from '../state/director'
 import { interaction, useFocus } from '../state/interaction'
@@ -40,7 +40,7 @@ export function LumenCaption({ isTouch, onAction }: { isTouch: boolean; onAction
     director.stop()
     selectNavigationMode('free')
     journey.set({ phase: 'free' })
-    journey.say(LEAVE_TOUR_LINE, 'lumen', { reponse: true })
+    journey.say(LEAVE_TOUR_LINE, 'lumen', { reponse: true, voix: [VOIX_REPRENDRE] })
   }
 
   const finalStop = phase === 'guided' && tourStep >= FINAL_STOP

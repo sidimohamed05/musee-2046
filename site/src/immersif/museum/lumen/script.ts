@@ -45,12 +45,13 @@ export const ASK_AGAIN_LINE = 'Préférez-vous que je vous accompagne d’aile e
 export const LEAVE_TOUR_LINE = 'Vous avez la main. Je veille près de la galerie si vous avez besoin de moi.'
 export const VOICE_OFF_LINE = 'Voix coupée. Je continue en sous-titres.'
 export const VOICE_ON_LINE = 'Me revoici, de vive voix.'
-export const NO_FRENCH_VOICE_LINE = 'Voix française indisponible sur cet appareil : Lumen s’affiche en sous-titres.'
+export const VOICE_UNAVAILABLE_LINE = 'Voix indisponible pour le moment : Lumen continue en sous-titres.'
 
 /* ------------------- identifiants des répliques parlées ------------------- */
 // Chaque réplique lue à voix haute a un identifiant stable : son fichier audio,
-// généré à l'avance, s'appelle ainsi (voir src/mascotte/repliques.ts et
-// site/scripts/generer-voix.mjs). Une réplique sans identifiant n'est pas lue.
+// généré à l'avance, est rangé sous ce nom (voir src/mascotte/repliques.ts et
+// site/scripts/generer-voix.mjs). Une réplique sans identifiant n'est pas lue
+// à voix haute (par exemple les présentations des 104 fiches, trop nombreuses).
 export const VOIX_INTRO = INTRO_LINES.map((_, i) => `accueil-${i + 1}`)
 export const VOIX_LIBRE = 'libre'
 export const VOIX_GUIDEE = 'guidee'
@@ -106,7 +107,8 @@ function count(roomId: RoomId) {
  */
 export function buildTour(): TourStop[] {
   const helixStand = { x: 6.6, z: 9.6 }
-  const stops: TourStop[] = [
+  // Les étapes, sans leur réplique parlée (ajoutée à la fin : visite-1, visite-2…)
+  const stops: Omit<TourStop, 'voix'>[] = [
     {
       shot: { kind: 'path', to: { x: 0, z: GALLERY.startZ + 2.5, yaw: 0, pitch: 0.12 }, duration: 6, cancelable: true },
       line: 'Devant vous, la Grande Rotonde, le cœur du musée. Six ailes s’y ouvrent, une pour chaque grand domaine de l’aventure humaine.',
@@ -144,7 +146,6 @@ export function buildTour(): TourStop[] {
   stops.push({
     shot: { kind: 'path', to: standBefore(0, 5), duration: 7, cancelable: true },
     line: 'Dans chaque aile, approchez-vous d’un socle pour entendre son histoire, ou ouvrez la navette pour voyager. Commençons-nous par l’aile I, Médecine et santé humaine ?',
-    voix: '',
     final: true,
   })
   // Chaque étape a sa réplique parlée : visite-1, visite-2…
@@ -257,13 +258,20 @@ export function exhibitIntro(ex: Exhibition, viewed: readonly string[] = []) {
  * (salles, innovations), on la remplace par une phrase générique à l'oral.
  */
 export const BILAN_PARLE = 'Voici le bilan de votre voyage en 2046, tel que votre passeport l’a gardé.'
-export const VOIX_BILAN = ['bilan', 'adieu']
+const BILAN_VIDE = 'Vous avez parcouru les salles sans vous arrêter devant une fiche. Elles vous attendront à votre retour.'
+const ADIEU =
+  'Ce que vous avez vu avant 2026 a eu lieu. Ce que vous avez vu après n’est qu’une possibilité, et elle dépend en partie de vous. Des étudiants, parmi lesquels des étudiantes et étudiants de l’INSAF, ont passé des nuits à imaginer des outils pour un explorateur ou pour l’océan. À votre tour. Retour en 2026 : le portail est ouvert.'
+
+/** Les répliques parlées du bilan (générique à l'oral), puis de l'adieu. */
+export function voixDuBilan(viewed: number) {
+  return [viewed === 0 ? 'bilan-vide' : 'bilan', 'adieu']
+}
 
 /** Bilan et adieu (fin de visite), adaptés au passeport. */
 export function farewellLines(p: { visited: number; viewed: number; ni2018: boolean; ni2020: boolean }) {
   const lines: string[] = []
   if (p.viewed === 0) {
-    lines.push('Vous avez parcouru les salles sans vous arrêter devant une fiche. Elles vous attendront à votre retour.')
+    lines.push(BILAN_VIDE)
   } else {
     const salles = p.visited <= 1 ? `${p.visited} salle` : `${p.visited} salles`
     const innovations = p.viewed === 1 ? '1 innovation' : `${p.viewed} innovations`
@@ -273,10 +281,32 @@ export function farewellLines(p: { visited: number; viewed: number; ni2018: bool
     else if (p.ni2020) bilan += ' Vous avez aussi croisé les surfeurs de 2020.'
     lines.push(bilan)
   }
-  lines.push(
-    'Ce que vous avez vu avant 2026 a eu lieu. Ce que vous avez vu après n’est qu’une possibilité, et elle dépend en partie de vous. Des étudiants, parmi lesquels des étudiantes et étudiants de l’INSAF, ont passé des nuits à imaginer des outils pour un explorateur ou pour l’océan. À votre tour. Retour en 2026 : le portail est ouvert.',
-  )
+  lines.push(ADIEU)
   return lines
+}
+
+/** Toutes les répliques parlées du musée 3D, pour le registre des voix (src/mascotte/repliques.ts). */
+export function repliques3D(): { id: string; texte: string }[] {
+  return [
+    ...INTRO_LINES.map((texte, i) => ({ id: VOIX_INTRO[i], texte })),
+    { id: VOIX_CHOIX, texte: ASK_AGAIN_LINE },
+    { id: VOIX_LIBRE, texte: FREE_LINE },
+    { id: VOIX_GUIDEE, texte: GUIDED_LINE },
+    { id: VOIX_REPRENDRE, texte: LEAVE_TOUR_LINE },
+    { id: VOIX_ACTIVEE, texte: VOICE_ON_LINE },
+    ...buildTour().map((stop) => ({ id: stop.voix, texte: stop.line })),
+    ...repliquesDesAiles(),
+    ...WING_ORDER.map((roomId) => ({ id: voixInstallation(roomId), texte: installationLine(roomId) })),
+    { id: 'bilan', texte: BILAN_PARLE },
+    { id: 'bilan-vide', texte: BILAN_VIDE },
+    { id: 'adieu', texte: ADIEU },
+  ]
+}
+
+/** Ce que dit Lumen devant l'installation centrale d'une aile. */
+export function installationLine(roomId: RoomId) {
+  const { title, text } = ROOM_SPECS[roomId].installation
+  return `${title}. ${text}`
 }
 
 /** Réponses prêtes à des questions fréquentes (factuelles, sans invention). */

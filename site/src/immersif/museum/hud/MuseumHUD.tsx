@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { trouverAile } from '../../../contenu/ailes'
 import { reglagesLumen, useReglagesLumen } from '../../../mascotte/reglagesPartages'
-import { PHRASES_CLIPPY } from '../../../mascotte/textes'
+import { phraseClippy } from '../../../mascotte/textes'
 import { CerveauLumen3D } from '../journey/CerveauLumen3D'
 import { transitTo } from '../journey/actions'
 import type { Zone } from '../config/layout'
@@ -143,7 +143,8 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
   function changerModeClippy(actif: boolean) {
     reglagesLumen.modifier({ modeClippy: actif })
     if (actif && !reglagesLumen.lire().silence) {
-      journey.say(PHRASES_CLIPPY[0], 'lumen', { gravite: 'conseil', id: 'clippy-0', reponse: true })
+      const { texte, voix } = phraseClippy(0)
+      journey.say(texte, 'lumen', { gravite: 'conseil', id: 'clippy-0', reponse: true, voix })
     }
   }
 

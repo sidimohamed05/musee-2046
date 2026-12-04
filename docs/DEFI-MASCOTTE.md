@@ -53,7 +53,7 @@ Site : <https://musee-2046-sand.vercel.app> · Code : `site/src/mascotte/` (et `
 
 ## Limites, honnêtement
 
-- **La voix** utilise la synthèse vocale du navigateur : sa qualité dépend des voix installées sur l'appareil (souvent robotique sous Linux). Sans voix française, Lumen reste en texte. Elle est coupée par défaut.
+- **La voix** (coupée par défaut) est enregistrée à l'avance avec Piper (voix « pierre », CC BY-SA 4.0) : 88 répliques, 3,4 Mo. Les répliques qui contiennent des chiffres sont dites en version générique, et les présentations des 104 fiches ne sont pas lues (trop lourd) : le texte, lui, est toujours affiché.
 - **Les Sentinelles sont simulées** (1 seconde = 1 minute de musée) : aucun vrai capteur n'est branché.
 - En 3D, Lumen reste dans la galerie d'arrivée : sa lumière ambre ne se voit pas depuis une aile (la bulle, elle, passe à l'ambre). Ses bulles s'effacent après le temps de lecture.
 - Le musée 3D demande WebGL et un appareil assez puissant ; la visite accessible est faite pour le clavier, les lecteurs d'écran et le mobile.
@@ -62,4 +62,4 @@ Site : <https://musee-2046-sand.vercel.app> · Code : `site/src/mascotte/` (et `
 
 ## Tests
 
-**147 tests** (`npm run test`, Vitest), dont **62 pour Lumen** : `site/src/mascotte/regles.test.ts` (43 : situations, 3D, anti-pénibilité), `reglages.test.ts` (14 : sauvegarde, ancien format, silence), `voix.test.ts` (5 : voix française, masculine si possible). Les autres testent la Sentinelle (`site/src/iot/`, 50), le contenu (`site/src/contenu/`, 18) et l'animation du Hall (`site/src/scene/`, 17).
+**153 tests** (`npm run test`, Vitest), dont **68 pour Lumen** : `site/src/mascotte/regles.test.ts` (43 : situations, 3D, anti-pénibilité), `reglages.test.ts` (14 : sauvegarde, ancien format, silence), `repliques.test.ts` (6 : registre complet, versions génériques sans chiffres, fichiers audio à jour et sous 6 Mo), `voix.test.ts` (5 : lecture, fichier manquant, lumière). Les autres testent la Sentinelle (`site/src/iot/`, 50), le contenu (`site/src/contenu/`, 18) et l'animation du Hall (`site/src/scene/`, 17).

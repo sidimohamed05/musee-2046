@@ -22,6 +22,9 @@ export type Message = {
   // Vrai si c'est la réponse à une demande de la personne (elle a cliqué sur
   // quelque chose) : Lumen répond alors même en silence ou en mode Discrète.
   reponse?: boolean
+  // Répliques à lire à voix haute, dans l'ordre (identifiants du registre
+  // src/mascotte/repliques.ts). Sans identifiant, Lumen ne parle pas à voix haute.
+  voix?: string[]
 }
 
 export type Reglages = {

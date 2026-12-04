@@ -1,34 +1,51 @@
-// Tests du choix de la voix de Lumen (fonction pure : pas besoin de navigateur)
+// Tests de la lecture des répliques de Lumen (fonctions pures : pas besoin de navigateur)
 import { describe, expect, it } from 'vitest'
-import { choisirVoix, enPhrases } from './voix'
+import { dureeTotale, fichiersAJouer, forceDuSon, type Manifeste } from './voix'
 
-const v = (name: string, lang: string) => ({ name, lang })
+const manifeste: Manifeste = {
+  voix: 'essai',
+  licence: 'CC BY-SA 4.0',
+  repliques: {
+    bonjour: { fichier: 'bonjour-1234.mp3', empreinte: 'x', duree: 2 },
+    merci: { fichier: 'merci-5678.mp3', empreinte: 'y', duree: 1.5 },
+  },
+}
 
-describe('choisirVoix', () => {
-  it('jamais de voix anglaise : null s’il n’y a aucune voix française', () => {
-    expect(choisirVoix([v('Daniel', 'en-GB'), v('Samantha', 'en-US')])).toBeNull()
-    expect(choisirVoix([])).toBeNull()
+describe('fichiersAJouer', () => {
+  it('donne les fichiers dans l’ordre demandé', () => {
+    expect(fichiersAJouer(manifeste, ['merci', 'bonjour']).map((f) => f.fichier)).toEqual([
+      '/voix/lumen/merci-5678.mp3',
+      '/voix/lumen/bonjour-1234.mp3',
+    ])
   })
 
-  it('préfère une voix masculine de France', () => {
-    const liste = [v('Amélie', 'fr-CA'), v('Microsoft Denise Online (Natural)', 'fr-FR'), v('Microsoft Henri Online (Natural)', 'fr-FR')]
-    expect(choisirVoix(liste)?.name).toBe('Microsoft Henri Online (Natural)')
-    expect(choisirVoix([v('Audrey', 'fr-FR'), v('Thomas', 'fr-FR')])?.name).toBe('Thomas')
+  it('saute une réplique absente : jamais de voix de secours', () => {
+    expect(fichiersAJouer(manifeste, ['inconnue', 'merci'])).toHaveLength(1)
+    expect(fichiersAJouer(manifeste, ['inconnue'])).toEqual([])
   })
 
-  it('à défaut, une voix de France (même féminine), puis toute voix française', () => {
-    expect(choisirVoix([v('Felix', 'fr-CA'), v('Audrey', 'fr-FR')])?.name).toBe('Audrey')
-    expect(choisirVoix([v('Samantha', 'en-US'), v('Felix', 'fr_CA')])?.name).toBe('Felix')
-  })
-
-  it('lang avec « _ » (fr_FR) : reconnue comme une voix de France', () => {
-    expect(choisirVoix([v('Felix', 'fr-CA'), v('Paul', 'fr_FR')])?.name).toBe('Paul')
+  it('sans manifeste ou sans réplique : rien à jouer', () => {
+    expect(fichiersAJouer(null, ['bonjour'])).toEqual([])
+    expect(fichiersAJouer(manifeste, [])).toEqual([])
+    expect(fichiersAJouer(manifeste)).toEqual([])
   })
 })
 
-describe('enPhrases', () => {
-  it('découpe un texte en phrases', () => {
-    expect(enPhrases('Bonsoir. Je suis Lumen ! Et vous ?')).toEqual(['Bonsoir.', 'Je suis Lumen !', 'Et vous ?'])
-    expect(enPhrases('Sans point final')).toEqual(['Sans point final'])
+describe('dureeTotale', () => {
+  it('additionne les durées connues', () => {
+    expect(dureeTotale(manifeste, ['bonjour', 'merci', 'inconnue'])).toBe(3.5)
+    expect(dureeTotale(null, ['bonjour'])).toBe(0)
+  })
+})
+
+describe('forceDuSon', () => {
+  it('silence → 0, son fort → jusqu’à 1', () => {
+    expect(forceDuSon(new Uint8Array(64).fill(128))).toBe(0)
+    expect(forceDuSon([])).toBe(0)
+    const fort = Uint8Array.from({ length: 64 }, (_, i) => (i % 2 ? 255 : 0))
+    expect(forceDuSon(fort)).toBe(1)
+    const moyen = Uint8Array.from({ length: 64 }, (_, i) => (i % 2 ? 144 : 112))
+    expect(forceDuSon(moyen)).toBeGreaterThan(0.3)
+    expect(forceDuSon(moyen)).toBeLessThan(1)
   })
 })

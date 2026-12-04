@@ -110,9 +110,24 @@ function APropos() {
             </li>
             <li>Lumen, le logo et les textures du musée sont dessinés ou calculés pour ce projet.</li>
             <li>
-              La voix de Lumen est la synthèse vocale de votre navigateur ; l’ambiance sonore du musée 3D est
-              synthétisée, sans fichier audio.
+              La voix de Lumen est la voix « pierre » du modèle{' '}
+              <a href="https://huggingface.co/rhasspy/piper-voices" className="text-or underline underline-offset-4 hover:text-ivoire">
+                Piper fr_FR-upmc-medium
+              </a>
+              , entraîné sur les enregistrements UPMC du projet{' '}
+              <a href="https://github.com/marytts/upmc-pierre-data" className="text-or underline underline-offset-4 hover:text-ivoire">
+                MaryTTS
+              </a>
+              , sous licence{' '}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr"
+                className="text-or underline underline-offset-4 hover:text-ivoire"
+              >
+                CC BY-SA 4.0
+              </a>
+              . Ses répliques, enregistrées à l’avance, sont partagées sous la même licence.
             </li>
+            <li>L’ambiance sonore du musée 3D est synthétisée par le navigateur, sans fichier audio.</li>
             <li>
               Polices Fraunces, IBM Plex, Manrope, Sora (SIL Open Font License) et Syncopate (Apache 2.0).
               Bibliothèques React, Three.js, Chart.js (MIT), Lucide (ISC) et GSAP (licence standard gratuite).

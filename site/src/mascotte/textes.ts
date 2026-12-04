@@ -24,6 +24,11 @@ export const PHRASES_CLIPPY = [
   'Saviez-vous que je peux aussi vous interrompre pendant que vous lisez ?',
   'Conseil de 2046 : clignez des yeux de temps en temps.',
 ]
+// Le numéro-ième conseil du Mode Clippy, avec sa réplique parlée (« clippy-1 » à « clippy-5 »)
+export function phraseClippy(numero: number): { texte: string; voix: string[] } {
+  const i = numero % PHRASES_CLIPPY.length
+  return { texte: PHRASES_CLIPPY[i], voix: [`clippy-${i + 1}`] }
+}
 
 // --- Aile saturée ou en alerte ---
 // On donne aussi le taux de remplissage : 54 visiteurs dans une petite aile,
@@ -120,3 +125,15 @@ export const ACTION_RETOUR_HALL = 'Retourner au Hall'
 // --- « Simuler un dépassement » ---
 export const TEXTE_DEPASSEMENT =
   'Panne simulée : afflux de visiteurs et ventilation coupée. Une fois réparée, la Sentinelle lance la ventilation renforcée. Regardez le CO₂ redescendre, et le journal dans les détails techniques.'
+
+// --- Versions parlées génériques ---
+// Quand un message affiché contient des chiffres ou un titre qui changent
+// (nombre de visiteurs, nom d'une fiche…), Lumen dit à voix haute une phrase
+// générique, enregistrée une fois pour toutes. Le texte complet reste affiché.
+export const PAROLE_AILE_SATUREE = 'Cette aile est saturée.'
+export const PAROLE_AILE_EN_ALERTE = 'Cette aile est en alerte.'
+export const PAROLE_AILE_CALME = 'Une autre aile est bien plus calme : mon bouton vous y emmène.'
+export const PAROLE_AILE_MOINS_CHARGEE = 'Tout le musée est chargé ce soir. Une aile l’est un peu moins : mon bouton vous y emmène.'
+export const PAROLE_FIN_VISITE = 'Bravo, la visite guidée est terminée ! Quarante ans parcourus sans voyager dans le temps.'
+export const PAROLE_INVITE_FICHE = 'Cette fiche vous intrigue ? Appuyez sur Entrée pour la découvrir.'
+export const PAROLE_ASTUCE_FLECHES = 'Astuce : les flèches gauche et droite du clavier font avancer la visite.'

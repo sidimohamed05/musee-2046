@@ -1,59 +1,55 @@
 // La voix de Lumen, pour TOUT le site (visite accessible et musée 3D).
-// Elle utilise la synthèse vocale du navigateur (speechSynthesis).
-// Construit à partir du module de voix du musée 3D du coéquipier.
+//
+// Lumen ne parle plus avec la voix (souvent robotique) du navigateur : ses
+// répliques sont enregistrées à l'avance avec Piper, une synthèse vocale libre,
+// dans public/voix/lumen/ (voir scripts/generer-voix.mjs). Un petit fichier,
+// manifeste.json, dit quel fichier MP3 correspond à quelle réplique.
 //
 // Règles :
-// - voix françaises uniquement, jamais d'anglais ; de préférence une voix
-//   masculine (Lumen est « il ») ; sans voix française, on reste en sous-titres ;
-// - une seule lecture à la fois : la lecture en cours est annulée avant la suivante ;
 // - Lumen ne parle à voix haute que si le réglage « Voix » est activé, jamais en
 //   silence, et seulement après une première interaction (clic, touche, toucher) :
-//   un site ne doit pas se mettre à parler tout seul à l'ouverture.
+//   un site ne doit pas se mettre à parler tout seul à l'ouverture ;
+// - une seule lecture à la fois : la lecture en cours s'arrête avant la suivante ;
+// - si un fichier manque (ou une réplique n'a pas de version parlée), Lumen reste
+//   en texte : jamais de voix de secours robotique ;
+// - pendant la lecture, la force du son fait briller la lumière du Lumen 3D.
 // Le texte est TOUJOURS affiché à l'écran, avec ou sans voix.
 import { reglagesLumen } from './reglagesPartages'
 
-// Ce dont on a besoin d'une voix (SpeechSynthesisVoice a ces deux champs)
-export type VoixDisponible = { name: string; lang: string }
-
-// Prénoms et mots qui désignent une voix masculine dans les navigateurs courants
-// (Windows : Paul, Henri, Claude ; macOS : Thomas, Nicolas ; Android : « male »…)
-const MASCULINE = /\b(thomas|nicolas|paul|henri|claude|guillaume|antoine|jean|louis|mathieu|fabrice|gerard|gérard|remy|rémy|daniel|male|homme|masculin)\b/i
-// Voix de meilleure qualité (voix « naturelles » ou « neuronales »)
-const NATURELLE = /natural|neural|online|premium|enhanced|google/i
-
-// Choisit la voix de Lumen parmi celles du navigateur (fonction pure, testée).
-// Ordre de préférence : fr-FR masculine naturelle, fr-FR masculine, fr-FR naturelle,
-// n'importe quelle fr-FR, puis n'importe quelle voix française (fr-CA, fr-BE…).
-// Renvoie null s'il n'y a aucune voix française.
-export function choisirVoix<V extends VoixDisponible>(voix: V[]): V | null {
-  const francaises = voix.filter((v) => v.lang.toLowerCase().startsWith('fr'))
-  const deFrance = francaises.filter((v) => v.lang.toLowerCase().replace('_', '-') === 'fr-fr')
-  const masculine = (v: V) => MASCULINE.test(v.name)
-  const naturelle = (v: V) => NATURELLE.test(v.name)
-  return (
-    deFrance.find((v) => masculine(v) && naturelle(v)) ??
-    deFrance.find(masculine) ??
-    deFrance.find(naturelle) ??
-    deFrance[0] ??
-    francaises.find(masculine) ??
-    francaises[0] ??
-    null
-  )
+// Le manifeste : pour chaque réplique, son fichier, son empreinte et sa durée
+export type Manifeste = {
+  voix: string
+  licence: string
+  repliques: Record<string, { fichier: string; empreinte: string; duree: number }>
 }
 
-// Découpe un texte en phrases (certains moteurs coupent les textes longs)
-export function enPhrases(texte: string): string[] {
-  return (texte.match(/[^.!?…]+[.!?…]+[»”"’)]*\s*|[^.!?…]+$/g) ?? [texte]).map((s) => s.trim()).filter(Boolean)
+export const DOSSIER_VOIX = '/voix/lumen/'
+
+// Les fichiers à jouer pour une liste de répliques, dans l'ordre (fonction pure, testée).
+// Une réplique absente du manifeste est simplement sautée.
+export function fichiersAJouer(manifeste: Manifeste | null, ids: string[] = []): { fichier: string; duree: number }[] {
+  if (!manifeste) return []
+  return ids.flatMap((id) => {
+    const r = manifeste.repliques[id]
+    return r ? [{ fichier: DOSSIER_VOIX + r.fichier, duree: r.duree }] : []
+  })
 }
 
-// Améliore la prononciation de quelques termes
-function pourLaVoix(texte: string): string {
-  return texte
-    .replace(/QrX16/g, 'Q R X seize')
-    .replace(/CH2019/g, 'C H deux-mille-dix-neuf')
-    .replace(/\bN2I\b/g, 'Nuit de l’Info')
-    .replace(/CO₂/g, 'CO2')
-    .replace(/–/g, ' à ')
+// Durée totale (en secondes) de ces répliques, 0 si on ne la connaît pas
+export function dureeTotale(manifeste: Manifeste | null, ids: string[] = []): number {
+  return fichiersAJouer(manifeste, ids).reduce((total, f) => total + f.duree, 0)
+}
+
+// Force du son (0 à 1) à partir des échantillons de l'analyseur (valeurs 0–255, 128 = silence)
+export function forceDuSon(echantillons: ArrayLike<number>): number {
+  if (echantillons.length === 0) return 0
+  let somme = 0
+  for (let i = 0; i < echantillons.length; i++) {
+    const v = (echantillons[i] - 128) / 128
+    somme += v * v
+  }
+  const rms = Math.sqrt(somme / echantillons.length) // moyenne quadratique : 0 (silence) à ~0,5 (voix forte)
+  return Math.min(1, rms * 4)
 }
 
 /**
@@ -64,21 +60,29 @@ function pourLaVoix(texte: string): string {
 export const parole = { niveau: 0 }
 
 // --- État interne du module ---
-const synthese = typeof speechSynthesis !== 'undefined' ? speechSynthesis : null
-let voixChoisie: SpeechSynthesisVoice | null = null
-let listeLue = false // la liste des voix a-t-elle déjà été lue ?
+let manifeste: Manifeste | null = null
+let chargement: Promise<Manifeste | null> | null = null
+let manifesteIntrouvable = false
 let aInteragi = false // la personne a-t-elle déjà cliqué, tapé ou touché l'écran ?
 let jeton = 0 // numéro de la lecture en cours (les anciennes lectures l'ignorent)
-let minuterie: number | null = null
+let lecteur: HTMLAudioElement | null = null
+let analyseur: AnalyserNode | null = null
+let echantillons: Uint8Array<ArrayBuffer> | null = null
 let animation: number | null = null
 
-function voixDeLumen(): SpeechSynthesisVoice | null {
-  if (voixChoisie || !synthese) return voixChoisie
-  const liste = synthese.getVoices()
-  if (!liste.length) return null // liste pas encore chargée par le navigateur
-  listeLue = true
-  voixChoisie = choisirVoix(liste)
-  return voixChoisie
+// Charge le manifeste une seule fois (seulement quand on en a besoin)
+function chargerManifeste(): Promise<Manifeste | null> {
+  if (!chargement) {
+    chargement = fetch(DOSSIER_VOIX + 'manifeste.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? (r.json() as Promise<Manifeste>) : null))
+      .catch(() => null)
+      .then((m) => {
+        manifeste = m
+        manifesteIntrouvable = m === null
+        return m
+      })
+  }
+  return chargement
 }
 
 if (typeof window !== 'undefined') {
@@ -88,23 +92,18 @@ if (typeof window !== 'undefined') {
     for (const type of ['pointerdown', 'keydown', 'touchstart']) window.removeEventListener(type, premiereInteraction, true)
   }
   for (const type of ['pointerdown', 'keydown', 'touchstart']) window.addEventListener(type, premiereInteraction, true)
-  // Les voix arrivent parfois après le chargement de la page
-  synthese?.addEventListener?.('voiceschanged', () => {
-    voixChoisie = null
-    voixDeLumen()
-  })
+  // Voix déjà activée (choix gardé d'une visite précédente) : on prépare le manifeste
+  if (reglagesLumen.lire().voix) void chargerManifeste()
 }
 
-function arreterSimulation() {
-  if (minuterie !== null) window.clearTimeout(minuterie)
+function arreterAnimation() {
   if (animation !== null) window.cancelAnimationFrame(animation)
-  minuterie = null
   animation = null
 }
 
 // Anime la lumière de Lumen pendant la durée d'une réplique, sans son
 function simuler(secondes: number) {
-  arreterSimulation()
+  arreterAnimation()
   const debut = performance.now()
   const image = () => {
     const t = (performance.now() - debut) / 1000
@@ -118,66 +117,120 @@ function simuler(secondes: number) {
   image()
 }
 
+// Le lecteur audio, créé au premier besoin, branché sur un analyseur de son
+// (Web Audio) qui mesure la force de la voix à chaque image.
+function lecteurAudio(): HTMLAudioElement {
+  if (lecteur) return lecteur
+  lecteur = new Audio()
+  lecteur.preload = 'auto'
+  try {
+    const contexte = new AudioContext()
+    const source = contexte.createMediaElementSource(lecteur)
+    analyseur = contexte.createAnalyser()
+    analyseur.fftSize = 512
+    echantillons = new Uint8Array(analyseur.fftSize)
+    source.connect(analyseur)
+    analyseur.connect(contexte.destination)
+    // Le navigateur peut avoir mis le contexte en pause : on le relance à chaque lecture
+    lecteur.addEventListener('play', () => void contexte.resume())
+  } catch {
+    analyseur = null // sans Web Audio, le son passe quand même (lumière simulée)
+  }
+  return lecteur
+}
+
+// Fait briller la lumière selon la force du son, tant que le lecteur joue
+function suivreLeSon(mon: number) {
+  arreterAnimation()
+  const image = () => {
+    if (mon !== jeton) return
+    if (analyseur && echantillons) {
+      analyseur.getByteTimeDomainData(echantillons)
+      // Lissage : la lumière monte vite et redescend doucement
+      const cible = forceDuSon(echantillons)
+      parole.niveau = cible > parole.niveau ? cible : parole.niveau * 0.86 + cible * 0.14
+    } else {
+      const t = performance.now() / 1000
+      parole.niveau = 0.45 + 0.35 * Math.abs(Math.sin(t * 9.0) * Math.sin(t * 2.3 + 1))
+    }
+    animation = window.requestAnimationFrame(image)
+  }
+  image()
+}
+
+// Joue les fichiers l'un après l'autre
+function jouer(fichiers: { fichier: string }[], mon: number) {
+  const audio = lecteurAudio()
+  let i = 0 // numéro du fichier en cours
+  const suivant = (fini: number) => {
+    // « fini » évite de sauter deux fichiers quand deux événements arrivent pour le même
+    if (mon !== jeton || fini !== i) return
+    i++
+    if (i > fichiers.length) {
+      arreterAnimation()
+      parole.niveau = 0
+      return
+    }
+    const numero = i
+    audio.src = fichiers[numero - 1].fichier
+    // Fin du fichier (ou erreur) : on passe au suivant
+    audio.onended = () => suivant(numero)
+    audio.onerror = () => suivant(numero)
+    audio.play().then(
+      () => suivreLeSon(mon),
+      () => suivant(numero), // lecture refusée ou fichier introuvable : on passe (Lumen reste en texte)
+    )
+  }
+  suivant(0)
+}
+
 export const voix = {
-  // Vrai si l'appareil a une voix française (faux tant que la liste n'est pas connue)
-  francaiseDisponible(): boolean {
-    return Boolean(voixDeLumen())
+  // Faux si le manifeste n'a pas pu être chargé (fichiers audio introuvables)
+  disponible(): boolean {
+    return !manifesteIntrouvable
   },
-  // Vrai dès que la liste des voix a été lue au moins une fois
-  listeConnue(): boolean {
-    voixDeLumen()
-    return listeLue
+  // Prépare le manifeste (à appeler quand on active la voix)
+  preparer(): Promise<unknown> {
+    return chargerManifeste()
+  },
+  // Durée (en secondes) des répliques parlées, 0 si on ne la connaît pas encore
+  duree(ids?: string[]): number {
+    return dureeTotale(manifeste, ids)
   },
   // Lumen a-t-il le droit de parler à voix haute maintenant ?
   autorisee(): boolean {
     const r = reglagesLumen.lire()
-    return r.voix && !r.silence && aInteragi && Boolean(synthese) && Boolean(voixDeLumen())
+    return r.voix && !r.silence && aInteragi
   },
-  // Lit un texte. Si la voix n'est pas autorisée, la lumière « parle » quand même
-  // (sauf en silence : Lumen est éteint). secondes : durée d'affichage du texte.
-  lire(texte: string, secondes = 4) {
-    arreterSimulation()
-    synthese?.cancel() // une seule lecture à la fois
-    jeton++
-    if (!voix.autorisee() || !synthese) {
-      if (reglagesLumen.lire().silence) parole.niveau = 0
+  // Lit les répliques « ids » (le texte affiché sert à animer la lumière quand
+  // la voix ne joue pas). Une seule lecture à la fois.
+  lire(texte: string, ids?: string[], secondes = 4) {
+    voix.arreter()
+    const mon = jeton
+    const simulerSansSon = () => {
+      if (reglagesLumen.lire().silence) parole.niveau = 0 // Lumen est éteint
       else simuler(Math.min(secondes, 0.5 + texte.length * 0.055))
+    }
+    if (!voix.autorisee() || !ids?.length) {
+      simulerSansSon()
       return
     }
-    const voixLumen = voixDeLumen()
-    const mon = jeton
-    const phrases = enPhrases(pourLaVoix(texte))
-    phrases.forEach((phrase, i) => {
-      const enonce = new SpeechSynthesisUtterance(phrase)
-      if (voixLumen) {
-        enonce.voice = voixLumen
-        enonce.lang = voixLumen.lang
-      }
-      enonce.rate = 0.97
-      enonce.pitch = 0.95
-      enonce.onstart = () => {
-        if (mon === jeton) parole.niveau = 0.6
-      }
-      // À chaque mot, un petit éclat de lumière
-      enonce.onboundary = () => {
-        if (mon !== jeton) return
-        parole.niveau = 1
-        if (minuterie !== null) window.clearTimeout(minuterie)
-        minuterie = window.setTimeout(() => {
-          parole.niveau = 0.5
-        }, 120)
-      }
-      enonce.onend = () => {
-        if (mon === jeton && i === phrases.length - 1) parole.niveau = 0
-      }
-      synthese.speak(enonce)
+    void chargerManifeste().then((m) => {
+      if (mon !== jeton) return // une autre réplique a pris la place entre-temps
+      const fichiers = fichiersAJouer(m, ids)
+      if (fichiers.length === 0) simulerSansSon()
+      else jouer(fichiers, mon)
     })
   },
   // Arrête toute lecture en cours
   arreter() {
     jeton++
-    arreterSimulation()
+    arreterAnimation()
     parole.niveau = 0
-    synthese?.cancel()
+    if (lecteur) {
+      lecteur.onended = null
+      lecteur.onerror = null
+      lecteur.pause()
+    }
   },
 }

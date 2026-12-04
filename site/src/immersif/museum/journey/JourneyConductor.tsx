@@ -7,14 +7,22 @@ import {
   GUIDED_LINE,
   INTRO_LINES,
   LEAVE_TOUR_LINE,
-  NO_FRENCH_VOICE_LINE,
   VOICE_OFF_LINE,
   VOICE_ON_LINE,
+  VOICE_UNAVAILABLE_LINE,
+  VOIX_ACTIVEE,
+  VOIX_CHOIX,
+  VOIX_GUIDEE,
+  VOIX_INTRO,
+  VOIX_LIBRE,
+  VOIX_REPRENDRE,
   buildTour,
+  installationLine,
   resetLumenMemory,
   exhibitIntro,
   hallThreshold,
   readingTime,
+  voixInstallation,
   wingWelcome,
 } from '../lumen/script'
 import { ambience } from '../audio/ambience'
@@ -53,10 +61,15 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
   museumRef.current = museum
   const viewed = () => museumRef.current.passport.viewedExhibits
 
+  // Temps pendant lequel une réplique reste affichée : le temps de lecture, ou
+  // plus si sa version parlée est plus longue (quand la voix est activée)
+  const dureeReplique = (texte: string, ids?: string[]) =>
+    Math.max(readingTime(texte), voix.autorisee() ? voix.duree(ids) + 0.6 : 0)
+
   // A fresh memory for every visit (liaisons, mention of the INSAF)
   useEffect(() => resetLumenMemory(), [])
 
-  // Voice toggle: Lumen acknowledges it (and says so when no French voice exists)
+  // Voice toggle: Lumen acknowledges it (and says so when the audio files are missing)
   const firstVoice = useRef(true)
   useEffect(() => {
     if (firstVoice.current) {
@@ -66,8 +79,12 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
     if (!voiceOn) {
       voix.arreter()
       journey.say(VOICE_OFF_LINE, 'label')
-    } else if (voix.listeConnue() && !voix.francaiseDisponible()) journey.say(NO_FRENCH_VOICE_LINE, 'label')
-    else journey.say(VOICE_ON_LINE, 'lumen', { reponse: true })
+      return
+    }
+    void voix.preparer().then(() => {
+      if (!voix.disponible()) journey.say(VOICE_UNAVAILABLE_LINE, 'label')
+      else journey.say(VOICE_ON_LINE, 'lumen', { reponse: true, voix: [VOIX_ACTIVEE] })
+    })
   }, [voiceOn])
 
   // Silence : Lumen se tait tout de suite (sa bulle se ferme, sa voix s'arrête)
@@ -105,9 +122,10 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
     const timers: number[] = []
     let at = 600
     lignes.forEach((line, i) => {
+      const ids = [VOIX_INTRO[INTRO_LINES.indexOf(line)]]
       // L'accueil répond à l'arrivée du visiteur : déjà filtré par lignesAccueil
-      timers.push(window.setTimeout(() => journey.say(line, 'lumen', { reponse: true }), at))
-      at += readingTime(line) * 1000
+      timers.push(window.setTimeout(() => journey.say(line, 'lumen', { reponse: true, voix: ids }), at))
+      at += dureeReplique(line, ids) * 1000
       if (i === lignes.length - 1) {
         timers.push(window.setTimeout(() => journey.set({ phase: 'choice' }), at - 1200))
       }
@@ -119,21 +137,25 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
     if (phase === 'choice') {
       navInput.walkLocked = false
       const dejaDit = [INTRO_LINES[INTRO_LINES.length - 1], ASK_AGAIN_LINE].includes(journey.get().caption?.text ?? '')
-      if (!dejaDit) journey.say(ASK_AGAIN_LINE)
+      if (!dejaDit) journey.say(ASK_AGAIN_LINE, 'lumen', { voix: [VOIX_CHOIX] })
     }
   }, [phase])
 
   /* --------------------------- voice ------------------------------------ */
   useEffect(() => {
-    if (!caption) return
+    // Bulle fermée ou simple information du musée : Lumen se tait
+    if (!caption || caption.speaker !== 'lumen') {
+      voix.arreter()
+      if (!caption) return
+    }
     // Lecture à voix haute (seulement si « Voix » est activée : voir src/mascotte/voix.ts)
-    if (caption.speaker === 'lumen') voix.lire(caption.text, readingTime(caption.text))
+    if (caption.speaker === 'lumen') voix.lire(caption.text, caption.voix, readingTime(caption.text))
     // Captions in free exploration fade on their own
     // (une bulle avec un bouton reste plus longtemps, le temps de choisir)
     if (journey.get().phase === 'free') {
       const t = window.setTimeout(() => {
         if (journey.get().caption?.key === caption.key) journey.say(null)
-      }, readingTime(caption.text) * 1000 + (caption.action ? 15000 : 1500))
+      }, dureeReplique(caption.text, caption.voix) * 1000 + (caption.action ? 15000 : 1500))
       return () => window.clearTimeout(t)
     }
   }, [caption])
@@ -150,7 +172,10 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
     if (zone.kind === 'room' && !welcomed.current.has(zone.roomId) && journey.get().phase !== 'guided') {
       welcomed.current.add(zone.roomId)
       // Lumen stays silent while a placard is being read
-      if (!interaction.getFocus()) journey.say(wingWelcome(zone.roomId, viewed()))
+      if (!interaction.getFocus()) {
+        const accueil = wingWelcome(zone.roomId, viewed())
+        journey.say(accueil.texte, 'lumen', { voix: accueil.voix })
+      }
     }
   }, [zone])
   useEffect(() => () => ambience.stop(), [])
@@ -161,14 +186,14 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
     const stop = tour.current[tourStep]
     if (!stop) return
     director.play({ ...stop.shot, duration: reducedMotion ? 0.001 : stop.shot.duration })
-    journey.say(stop.line)
+    journey.say(stop.line, 'lumen', { voix: [stop.voix] })
   }, [phase, tourStep, reducedMotion])
 
   useEffect(() => {
     if (phase !== 'guided' || tourPaused) return
     const stop = tour.current[tourStep]
     if (!stop || stop.final) return
-    const wait = Math.max(stop.shot.duration, 0) + readingTime(stop.line)
+    const wait = Math.max(stop.shot.duration, 0) + dureeReplique(stop.line, [stop.voix])
     const t = window.setTimeout(() => journey.set({ tourStep: tourStep + 1 }), wait * 1000)
     return () => window.clearTimeout(t)
   }, [phase, tourStep, tourPaused])
@@ -183,7 +208,7 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
         director.stop()
         journey.set({ phase: 'free' })
         museumRef.current.selectNavigationMode('free')
-        journey.say(LEAVE_TOUR_LINE, 'lumen', { reponse: true })
+        journey.say(LEAVE_TOUR_LINE, 'lumen', { reponse: true, voix: [VOIX_REPRENDRE] })
       }
     }, 200)
     return () => window.clearInterval(id)
@@ -250,7 +275,8 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
       { kind: 'path', to: { x: ex, z: ez, yaw: yawToward(ex, ez, cx, cz), pitch: 0.12 }, duration: 2.8, cancelable: true },
     )
     welcomed.current.add(roomId)
-    journey.say(wingWelcome(roomId, viewed()))
+    const accueil = wingWelcome(roomId, viewed())
+    journey.say(accueil.texte, 'lumen', { voix: accueil.voix })
   }
 
   function playTheatreReveal(roomId: (typeof WING_ORDER)[number]) {
@@ -272,19 +298,19 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
         if (target.mode === 'guided') {
           m.selectNavigationMode('guided')
           journey.set({ phase: 'guided', tourStep: 0, tourPaused: false })
-          journey.say(GUIDED_LINE, 'lumen', { reponse: true })
+          journey.say(GUIDED_LINE, 'lumen', { reponse: true, voix: [VOIX_GUIDEE] })
         } else {
           m.selectNavigationMode('free')
           journey.set({ phase: 'free' })
           navInput.walkLocked = false
-          journey.say(FREE_LINE, 'lumen', { reponse: true })
+          journey.say(FREE_LINE, 'lumen', { reponse: true, voix: [VOIX_LIBRE] })
         }
         return
       }
       case 'lumen': {
         // Le visiteur appelle Lumen : il répond toujours, même en silence
         if (journey.get().phase === 'free') {
-          journey.say(ASK_AGAIN_LINE, 'lumen', { reponse: true })
+          journey.say(ASK_AGAIN_LINE, 'lumen', { reponse: true, voix: [VOIX_CHOIX] })
           journey.set({ phase: 'choice' })
         }
         return
@@ -309,7 +335,7 @@ export function JourneyConductor({ arrived, reducedMotion }: { arrived: boolean;
       case 'centre': {
         const spec = ROOM_SPECS[target.roomId]
         interaction.setFocus(target)
-        journey.say(`${spec.installation.title}. ${spec.installation.text}`, 'lumen', { reponse: true })
+        journey.say(installationLine(target.roomId), 'lumen', { reponse: true, voix: [voixInstallation(target.roomId)] })
         director.play({
           kind: 'orbit',
           centre: centreWorld(target.roomId, CENTRE_HEIGHT[target.roomId]),
