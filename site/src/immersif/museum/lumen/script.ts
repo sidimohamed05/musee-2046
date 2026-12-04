@@ -47,6 +47,18 @@ export const VOICE_OFF_LINE = 'Voix coupée. Je continue en sous-titres.'
 export const VOICE_ON_LINE = 'Me revoici, de vive voix.'
 export const NO_FRENCH_VOICE_LINE = 'Voix française indisponible sur cet appareil : Lumen s’affiche en sous-titres.'
 
+/* ------------------- identifiants des répliques parlées ------------------- */
+// Chaque réplique lue à voix haute a un identifiant stable : son fichier audio,
+// généré à l'avance, s'appelle ainsi (voir src/mascotte/repliques.ts et
+// site/scripts/generer-voix.mjs). Une réplique sans identifiant n'est pas lue.
+export const VOIX_INTRO = INTRO_LINES.map((_, i) => `accueil-${i + 1}`)
+export const VOIX_LIBRE = 'libre'
+export const VOIX_GUIDEE = 'guidee'
+export const VOIX_CHOIX = 'choix'
+export const VOIX_REPRENDRE = 'reprendre-la-main'
+export const VOIX_ACTIVEE = 'voix-activee'
+export const voixInstallation = (roomId: RoomId) => `installation-${roomId}`
+
 /** Temps d'affichage : vitesse de lecture confortable, plus une pause. */
 export function readingTime(text: string) {
   return 1.8 + text.split(/\s+/).length * 0.34
@@ -55,6 +67,8 @@ export function readingTime(text: string) {
 export interface TourStop {
   shot: PathShot
   line: string
+  /** Identifiant de la réplique parlée (« visite-1 »…). */
+  voix: string
   /** La dernière étape attend la décision du visiteur. */
   final?: boolean
 }
@@ -130,9 +144,11 @@ export function buildTour(): TourStop[] {
   stops.push({
     shot: { kind: 'path', to: standBefore(0, 5), duration: 7, cancelable: true },
     line: 'Dans chaque aile, approchez-vous d’un socle pour entendre son histoire, ou ouvrez la navette pour voyager. Commençons-nous par l’aile I, Médecine et santé humaine ?',
+    voix: '',
     final: true,
   })
-  return stops
+  // Chaque étape a sa réplique parlée : visite-1, visite-2…
+  return stops.map((stop, i) => ({ ...stop, voix: `visite-${i + 1}` }))
 }
 
 /* --------------------------- entrée des salles --------------------------- */
@@ -201,10 +217,20 @@ function liaisonFor(room: RoomId, viewed: readonly string[], trigger: { enter?: 
   return l.line
 }
 
-/** La réplique de Lumen quand le visiteur entre dans une aile. */
+/** La réplique de Lumen quand le visiteur entre dans une aile (texte affiché et répliques parlées). */
 export function wingWelcome(roomId: RoomId, viewed: readonly string[] = []) {
   const liaison = liaisonFor(roomId, viewed, { enter: roomId })
-  return liaison ? `${ROOM_WELCOME[roomId]} ${liaison}` : ROOM_WELCOME[roomId]
+  const voix = [`aile-${roomId}`]
+  if (liaison) voix.push(`liaison-${LIAISONS.findIndex((l) => l.line === liaison) + 1}`)
+  return { texte: liaison ? `${ROOM_WELCOME[roomId]} ${liaison}` : ROOM_WELCOME[roomId], voix }
+}
+
+/** Toutes les répliques fixes des ailes, pour le registre des voix (src/mascotte/repliques.ts). */
+export function repliquesDesAiles() {
+  return [
+    ...WING_ORDER.map((roomId) => ({ id: `aile-${roomId}`, texte: ROOM_WELCOME[roomId] })),
+    ...LIAISONS.map((l, i) => ({ id: `liaison-${i + 1}`, texte: l.line })),
+  ]
 }
 
 /** Courte présentation d'une fiche, quand le visiteur s'en approche et l'ouvre. */
@@ -225,6 +251,13 @@ export function exhibitIntro(ex: Exhibition, viewed: readonly string[] = []) {
   if (liaison) parts.push(liaison)
   return parts.join(' ')
 }
+
+/**
+ * Version parlée du bilan : la première phrase affichée contient des chiffres
+ * (salles, innovations), on la remplace par une phrase générique à l'oral.
+ */
+export const BILAN_PARLE = 'Voici le bilan de votre voyage en 2046, tel que votre passeport l’a gardé.'
+export const VOIX_BILAN = ['bilan', 'adieu']
 
 /** Bilan et adieu (fin de visite), adaptés au passeport. */
 export function farewellLines(p: { visited: number; viewed: number; ni2018: boolean; ni2020: boolean }) {
